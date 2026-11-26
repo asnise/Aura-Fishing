@@ -752,11 +752,8 @@ function EnhancePopup.Open(info: { [string]: any }, onConfirm: () -> ())
 		statTableRow(k, state.Stats[k] or 0, state.NextStats[k], i, isLast).Parent = refs.TableBody
 	end
 
-	-- Phones / short screens: a wide two-column window (item on the left, table on the right) so it needs no
-	-- shrinking. The table scrolls after a few rows.
-	local camera = workspace.CurrentCamera
-	local viewport = if camera then camera.ViewportSize else Vector2.new(1280, 720)
-	local compact = viewport.Y < 560
+	-- Phones use the PC layout; New.FitToScreen shrinks the whole window.
+	local compact = false
 	local rowH = if compact then 36 else 49
 	local maxRows = if compact then 4 else 6
 	refs.TableBody.Size = UDim2.new(1, 0, 0, math.min(#keys, maxRows) * rowH)

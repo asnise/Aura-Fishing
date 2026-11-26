@@ -45,6 +45,11 @@ local guard = false -- pay Gems for a sure success (optional)
 
 local render: () -> ()
 
+-- Phones use the PC layout; New.FitToScreen shrinks the whole window instead of reflowing it.
+local function compact(): boolean
+	return false
+end
+
 -- Small builders ---------------------------------------------------------------------------------------
 
 local function profile(): any
@@ -150,7 +155,7 @@ end
 
 local function button(parent: Instance, text: string, color: Color3, enabled: boolean, onClick: (() -> ())?, widthScale: number, order: number): TextButton
 	local b = New.Button({
-		Size = UDim2.new(widthScale, -6, 0, 48),
+		Size = UDim2.new(widthScale, -6, 0, if compact() then 40 else 48),
 		Text = text,
 		TextSize = 16,
 		BackgroundColor3 = if enabled then color else T.Disabled,
@@ -171,7 +176,7 @@ end
 local function footer(parent: Instance, backText: string, onBack: () -> (), nextText: string?, nextEnabled: boolean?, onNext: (() -> ())?)
 	local row = New("Frame", {
 		Name = "Footer",
-		Size = UDim2.new(1, 0, 0, 48),
+		Size = UDim2.new(1, 0, 0, if compact() then 40 else 48),
 		BackgroundTransparency = 1,
 		LayoutOrder = 100,
 		Parent = parent,
@@ -381,7 +386,7 @@ end
 -- One selectable option in a Compare column. mod = nil: an empty Base slot.
 local function option(parent: Instance, mod: any, sub: string, selected: boolean, locked: boolean, tint: Color3, onToggle: () -> ()): TextButton
 	local b = New("TextButton", {
-		Size = UDim2.new(1, 0, 0, 46),
+		Size = UDim2.new(1, 0, 0, if compact() then 38 else 46),
 		BackgroundColor3 = if selected then T.Good elseif locked then T.PanelLight else Color3.new(1, 1, 1),
 		Text = "",
 		AutoButtonColor = false,
@@ -391,9 +396,9 @@ local function option(parent: Instance, mod: any, sub: string, selected: boolean
 	checkbox(b, selected, if mod and mod.Value < 0 then T.Bad else tint, locked)
 	local texts = New("Frame", { Size = UDim2.new(1, -30, 1, 0), BackgroundTransparency = 1, LayoutOrder = 2, Parent = b, [New.Children] = { New("UIListLayout", { VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }) } })
 	local top = label(texts, if mod then modText(mod) else "Empty slot", 12, if locked then T.SubText else T.Text, 1)
-	top.Size = UDim2.new(1, 0, 0, 18)
+	top.Size = UDim2.new(1, 0, 0, if compact() then 16 else 18)
 	local s = label(texts, sub, 11, T.SubText, 2)
-	s.Size = UDim2.new(1, 0, 0, 14)
+	s.Size = UDim2.new(1, 0, 0, if compact() then 12 else 14)
 	b.Activated:Connect(function()
 		if not locked then
 			onToggle()
@@ -402,7 +407,7 @@ local function option(parent: Instance, mod: any, sub: string, selected: boolean
 	return b
 end
 
-local function costRow(parent: Instance, plan: any, order: number)
+local function costRow(parent: Instance, plan: any, order: number, failTag: boolean?)
 	local p = profile()
 	local row = New("Frame", { Name = "Cost", Size = UDim2.new(1, 0, 0, 24), BackgroundTransparency = 1, LayoutOrder = order, Parent = parent, [New.Children] = { New("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 12), HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }) } })
 	New.Text({ Size = UDim2.fromOffset(34, 20), Text = "Cost", TextSize = 12, TextColor3 = T.SubText, LayoutOrder = 1, Parent = row })
@@ -415,6 +420,12 @@ local function costRow(parent: Instance, plan: any, order: number)
 	cur("ui/status/coin", plan and plan.Coins or 0, p.Coins, 2)
 	if plan and plan.Pearls > 0 then
 		cur("ui/status/pearl", plan.Pearls, math.floor(p.Pearls), 3)
+	end
+	if failTag then
+		-- compact layout: the fail chance sits on the cost row instead of its own box
+		local pct = math.floor(Fusion.FailChance * 100 + 0.5)
+		local tag = New.Text({ Size = UDim2.fromOffset(0, 20), AutomaticSize = Enum.AutomaticSize.X, BackgroundTransparency = 0, BackgroundColor3 = T.Bad, Text = `{pct}% FAIL: material lost`, TextSize = 12, TextColor3 = Color3.new(1, 1, 1), LayoutOrder = 4, Parent = row, [New.Children] = { New.Corner(8), New("UIPadding", { PaddingLeft = UDim.new(0, 8), PaddingRight = UDim.new(0, 8) }) } })
+		tag.TextScaled = false
 	end
 end
 
@@ -474,8 +485,12 @@ local function stepCompare(parent: Instance)
 	local kind: string = kind :: string
 	local isPrefix = kind == "Prefixes"
 	local tint = if isPrefix then T.Sky else T.Gem
-	label(parent, `Compare {if isPrefix then "Prefix" else "Suffix"}`, 16, T.Text, 2, T.Font)
-	label(parent, "Uncheck a pick to unlock its other options.", 11, T.SubText, 3)
+	if compact() then
+		label(parent, `Compare {if isPrefix then "Prefix" else "Suffix"}: uncheck a pick to unlock the others`, 11, T.SubText, 2)
+	else
+		label(parent, `Compare {if isPrefix then "Prefix" else "Suffix"}`, 16, T.Text, 2, T.Font)
+		label(parent, "Uncheck a pick to unlock its other options.", 11, T.SubText, 3)
+	end
 
 	local cols = New("Frame", { Name = "Columns", Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, LayoutOrder = 4, Parent = parent, [New.Children] = { New("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }) } })
 	local function column(title: string, order: number): Frame
@@ -503,7 +518,7 @@ local function stepCompare(parent: Instance)
 	end
 
 	local plan, reason = currentPlan()
-	local preview = New.Text({ Name = "Preview", Size = UDim2.new(1, 0, 0, 30), BackgroundTransparency = 0, BackgroundColor3 = T.PanelLight, Text = "", TextSize = 13, LayoutOrder = 5, Parent = parent, [New.Children] = { New.Corner(10) } })
+	local preview = New.Text({ Name = "Preview", Size = UDim2.new(1, 0, 0, if compact() then 26 else 30), BackgroundTransparency = 0, BackgroundColor3 = T.PanelLight, Text = "", TextSize = 13, LayoutOrder = 5, Parent = parent, [New.Children] = { New.Corner(10) } })
 	preview.TextScaled = false
 	if plan then
 		preview.Text = `Slot {plan.BaseIndex}  {if plan.Replaced then modText(plan.Replaced) else "Empty"}  >  {modText(plan.Mod)}`
@@ -514,9 +529,10 @@ local function stepCompare(parent: Instance)
 		preview.Text = "Pick a base slot and a material mod."
 		preview.TextColor3 = T.SubText
 	end
-	costRow(parent, plan, 6)
-	guardRow(parent, plan, 7)
-	if not guard then
+	local tight = compact()
+	guardRow(parent, plan, 7) -- runs first: it clears `guard` when Gems are short
+	costRow(parent, plan, 6, tight and not guard)
+	if not guard and not tight then
 		failNotice(parent, 8)
 	end
 
@@ -571,7 +587,9 @@ render = function()
 		end
 	end
 	for _, c in body:GetChildren() do
-		if not c:IsA("UIListLayout") then
+		if c:IsA("UIListLayout") then
+			c.Padding = UDim.new(0, if compact() then 6 else 10)
+		else
 			c:Destroy()
 		end
 	end
@@ -606,6 +624,7 @@ local function ensure()
 		[New.Children] = { New("UIListLayout", { Padding = UDim.new(0, 10), HorizontalAlignment = Enum.HorizontalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }) },
 	}) :: Frame
 	shell.OnOpen = function()
+		shell.Frame.Size = UDim2.fromOffset(if compact() then 500 else 400, 0) -- wider on short screens: less text cut off after scaling
 		reset()
 		render()
 	end

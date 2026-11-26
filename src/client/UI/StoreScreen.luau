@@ -21,6 +21,7 @@ local _Format = require(Shared.Util.Format)
 local New = require(script.Parent.New)
 local Window = require(script.Parent.Window)
 local StarterPackModal = require(script.Parent.StarterPackModal)
+local PackModal = require(script.Parent.PackModal)
 
 local T = New.Theme
 local WHITE = Color3.new(1, 1, 1)
@@ -144,8 +145,7 @@ function StoreScreen.Create(opts: { OnGachaRates: (() -> ())? }?): any
 
 
 	-- shell (ScreenGui in PlayerGui, panel, title, X, open/close/register) = Window core
-	local shortScreen = Window.IsShortScreen()
-	local windowHeight = if shortScreen then 440 else 610
+	local windowHeight = 610
 	local shell = Window.Shell({ Name = "Store", Title = "Store", WindowName = "Window Store", Size = Vector2.new(760, windowHeight) })
 	local gui, win = shell.Gui, shell.Frame
 	screen.Gui = gui
@@ -435,10 +435,21 @@ function StoreScreen.Create(opts: { OnGachaRates: (() -> ())? }?): any
 		})
 	end
 
-	local function productBuyButton(key: string, fallbackPrice: number): TextButton
+	-- Buy button that opens the "what you get" popup first (Gems, Boosts and Packs all use it, so they look alike).
+	local function popupBuyButton(key: string, icon: string, fallbackPrice: number): TextButton
 		local product = Products.Products[key]
-		return buyButton("Product", product and product.ProductId or 0, product and product.Price or fallbackPrice, function()
-			Remotes.Event("PromptProduct"):FireServer(key)
+		local id, price = product and product.ProductId or 0, product and product.Price or fallbackPrice
+		return buyButton("Product", id, price, function()
+			-- One reward = nothing to list, so go straight to the Robux prompt; only bundles show the popup.
+			if product and #product.Rewards <= 1 then
+				Remotes.Event("PromptProduct"):FireServer(key)
+				return
+			end
+			fetchPrice("Product", id, price, function(real)
+				PackModal.Open(key, icon, real, function()
+					Remotes.Event("PromptProduct"):FireServer(key)
+				end)
+			end)
 		end)
 	end
 
@@ -472,16 +483,41 @@ function StoreScreen.Create(opts: { OnGachaRates: (() -> ())? }?): any
 				Badge = "BEST VALUE",
 				Order = 3,
 			},
+			{
+				Key = "GemsXL",
+				Name = "650 Gems",
+				Sub = "130 rolls, +30% bonus",
+				Icon = "ui/shop/gems_xl",
+				DefaultPrice = 499,
+				Order = 4,
+			},
+			{
+				Key = "GemsMega",
+				Name = "2,100 Gems",
+				Sub = "420 rolls, +40% bonus",
+				Icon = "ui/shop/gems_mega",
+				DefaultPrice = 1499,
+				Order = 5,
+			},
+			{
+				Key = "GemsUltra",
+				Name = "6,000 Gems",
+				Sub = "1,200 rolls, +50% bonus",
+				Icon = "ui/shop/gems_ultra",
+				DefaultPrice = 3999,
+				Badge = "MAX VALUE",
+				Order = 6,
+			},
 		}
 
 		for _, item in gems do
-			productRow(list, item, productBuyButton(item.Key, item.DefaultPrice))
+			productRow(list, item, popupBuyButton(item.Key, item.Icon, item.DefaultPrice))
 		end
 
 		local linkRow = New("TextButton", {
 			Name = "RatesLink",
 			Size = UDim2.new(1, 0, 0, 40),
-			LayoutOrder = 4,
+			LayoutOrder = 7,
 			BackgroundTransparency = 1,
 			Text = "",
 			AutoButtonColor = false,
@@ -547,6 +583,16 @@ function StoreScreen.Create(opts: { OnGachaRates: (() -> ())? }?): any
 				DefaultPrice = 39,
 				Order = 2,
 			},
+			{
+				Key = "BoostDaily",
+				Name = "Daily Boost Pack",
+				BoostId = "Coins", -- shown time left follows Coins; Pearls gets the same amount
+				Sub = "8 hours of 2x Coins + 2x Pearls",
+				Icon = "ui/shop/boost_daily",
+				DefaultPrice = 149,
+				Badge = "BEST VALUE",
+				Order = 3,
+			},
 		}
 
 		for _, item in boosts do
@@ -555,7 +601,7 @@ function StoreScreen.Create(opts: { OnGachaRates: (() -> ())? }?): any
 				then `Active: {math.floor(left / 3600)}h {math.floor(left % 3600 / 60)}m left`
 				else item.Sub
 
-			productRow(list, item, productBuyButton(item.Key, item.DefaultPrice), if left > 0 then T.GoodLip else nil)
+			productRow(list, item, popupBuyButton(item.Key, item.Icon, item.DefaultPrice), if left > 0 then T.GoodLip else nil)
 		end
 	end
 
@@ -567,17 +613,12 @@ function StoreScreen.Create(opts: { OnGachaRates: (() -> ())? }?): any
 		if bought then
 			action = ownedButton("BOUGHT")
 		else
-			action = New.Button({
-				Name = "Btn Buy",
-				Size = UDim2.fromOffset(88, 46),
-				Text = "Buy",
-				TextSize = 18,
-				BackgroundColor3 = T.Good,
-				Activated = function()
-					local product = Products.Products.StarterPack
-					fetchPrice("Product", product and product.ProductId or 0, product and product.Price or 49, StarterPackModal.Open)
-				end,
-			})
+			local product = Products.Products.StarterPack
+			local id, price = product and product.ProductId or 0, product and product.Price or 49
+			-- shows the Robux price on the button (like the other tabs); tapping opens the offer popup
+			action = buyButton("Product", id, price, function()
+				fetchPrice("Product", id, price, StarterPackModal.Open)
+			end)
 		end
 
 		productRow(list, {
@@ -588,11 +629,36 @@ function StoreScreen.Create(opts: { OnGachaRates: (() -> ())? }?): any
 			Order = 1,
 		}, action)
 
+		-- One-time bundles: Buy opens the "what is inside" popup (PackModal); its Buy button asks Roblox to charge.
+		-- Same rules as Starter Pack: the server blocks a second buy and the row shows BOUGHT.
+		local packs = {
+			{ Key = "AnglerPack", Icon = "ui/shop/pack_angler" },
+			{ Key = "LuckyPack", Icon = "ui/shop/pack_lucky" },
+			{ Key = "AquariumPack", Icon = "ui/shop/pack_aquarium" },
+			{ Key = "AuraRoller", Icon = "ui/shop/pack_aura_roller" },
+			{ Key = "DeepSeaPack", Icon = "ui/shop/pack_deep_sea" },
+			{ Key = "WhalePack", Icon = "ui/shop/pack_whale" },
+		}
+		for i, pack in packs do
+			local def = Products.Products[pack.Key]
+			if def then
+				local owned = lastProfile and lastProfile.Purchases and lastProfile.Purchases.Once and lastProfile.Purchases.Once[pack.Key]
+				local packAction = if owned then ownedButton("BOUGHT") else popupBuyButton(pack.Key, pack.Icon, def.Price)
+				productRow(list, {
+					Name = def.Name,
+					Icon = pack.Icon,
+					Sub = if owned then "Already bought" else "One time only",
+					Badge = "x1",
+					Order = 1 + i,
+				}, packAction)
+			end
+		end
+
 		productRow(list, {
 			Name = "Coin Chest",
 			Icon = "ui/shop/coins_l",
 			Sub = "Coming later",
-			Order = 2,
+			Order = 20,
 		}, New.Button({
 			Name = "Btn Buy",
 			Size = UDim2.fromOffset(88, 46),
@@ -603,12 +669,10 @@ function StoreScreen.Create(opts: { OnGachaRates: (() -> ())? }?): any
 		}))
 	end
 
-	-- Keep the existing pager whenever a tab has more cards than the window can show.
+	-- "< 1 / N >" pager for any tab (Passes, Gems, Boosts, Packs) that has more cards than the window can show.
 	local storePage = 1
 	local function paginate()
-		if not shortScreen and currentTab ~= "Passes" then
-			return
-		end
+		-- every tab: pages only appear when the rows do not fit (checked below)
 		local container = content:FindFirstChild("Grid") or content:FindFirstChild("Product List")
 		if not container then
 			return
@@ -628,7 +692,7 @@ function StoreScreen.Create(opts: { OnGachaRates: (() -> ())? }?): any
 			rowH = math.max(rowH, k.Size.Y.Offset)
 		end
 		local contentH = windowHeight - 44 - content.Position.Y.Offset
-		if not shortScreen and math.ceil(#kids / columns) * (rowH + gap) - gap <= contentH then
+		if math.ceil(#kids / columns) * (rowH + gap) - gap <= contentH then
 			return
 		end
 		local rowsFit = math.max(1, math.floor((contentH - 52 + gap) / (rowH + gap)))
@@ -700,6 +764,7 @@ function StoreScreen.Create(opts: { OnGachaRates: (() -> ())? }?): any
 	function screen.Open(tab: string?)
 		if tab then
 			currentTab = tab
+			storePage = 1
 		end
 		shell.Open()
 	end

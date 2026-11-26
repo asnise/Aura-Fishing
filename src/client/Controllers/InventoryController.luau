@@ -16,6 +16,7 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local MarketplaceService = game:GetService("MarketplaceService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Registry = require(Shared.Registry)
@@ -57,6 +58,7 @@ local isOpen = false
 local tab = "All"
 local sortIndex = { Bag = 1, Gear = 1 }
 local busy = false
+local infiniteBagPrice: number? = nil -- real Robux price of the Infinite Bag pass, fetched the first time the max-bag view opens
 local selected: string? = nil -- key of the selected entry (card open)
 local acknowledged: { [string]: boolean } = {}
 local visibleSince: { [string]: number } = {}
@@ -258,6 +260,56 @@ end
 
 -- Bag upgrade --------------------------------------------------------------------------------------
 
+-- Robux price on a button: Robux icon + number (the same look as New.RobuxButton). The content is added to
+-- the baked button on first use; showRobux(btn, nil) hides it again so the normal text shows.
+local function showRobux(btn: any, price: number?): ()
+	local host = btn:FindFirstChild("Face") or btn
+	local content = host:FindFirstChild("RobuxContent")
+	if not content then
+		if not price then
+			return
+		end
+		content = New("Frame", {
+			Name = "RobuxContent",
+			Size = UDim2.fromScale(1, 1),
+			BackgroundTransparency = 1,
+			ZIndex = btn.ZIndex + 1,
+			Parent = host,
+			[New.Children] = {
+				New("UIListLayout", {
+					FillDirection = Enum.FillDirection.Horizontal,
+					HorizontalAlignment = Enum.HorizontalAlignment.Center,
+					VerticalAlignment = Enum.VerticalAlignment.Center,
+					Padding = UDim.new(0, 6),
+					SortOrder = Enum.SortOrder.LayoutOrder,
+				}),
+			},
+		})
+		New.Image({ Name = "RobuxIcon", Key = "icon_robux", Tint = btn.TextColor3, Size = UDim2.fromOffset(22, 22), LayoutOrder = 1, ZIndex = btn.ZIndex + 1, Parent = content })
+		New("TextLabel", {
+			Name = "Price",
+			Size = UDim2.fromOffset(0, 22),
+			AutomaticSize = Enum.AutomaticSize.X,
+			BackgroundTransparency = 1,
+			TextColor3 = btn.TextColor3,
+			FontFace = btn.FontFace,
+			TextSize = 18,
+			LayoutOrder = 2,
+			ZIndex = btn.ZIndex + 1,
+			Parent = content,
+		})
+	end
+	content.Visible = price ~= nil
+	if price then
+		content.Price.Text = tostring(price)
+		btn.Text = ""
+		local label = btn:FindFirstChild("Face") and btn.Face:FindFirstChild("Label")
+		if label then
+			label.Text = "" -- Text was already "" on first open, so no change signal cleared the stale "MAX" label
+		end
+	end
+end
+
 local function closeUpgrade()
 	if refs then
 		refs.Upgrade.Visible = false
@@ -274,6 +326,7 @@ local function openUpgrade()
 	local owned = Inventory.IsInfinite(profile)
 	local nextId = Inventory.NextBag(profile)
 	local u = refs.UpgradeRefs
+	showRobux(u.Confirm, nil) -- back to the normal text; the Infinite Bag view below turns it on again
 	-- ladder: shop bags (coins) + Bottomless at the end (Infinite Bag pass, a separate Robux purchase); next step = sky ring
 	for i = 1, 6 do
 		local tier = u.Ladder:FindFirstChild("Tier" .. i)
@@ -326,10 +379,36 @@ local function openUpgrade()
 		u.Slots.Text = if owned then New.Highlight("Unlimited slots", T.GoodLip) else `{curCap} slots  (max)`
 		u.Note.Text = if owned
 			then "Max bag reached. Your bag will never fill up again."
-			else "This is the biggest bag coins can buy. Get the Infinite Bag in the Store."
-		u.Confirm.Text = "MAX"
-		New.SetButtonColor(u.Confirm, T.Disabled, T.DisabledText)
-		refs.UpgradeAction = nil
+			else "This is the biggest bag coins can buy. The Infinite Bag removes the limit for good."
+		if owned then
+			u.Confirm.Text = "MAX"
+			New.SetButtonColor(u.Confirm, T.Disabled, T.DisabledText)
+			refs.UpgradeAction = nil
+		else
+			-- top of the coin ladder: the button sells the Infinite Bag pass, priced in Robux
+			local pass = Registry.Products.Passes.InfiniteBag
+			New.SetButtonColor(u.Confirm, T.Good)
+			showRobux(u.Confirm, infiniteBagPrice or pass.Price)
+			local action
+			action = function()
+				closeUpgrade()
+				Remotes.Event("PromptPass"):FireServer("InfiniteBag")
+			end
+			refs.UpgradeAction = action
+			if not infiniteBagPrice and pass.PassId > 0 then
+				task.spawn(function()
+					local ok, info = pcall(function()
+						return MarketplaceService:GetProductInfo(pass.PassId, Enum.InfoType.GamePass)
+					end)
+					if ok and info and type(info.PriceInRobux) == "number" then
+						infiniteBagPrice = info.PriceInRobux
+						if refs.UpgradeAction == action then -- dialog still showing this state
+							showRobux(u.Confirm, infiniteBagPrice)
+						end
+					end
+				end)
+			end
+		end
 	end
 	refs.Upgrade.Visible = true
 end

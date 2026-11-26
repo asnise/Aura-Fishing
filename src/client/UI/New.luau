@@ -1129,7 +1129,7 @@ function New.FitToScreen(obj: GuiObject, margin: number?): UIScale
 		if w <= 0 or h <= 0 or avail.X <= 0 then
 			return nil
 		end
-		return math.clamp(math.min((avail.X - pad * 2) / w, (avail.Y - pad * 2) / h), 0.4, 1)
+		return math.clamp(math.min((avail.X - pad * 2) / w, (avail.Y - pad * 2) / h), 0.25, 1)
 	end
 	local function fit()
 		if busy or popping then

@@ -96,6 +96,14 @@
 - [x] C39 — Aura Particle Editor และ Studio Importer สำหรับโปรเจกต์ 3 ออร่า  `ทดสอบนำเข้าใน Studio`
 - [x] C40 — Patch Note Card แบบโพยกระดาษโทนอุ่น  `ทดสอบพรีวิวและ PNG ใน Chrome`
 - [x] C41 — Trade ระหว่างผู้เล่นและไอเทม Bound  `ทดสอบผ่าน`
+- [x] C42 — คัตซีนกาชา The Drowned Meridian ใน Animux  `ทดสอบพรีวิวใน Animux`
+- [x] C43 — คัตซีนกาชา Boreal Undertow ใน Animux  `ตรวจพรีวิวและ MP4 แล้ว`
+- [x] C44 — อินโทรสุ่มได้ Nebula Koi (Epic) ใน Animux  `ตรวจพรีวิวและ MP4 แล้ว`
+- [x] C45 — Dragon Emperor ใน Aura Particle Editor  `โปรเจกต์พร้อมเปิดและแก้ต่อ`
+- [x] C46 — Perpetual Void-Violet Surge ใน Aura Particle Editor  `โปรเจกต์พร้อมเปิดและแก้ต่อ`
+- [x] C47 — ชุดภาพ Perpetual Prismatic Frost  `ตรวจ PNG โปร่งใสครบ 18 ไฟล์`
+- [x] C48 — ชุดภาพ Common-Tier Perpetual Anime Flame  `ตรวจเท็กซ์เจอร์ครบ 6 ไฟล์`
+- [x] C49 — ชุดภาพ Perpetual Crimson-Rose Tri-Star  `ตรวจ PNG โปร่งใสครบ 14 ไฟล์`
 
 ---
 
@@ -1325,6 +1333,100 @@
 - ผูก Trade License กับ PassId 2092411225 แล้ว Roblox แสดงสถานะเปิดขาย และ Studio อ่านราคา 75 Robux ก่อนเปิดให้ใช้ Trade ในเกมจริง ให้ Publish โค้ดล่าสุดและปิดเซิร์ฟเวอร์รุ่นเก่าที่อาจเขียนเซฟทับรายการเทรด
 
 
+### C42. คัตซีนกาชา The Drowned Meridian ใน Animux
+- สถานะ
+  - [x] สร้างและตรวจใน Animux ผ่าน MCP ไทม์ไลน์ 16 วินาที ขนาด 1920x1080 แบบเล่นครั้งเดียว
+  - [x] ฝัง PNG โปร่งใส 27 ชิ้นใน .anmx พร้อมชีต 3x3 พื้นดำ 3 ชุดในโฟลเดอร์ sheets
+- **Done when** เปิดไฟล์ .anmx ใน Animux แล้วพรีวิวคัตซีนและแก้คีย์เฟรมได้ ใช้ภาพจากในไฟล์ได้ทันที
+- ทดสอบ:
+  - [x] เปิด The Drowned Meridian.anmx แล้วเลือกคลิป Gacha Reveal ที่ความเร็ว 1x
+  - [x] ตรวจหมอกเปิดฉากและข้อความสองช่วง จากนั้นดูเข็มทิศที่ 7.2 วินาที
+  - [x] ตรวจรอยร้าวที่ 14.08 วินาที แฟลชที่ 14.817 วินาที และเฟรมดำที่ 16 วินาที
+- ไฟล์ `assets/vfx/cutscenes/drowned-meridian/The Drowned Meridian.anmx` ความยาว 16 วินาที พร้อม Marker สำหรับจังหวะเสียงและเปลี่ยนฉาก
+
+### C43. คัตซีนกาชา Boreal Undertow ใน Animux
+- สถานะ
+  - [x] สร้างและเปิดคลิป Boreal Reveal จาก MCP ขนาด 1920x1080 ยาว 24 วินาที
+  - [x] ฝัง PNG โปร่งใส 27 ชิ้นใน .anmx พร้อมชีต 3x3 พื้นดำ 3 ชุด
+  - [x] เรนเดอร์และตรวจ MP4 H.264 1080p60 ครบ 1,440 เฟรม พร้อมเสียงสังเคราะห์สเตอริโอ
+- **Done when** แก้คีย์เฟรมและดูคลิปได้ใน Animux พร้อม MP4 ความยาว 24 วินาทีในโฟลเดอร์นอกโปรเจกต์ Roblox
+- ทดสอบ:
+  - [x] เปิด Boreal Undertow.anmx และตรวจวงแหวนที่ 3.0 วินาที กับดาวสี่แฉกและโซ่ช่วง 6 วินาที
+  - [x] ตรวจข้อความพิมพ์ทีละตัว ลำแสงที่ไต่จังหวะ และ Reveal ช่วง 23 วินาที
+  - [x] ตรวจไฟล์ MP4 ว่าถอดรหัสได้ครบ 1,440 เฟรม มีเสียง AAC สเตอริโอ และจบที่ 24 วินาที
+- ไฟล์ `assets/vfx/cutscenes/boreal-undertow/Boreal Undertow.anmx` พร้อม Marker สำหรับจุดกระแทก ลำแสง และจังหวะเปิดออร่า
+
+### C44. อินโทรสุ่มได้ Nebula Koi (Epic) ใน Animux
+- สถานะ
+  - [x] สร้างคลิป Nebula Koi Reveal ขนาด 1920x1080 ยาว 8.4 วินาที บนจอดำและซูมเข้ากลาง
+  - [x] ฝัง PNG 22 ชิ้น คาร์ป Lavender และ Lotus-pink เป็นออร่า Low Detail ตัวละ 4 ท่า ใช้จุดยึดหัวเดียวกันและสะบัดหางสลับจังหวะ
+  - [x] แอตลาส PNG โปร่งใส 512x512 ของทั้งสองสีแบ่ง 2x2 ช่องละ 256x256 สำหรับนำเข้า Roblox
+  - [x] แยกจังหวะวงน้ำ เกล็ดดาว และแฟลร์ ช่วงว่ายเปิดพื้นที่รอบคาร์ป แล้วทยอยปล่อยระลอกตอน Reveal
+- **Done when** คาร์ปสองตัวมีระยะก่อนหันหัวและขดตัวเข้าหากัน วงน้ำขยายทีละชั้น และคลิป MP4 1080p60 พร้อมแอตลาส PNG ใช้งานได้
+- ทดสอบ:
+  - [x] ตรวจแอตลาสของ Lavender และ Lotus-pink ว่ามีสีชัดใน 4 ท่า และมีกรอบโปร่งใสรอบแต่ละช่อง
+  - [x] ตรวจช่วง 2.30–4.85 วินาที เห็นปลาสองตัวสะบัดหางคนละจังหวะ จากนั้นขดเข้าหาจุดกลางโดยมีวงน้ำบางแยกจากตัวปลา
+  - [x] ตรวจระลอก Reveal ทยอยออกช่วง 4.70–6.01 วินาที ซูม 7.60–8.01 เฟดโปร่งใสที่ 8.27 และถอดรหัส MP4 ครบ 504 เฟรมพร้อมเสียง
+- ไฟล์ `assets/vfx/cutscenes/nebula-koi-intro/Nebula Koi - Gacha Intro.anmx` และแอตลาส `KoiLavenderAuraAtlas.png` กับ `KoiLotusPinkAuraAtlas.png`
+
+### C45. Dragon Emperor ใน Aura Particle Editor
+
+- ไฟล์ `assets/vfx/aura/DragonEmperor/project.json` พร้อม 34 เลเยอร์และ PNG 10 ไฟล์ ใช้ภาพมังกรเดิมเป็นฉากหลัง มงกุฎลูกแก้วเหนือหัว โคมหยกสองข้าง และตราแปดเหลี่ยมใต้เท้า
+- **Done when** โปรเจกต์เปิดจาก Examples ได้ และเล่น Solar Fire กับ Jade Lightning ตามจังหวะเปิดตัว คลื่นกระแทก และระลอกส่งท้ายในรอบ 9.2 วินาที
+- ทดสอบ
+  - [x] 1. เปิด Aura Particle Editor เลือก **Examples > Dragon Emperor** แล้วตั้ง Tier 3
+  - [ ] 2. ดูช่วง 0.6–2.2 วินาที เห็นเสาไฟสองฝั่งพุ่งสลับกัน มังกรเผยตัวด้านหลัง และลูกแก้วสว่างเหนือหัว
+  - [ ] 3. เลื่อนหัวอ่านไป 3.7 วินาทีดูไฟกับมงกุฎวาบ แล้วดูสายฟ้าหยกและคลื่นกระแทกที่ 4.4 วินาที กับระลอกส่งท้ายที่ 7.0 วินาที
+  - [ ] 4. สลับ Tier 1, 2 และ 3 ตรวจว่ามังกร มงกุฎ และโคมหยกยังเห็นได้ในทุกระดับ
+  - [ ] 5. เมื่อนำเข้า Studio ด้วย Aura ID `DragonEmperor` ให้สวมออร่าและตรวจด้านหน้า ด้านข้าง และตอนเดิน
+
+### C46. Perpetual Void-Violet Surge ใน Aura Particle Editor
+
+- โปรเจกต์ `tools/particle-editor/examples/PerpetualVoidViolet/project.json` มี 20 เลเยอร์และ PNG 5 ไฟล์ โทนหมึกดำ สายฟ้าไวโอเล็ต และแกนลาเวนเดอร์ ใช้แอตลาส 2x2 ที่สร้างใหม่สำหรับวงพลาสมา วงเงา สายฟ้าขอบ และสายฟ้าแนวตั้ง
+- **Done when** เปิดได้จาก Examples วงหลักและวงนอกคงขนาดในทุก Tier ตลอดลูป 9 วินาที และแก้เลเยอร์ สี อัตราหมุน และจำนวนอนุภาคได้ใน Inspector
+- ทดสอบ:
+  - [x] รันชุดทดสอบ Particle Editor และตรวจว่าโปรเจกต์เปิดได้พร้อม PNG ทั้งห้าและค่า Prewarm
+  - [x] เปิดจาก Examples ใน Chrome ตรวจเลเยอร์และเท็กซ์เจอร์ แล้วเปรียบเทียบเฟรม 0.00 กับ 9.00 วินาทีที่ Tier 1 และ Tier 3
+  - [ ] เปิด **Examples > Perpetual Void-Violet Surge** เลือก Tier 3 แล้วปล่อยให้เล่นหลายรอบ ตรวจว่าวงไม่หุบหรือขยายที่รอยต่อและสายฟ้าหมุนสวนกัน
+  - [ ] สลับ Tier 1, 2 และ 3 ตรวจว่าวงหลักกับวงนอกยังอยู่ครบ และปรับ **Spin** ใน Inspector เพื่อดูว่าทิศการหมุนเปลี่ยนตามค่า
+- ตรวจใน Chromium แล้วว่าโหลดโปรเจกต์จาก Examples และเรนเดอร์ 8 จุดบนไทม์ไลน์ใน Tier 1–3 ได้ครบ
+
+### C47. ชุดภาพ Perpetual Prismatic Frost
+
+- ไฟล์อยู่ใน [Perpetual Prismatic Frost](../assets/vfx/aura/PerpetualPrismaticFrost/README.md) มีภาพต้นฉบับจาก ImageGen 4 ชีต ชีตพื้นดำตามขนาดสเปก 4 ไฟล์ และ PNG โปร่งใส 18 ไฟล์
+- **Done when** ASSET_P01 เป็น Flipbook 2x2 ทั้งชีต และ ASSET_P02 ถึง ASSET_P04 มี PNG แยกครบ 4, 9 และ 4 ไฟล์ตามลำดับ
+- ทดสอบ:
+  - [x] ตรวจชื่อไฟล์ ขนาดภาพ และช่อง Alpha ของ PNG ทั้ง 18 ไฟล์
+  - [x] ไล่เฟรม ASSET_P01 ตามลำดับแถวแล้ววนกลับเฟรมแรก ตรวจทิศทางหมุนและช่องโปร่งกลางวง
+  - [x] ต่อภาพริ้วลมวงในและวงนอกตามแนวนอน ตรวจขอบซ้ายขวาของทั้งสองไฟล์ว่ามีค่า RGBA ตรงกัน
+
+### C48. ชุดภาพ Common-Tier Perpetual Anime Flame
+
+- [แพ็กภาพ](../assets/vfx/Out/CommonPerpetualAnimeFlame/README.md) มีต้นฉบับ ImageGen 3 ชีต พรอมป์ ชีต 2x2 ที่จัดกริดแล้ว และ PNG สำหรับประกอบออร่า 6 ไฟล์
+- **Done when** ชีตเปลวไฟชั้นในและชั้นนอกมีขนาด 1024x1024 และแอตลาสประกอบถูกตัดเป็น PNG โปร่งใสขนาด 512x512 ครบ 4 ช่องตามสเปก
+- ทดสอบ:
+  - [x] ตรวจกริด 2x2 ขอบแต่ละช่อง และตำแหน่งฐานเปลวไฟทั้ง 4 เฟรมของทั้งสองชีต
+  - [x] ตรวจพื้นดำของเปลวไฟชั้นใน พื้นโปร่งใสของหมึก และช่อง Alpha ของสไปรต์ประกอบทั้งสี่
+
+### C49. ชุดภาพ Perpetual Crimson-Rose Tri-Star
+
+- [ชุดภาพ](../assets/vfx/Out/PerpetualCrimsonRoseTriStar/README.md) มีต้นฉบับ ImageGen 3 ชีต ชีตพื้นดำที่จัดกริดแล้ว 3 ไฟล์ และ PNG โปร่งใส 14 ไฟล์
+- **Done when** ASSET_T01 เป็น flipbook 2x2 ทั้งชีต ส่วน ASSET_T02 และ ASSET_T03 มี PNG แยกครบ 4 และ 9 ไฟล์ตามลำดับ
+- ทดสอบ:
+  - [x] ตรวจชื่อ ขนาด 512 พิกเซลต่อช่อง และขอบโปร่งใส 12 พิกเซลของ PNG ทั้งชุด
+  - [x] เปรียบเทียบสี่เฟรมของ ASSET_T01 ตามลำดับแถว และตรวจความสว่างที่รอยต่อจากเฟรม 4 ไปเฟรม 1
+  - [x] ตรวจรูปทรงของวงโคจรทั้งสามแบบในแถวแรกของ ASSET_T03
+
+### C50. อัปเกรดและประกอบโปรเจกต์ VFX ครบทั้ง 15 ออร่า
+
+- ปรับโฉมและประกอบ `assets/vfx/aura/<AuraName>/project.json` + `export/` ครบทั้ง 15 ออร่าจากภาพ 3x3 และชิ้นส่วนเฉพาะทางที่แปลงจาก `assets/vfx/raw/` เป็น `assets/vfx/transparent/` (108 PNG โปร่งใส) ถอดไฟล์ `assets/art/` และ `preview.html` ออกหมด พร้อมสเกลตามระดับ Rarity
+- **Done when** ทั้ง 15 โปรเจกต์ผ่าน `project.mjs validate` และ `luma_export.py` ไม่มีไฟล์ `assets/art/` ซ้อนทับ ไม่มี `preview.html` ค้าง และนำเข้า Studio เล่นสัตว์ 2D วงโคโรนา และนาฬิกาแยกเข็มได้ถูกต้อง
+- ทดสอบ:
+  - [x] 1. รัน `node tools/particle-editor/scripts/project.mjs validate` และ `luma_export.py` ครบ 15 ออร่า (`missing: []`, 27 `_beam.png` หมุน 90 องศา)
+  - [x] 2. ตรวจไฟล์ทั้งหมดใน 15 ออร่าไม่เกิน 1024x1024 พิกเซล และ MD5 ไม่ซ้อนทับกับ `assets/art/`
+  - [ ] 3. เปิดดู `SerpentOfTheVoid` และ `CelestialLeviathan` ใน Aura Particle Editor ตรวจเข็มนาฬิกา/Astrolabe หมุนแยกจากหน้าปัดรอบจุดกึ่งกลาง `(0.5, 0.5)` และตรวจหลุมดำของ `AbyssalShadow` ที่ `y=7.6, z=-4.8` ไม่ตัดหัวเมื่อหมุนกล้อง
+  - [ ] 4. นำเข้า Roblox Studio ผ่าน Aura Importer Plugin แล้วสวมออร่าเทียบระดับ Common (`SparklingDew`) ถึง Mythic (`DragonEmperor`, `CelestialLeviathan`) ใน Play
+
 ## เว็บ QA (`qa/`)
 
 **สถานะ** เสร็จสิ้นแล้ว (อัปเดต 2026-11-25)
@@ -1344,6 +1446,13 @@
 - [x] ทดสอบโหมดในเครื่อง (ไม่มี config): ตาราง 69 งาน, เปิดงานเห็นขั้นตอน, ผ่าน/ไม่ผ่าน, สร้าง/ปิด Ticket, หน้าระบบเกมและประวัติ
 
 ## บันทึกการอัปเดต
+- 2026-11-26 — Popup/เมนูบนมือถือใช้ layout แบบ PC แล้วย่อทั้งหน้าต่างด้วย `New.FitToScreen` (ต่ำสุด 0.25) แทนการ reflow: เอา short-screen branch ออกจาก Window/Store/Enhance/Fusion; แก้ปุ่ม Upgrade ของ Bag ที่ตัวหนังสือ MAX ซ้อนราคา Robux (`showRobux` ล้าง Face.Label). ทดสอบ: Play ที่ 568x320 เปิด Store/Aquarium/Mastery/Enhance/Fusion ต้องเห็นเหมือน PC แต่เล็กลง, แล้วอัป Bag ถึง 50 ช่องเปิดหน้าต่าง Upgrade ต้องเห็นเฉพาะราคา Robux (`รอตรวจใน Studio`)
+- 2026-11-26T04:28:00+07:00 — C50 แปลงภาพ 48 ชุดเป็น Transparent RGBA PNG ครบ 108 ไฟล์ ลบ `preview.html` และไฟล์ `fx_ring.png`/`FineRim.png` จาก `assets/art/` แล้วประกอบ `project.json` + `export/` ครบทั้ง 15 ออร่าตามสเกล Rarity พร้อมผ่าน `project validate` และ `luma_export.py` ทั้งหมด (`รอตรวจใน Editor และ Studio Play`)
+- 2026-11-25T22:49:29+07:00 — C49 สร้างชีต Crimson-Rose Tri-Star 3 ชีตด้วย ImageGen เก็บต้นฉบับและพรอมป์พร้อม PNG โปร่งใส 14 ไฟล์ ตรวจกริด ขอบภาพ และรอยต่อเฟรมของ T01
+- 2026-11-25T22:47:39+07:00 — C48 สร้างต้นฉบับ Common-Tier Perpetual Anime Flame 3 ชีต เก็บพรอมป์และไฟล์ต้นทาง พร้อมตรวจเท็กซ์เจอร์ PNG ครบ 6 ไฟล์
+- 2026-11-25T22:39:52+07:00 — C47 สร้างชีต Perpetual Prismatic Frost 4 ชีตด้วย ImageGen จัด PNG โปร่งใสครบ 18 ไฟล์และตรวจขนาด กริด และรอยต่อริ้วลม
+- 2026-11-25T22:25:45+07:00 — C46 เพิ่ม Perpetual Void-Violet Surge ลงใน Examples ของ Particle Editor ใช้วงคงขนาดหมุนสวนกัน ลูป 9 วินาที และเติมอนุภาคตั้งแต่เฟรมแรก
+- 2026-11-25T21:51:46+07:00 — C45 เพิ่มตัวอย่าง Dragon Emperor ใน Particle Editor ใช้ไฟสุริยะกับสายฟ้าหยก มังกรและประตูด้านหลัง มงกุฎและโคมลอย พร้อมจังหวะคลื่นกระแทกในโปรเจกต์ 9.2 วินาที
 - 2026-11-25T02:15:07+07:00 — อัปเดตสถานะใน `docs/TASKS.md` ตามผลการตรวจจากผู้ใช้: ติ๊กผ่าน/เสร็จแล้ว (A9, A17, C5, C6 ส่วนหลัก, C8, C10, C11, C12, C13, C14, C16, C17, C18, C19, C20, C21, C22, C23, C24 M1-M6, C25, C27, C29, C30, C31, C32, C34, C35, C41, เว็บ QA และข้อย่อย A3/A8/A18/B7/B11/C7/C36-C40/Economy UI); บันทึกว่า `C33` ไม่ผ่าน/ต้องแก้; คิวงานที่เลือกทำต่อคือ `A15`, `C6-Web (Extra Cast)`, `C9`, `UPD-24`, `C3`, `C4`, `C15`
 - 2026-11-24 — A17 รอบ 2: ลองบังคับปุ่ม X ให้ 44px จริงบนจอ (GrowToTouch) แต่ทำให้ปุ่มยื่นเกินหน้าต่างและไม่สวย จึง **ย้อนกลับแล้ว** ปุ่ม X กลับเป็นขนาดดีไซน์เดิมที่ย่อตามหน้าต่าง (ถ้าจะทำใหม่ต้องดูใน Figma และปรับให้เข้ากับแต่ละเมนู). คงไว้: Window ScrollOnShort คำนวณความสูงตามสเกลความกว้างจริง. ทดสอบจอ 568x320 ผ่าน: Inventory, Quests, Daily Login, Store, Mastery, Aquarium, Events, Gacha. ยังไม่ได้ทดสอบ: Fusion, CAST popup, มินิเกม, การ์ดปลา
 - 2026-11-24 — แก้บั๊กจอดำค้าง (MenuManager backdrop): เดิมอัปเดตเฉพาะตอนมี event ถ้าเมนูเปิดไม่สำเร็จหรือซ่อน gui เงียบ ๆ หลังหมด grace 0.6s backdrop ค้าง. ตอนนี้ตรวจซ้ำทุก 0.5s ขณะ backdrop เปิด และไม่นับเมนูที่ Gui() เป็น nil. ทดสอบ: เปิด/ปิดเมนูซ้ำ ๆ (B, C, M, Daily Login, Gacha) แล้วจอต้องสว่างภายใน ~0.5s หลังปิดเมนูสุดท้าย. ยังไม่ได้ทดสอบใน Studio
@@ -1648,3 +1757,31 @@
 - 2026-11-23 — จัดเตรียมโฟลเดอร์และสเปก Markdown สำหรับ Aura VFX ทั้ง 15 ออร่าในเกม (`assets/vfx/aura/*`): เขียนเอกสารกำกับสเปกครบทั้ง 15 ออร่า (SparklingDew, TidalBloom, KelpWhisper, CoralHeart, NeonWave, MoonlitRipple, StormCurrent, SolarFlare, FrostPearl, NebulaKoi, AbyssalShadow, LotusNaga, SerpentOfTheVoid, DragonEmperor, CelestialLeviathan) โดยแต่ละโฟลเดอร์ประกอบด้วย README.md, prompt_layer_*_vfx.md (Prompt สำหรับ AI Image Gen แยก 5 เลเยอร์), และ pipeline_spec_*_vfx.md (พารามิเตอร์ Particle ใน Roblox Studio); คุมโทนออร่าให้อยู่ในธีม Cozy Fantasy Fishing ไม่เวอร์วังเกินเกม พร้อมคู่มือ AURA_VFX_PIPELINE_GUIDE.md และแคตตาล็อกหลัก เพื่อส่งต่อให้ AI Agent สร้างภาพต่อ — ตรวจสอบไม่มีอักขระต้องห้าม และ Luau Type Check สะอาด 100%
 - 2026-11-23 — ปรับปรุงสเปกและพรีวิว HTML ของ 3 ออร่า (`TidalBloom`, `MoonlitRipple`, `NebulaKoi`): เขียนระบุรายละเอียดหน้าที่ของทุกไฟล์ Texture ใน `pipeline_spec_*_vfx.md` อย่างเจาะจง (แยกย่อยทั้ง 4 ช่องใน Static Atlas 2x2, ระบุเลเยอร์ควัน/คลื่น/ริบบิ้น/แฟลร์, และตาราง Render Order 0-7 ครบทุกชิ้น); ยกเครื่องโค้ดพรีวิว HTML5 Canvas ให้แสดงพฤติกรรมเฉพาะตัวของแต่ละออร่าจริง (กลีบดอกไม้แกว่งตัวแบบ Sinusoidal Sway, ฟองคลื่นแตก, หยดน้ำสะท้อนแสงจันทร์, วิญญาณปลาคาร์ปว่ายวนในวงโคจร, และตัดเอฟเฟกต์ Ink มืดแบบ Dark Arcane ออกทั้งหมด) — ผ่าน impeccable detect 0 findings และ check.mjs สะอาด 100%
 - 2026-11-23 — จัดระเบียบ Assets ใน Roblox Studio: สร้างโฟลเดอร์ `ReplicatedStorage.Assets` ใน DataModel แยกหมวดหมู่เป็นระเบียบครบทั้ง 208 รายการ (Icons 63, Items 36, Auras 25, Fish 37, UI 38, NPC 9) โดยแต่ละชิ้นเป็น Decal พร้อมพรีวิวรูปภาพ Texture ในหน้าต่าง Properties และมี Attributes ระบุ AssetId, Category, SubCategory ชัดเจน; สร้างสคริปต์ `tools/art/build_assets_tree.py` และ `tools/art/setup_assets_tree.luau` รันผ่าน StudioBridge อัปเดตโครงสร้างอัตโนมัติ — ผ่าน check.mjs สะอาด 100% ไร้ error และไร้อักขระต้องห้าม
+- 2026-11-25 02:23 — 04A ออกแบบตัวเลือก Catch Card 4 แบบใหม่ใน Figma (`3816:1886`, section "04A · Catch Card — 4 options" บนหน้า Out Space ที่ x=4500 y=7855): A Trophy Stage (กรอบบ่อน้ำ + ไฟส่องหลังปลา + แท่นรางวัล), B Split Showcase (แนวนอนแบ่งซ้ายรูปสไตล์ Item Slot / ขวาข้อมูล), C Ribbon Crest (แถบหัวสีพาสเทลขอบคลื่น + ป้ายลอยบนขอบ), D Compact Banner (การ์ดเตี้ยแบบ Toast Banner) ใช้ข้อมูลจำลอง Glowing Glow Eel และรูปที่มีอยู่จริงครบทั้ง 17 ช่อง (ภาพ: `docs/figma/catch_card_options.png`, สคริปต์: `docs/figma/catch_card_options.py`) — ไม่ได้แตะ `3492:16825` และยังไม่แก้โค้ดเกม รอผู้ใช้เลือกแบบ
+- 2026-11-25 02:29 — 04B ออกแบบ Catch Card 4 แบบแนวสดใสตามสไตล์ Main Menu (`3539:30646`) ใน Figma (`3817:2089`, section "04B · Catch Card (Main Menu Bright) — 4 options" ที่ x=4500 y=9220): กรอบกระจกฝ้าขาวโปร่ง + แถบหัวไล่เฉดฟ้าและขอบคลื่นหลายลอน + วงกลม/แคปซูลพาสเทลขอบขาว + ดวงอาทิตย์และประกายแสง (A Sunny Wave Showcase, B Glass Pop Tiles, C Pastel Bubble Split, D Sky Ribbon Toast) เติมรูปจริงครบ 16 ช่อง (ภาพ: `docs/figma/catch_card_bright_options.png`, สคริปต์: `docs/figma/catch_card_bright_options.py`) — ไม่ได้แตะ `3492:16825` หรือ section เดิม รอผู้ใช้เลือกแบบ
+- 2026-11-25 02:37 — 04C ปรับต่อจากแบบ D. Sky Ribbon Toast ตามคำสั่งผู้ใช้ (`3817:2321`, section "04C · Catch Card — D + Item Slot (3 tweaks)" ที่ x=4500 y=10580): เปลี่ยนรูปปลาเป็น Item Slot card (พื้นขาว มุมสามเหลี่ยม Rarity มุมซ้ายบน กลายพันธุ์มุมซ้ายล่าง ไม่มีตัวเลขจำนวน), เอาขอบ/stroke ออกจาก Pill tag ทุกตัวให้กลับเป็นแบบ Cozy Lake เดิม, และใช้ Tag Rare แบบเดิมวางบนพื้นครีมเพื่อความคมชัด 3 รูปแบบย่อย (D1 Rare เหนือชื่อ + รางวัลพาสเทล, D2 ป้าย NEW! มุม Item Slot + ชิปรางวัลมาตรฐาน, D3 Item Slot วางพาดทับขอบคลื่นแบบ Avatar ใน Main Menu) เติมรูปจริงครบ 12 ช่อง (ภาพ: `docs/figma/catch_card_d_tweaks.png`, สคริปต์: `docs/figma/catch_card_d_tweaks.py`) — รอผู้ใช้เลือกเพื่อทำ FINAL และลงโค้ดเกม
+- 2026-11-25 02:58 — 04D จัดวาง D2 ใหม่พร้อมทดสอบ Tag/Badge ครบทุกกรณีไม่ให้หลุดขอบใน Figma (`3819:2704`, section "04D · Catch Card — D2 Layout & Max Tag Reference" ที่ x=4500 y=11260): ความกว้างการ์ด 528 (กระจกฝ้า 552), คอลัมน์ขวา 368px พร้อม auto-wrap ทั้งชื่อปลา/Tags/Breakdown; แสดง 3 สถานะ (1. ปกติ Rare+Mut+New, 2. เต็มแม็กซ์ Void-Touched Ancient Coelacanth + Legendary + Streak x10 + HOT x3 + PERFECT + HOTSPOT + 5 Breakdown pills, 3. ต่ำสุด Auto Common) เติมรูปครบ 10 ช่อง (ภาพ: `docs/figma/catch_card_d2_spec.png`, สคริปต์: `docs/figma/catch_card_d2_spec.py`) — ผ่านการตรวจภาพแล้ว รอยืนยันลงโค้ดจริง
+- 2026-11-25 03:07 — 04E ปรับต่อจากการ์ดที่ผู้ใช้แก้เองใน `3817:2387` (Sky Ribbon ล้วนไม่มีป้ายด้านบน, Item Slot สะอาดไม่มี NEW! เกาะมุม, Pill ไร้ขอบ, Rarity Tag แบบปัจจุบันบนพื้นครีม, ชิปรางวัลมาตรฐาน) ใน Figma (`3820:2889`, section "04E · Catch Card — Clean Sky Ribbon + Zero Clipping" ที่ x=4500 y=11980) ทำ 3 รูปแบบพร้อมทดสอบ Max Stress Test ไม่ให้ HOTSPOT หรือ Tag อื่นล้นขอบ: 1. Weight Under Slot + 1-Line Tags, 2. Identity Top + Meta Under Name, 3. Full-Width Breakdown Footer (ภาพ: `docs/figma/catch_card_refined_d2.png`, สคริปต์: `docs/figma/catch_card_refined_d2.py`) — เติมรูปครบ 24 ช่อง, ไม่ได้แตะ `3817:2387` เดิม รอเลือกแบบเพื่อทำ FINAL และลงโค้ดจริง
+- 2026-11-25 03:21 — 04G ออกแบบ Catch Card สไตล์ Sunny Wave + Left Alignment ที่ตัด Tag ซ้ำออกทั้งหมด (รวมตัวคูณไว้ครั้งเดียว ไม่ซ้ำ `Manual`/`Manual x1.5` และ `PERFECT`/`Perfect +0.25`) 4 แบบบน Figma (`3821:3406`, section "04G · Catch Card — No Duplicate Tags (4 options)" ที่ x=4500 y=13980): A Single Unified Row, B Facts Above / Icon Multipliers Below, C 3492:16825 Top Tags + Split Non-Dup, D Compact Identity Row + Bonus Strip — เติมรูปจริงครบ 16 ช่อง (ภาพ: `docs/figma/catch_card_no_dup.png`, สคริปต์: `docs/figma/catch_card_no_dup.py`) — รอเลือกแบบเพื่อทำ FINAL และลงโค้ดจริง
+- 2026-11-25 03:26 — 04H ทำตัวอย่าง Full Tag Stress Test ของทั้ง 4 แบบจาก `04G` (`3821:3603`, section "04H · Catch Card — No Duplicate Tags (Full Tag)" ที่ x=4500 y=15430) ใช้เคสยาวสุด `Void-Touched Ancient Coelacanth` + `LEGENDARY` + `NEW!` + `600.0 kg` + `HOTSPOT` + `Void-Touched x5` + `Manual x1.5` + `Perfect +0.25` + `Streak x10 +50%` + `HOT x3` + `+999.9k` + `+33` — เติมรูปครบ 16 ช่อง ไม่ล้นขอบทุกแบบ (ภาพ: `docs/figma/catch_card_no_dup_full.png`, สคริปต์: `docs/figma/catch_card_no_dup_full.py`) — รอเลือกแบบเพื่อทำ FINAL และลงโค้ดจริง
+- 2026-11-25 03:35 — นำ **Catch Card แบบ D (Compact Identity Row + Bonus Strip)** จาก `04G`/`04H` (`3821:3554` / `3821:3763`) ลงโค้ดเกมจริงแล้ว (`src/client/UI/Screens/Components.luau` + `src/client/Controllers/HUDController.luau`): กรอบกระจกฝ้าขาว 424px พร้อม `slice_shadow_glass`, หัวคลื่นฟ้า `HubSkyTop -> HubSkyBottom` + `shape_wave_edge` + ฟองน้ำ/ดาว, `NEW!` มุมซ้ายบน, `MutationBadge` วงกลมพาสเทลขอบขาวมุมขวาบน, `IdentityRow` (`Rarity`, `Weight`, `HOTSPOT`), ชื่อปลา wrap อัตโนมัติ, ชิป `Coins` / `Gems` มาตรฐาน, และแถบ `Bonuses` แบบไม่ซ้ำ (รวม `Mutation xN`, `Manual x1.5`/`Auto`, `Perfect +0.25`, `Streak xN +X%`, `HOT xN`) + ซิงค์ความสูงกระจกฝ้าตาม `Card.AbsoluteSize.Y`; `node tools/check.mjs` ผ่าน 0 error ไร้อักขระต้องห้าม, bake `Components` ลง Studio (`StarterGui.Components`, 205 instances) แล้ว, พรีวิวตรวจภาพใน Studio Edit mode ทั้งเคสปกติ (`424x375`) และ Max Tag (`424x431`) ตรง Figma — ยังไม่ได้กด Save (Ctrl+S) และยังไม่ได้ทดสอบตกปลาจริงใน Play
+  - [ ] ทดสอบ Play: กด Ctrl+S ก่อนหากต้องการเซฟ UI จากนั้น Play → ตกปลาแบบ Manual (เช็ค `NEW!`, `MutationBadge` ถ้ากลายพันธุ์, `RARE | kg | HOTSPOT`, `Coins`/`Gems`, และแถบ `Bonuses` ที่ไม่ซ้ำกัน), ทดสอบ Auto (`Auto` ในแถบ `Bonuses`), และทดสอบถือ Streak/Hot Fish/ชื่อยาวว่ากรอบกระจกฝ้าปรับความสูงพอดีไม่ล้นขอบ
+- 2026-11-25 03:45 — 04I Export art คลื่นและดาวประกายแสงให้ตรงกับ Figma แบบ D (`3823:3816`, section "04I · Catch Card — Assets (export)" ที่ x=4500 y=16880): `assets/ui-global/shape_wave_catch.png` (800x44 RGBA, คลื่น 8 ลอนสีขาว tintable) และ `assets/ui-global/icon_sparkle.png` (128x128 RGBA, ประกาย 4 แฉกสีขาว tintable); ลงทะเบียนใน `assets/catalog.json` + `tools/art/extract_assets.py`, รัน `sync_ui_assets.py` (208/211), อัปเดต `Components.luau` ให้ชี้มาที่คีย์ใหม่ + `node tools/check.mjs` ผ่าน + bake `Components` แล้ว — รอผู้ใช้รัน `upload_assets.py` + `resolve_decals.mjs` แล้ว bake `Components` ซ้ำ + Ctrl+S
+- 2026-11-25T04:47:45+07:00 — C42 สร้าง The Drowned Meridian ใน Animux ผ่าน MCP ตรวจภาพตามจังหวะหลักและเริ่มเล่นพรีวิว 1x แล้ว ส่งมอบ .anmx ฝัง PNG 27 ชิ้น พร้อมชีตพื้นดำ 3 ชุด
+- 2026-11-25T04:58:36+07:00 — C42 เรนเดอร์ The Drowned Meridian เป็น MP4 H.264 จาก Animux ที่ 1920x1080, 30 fps, 16 วินาที ตรวจถอดรหัสครบ 480 เฟรม และส่งมอบไฟล์วิดีโอไว้นอกโปรเจกต์ Roblox
+- 2026-11-25T12:09:53+07:00 — C43 สร้าง Boreal Undertow ผ่าน Animux MCP พร้อม PNG 27 ชิ้นและชีตพื้นดำ 3 ชุด ตรวจพรีวิวและ MP4 24 วินาทีที่ 1080p60 พร้อมเสียงสเตอริโอ
+- 2026-11-25T16:42:09+07:00 — C44 สร้าง Nebula Koi ผ่าน Animux MCP โดยใช้ PNG และ SFX จากโปรเจกต์ ตรวจพรีวิวและ MP4 5.6 วินาทีที่ 1080p60 พร้อมเสียงสเตอริโอ
+- 2026-11-25T16:54:56+07:00 — C44 ปรับ Nebula Koi Reveal ให้เปิดจอดำ เพิ่มแสงส่งสัญญาณสามจังหวะ วงน้ำกับเกล็ดดาวรวมพลัง และช่วงเงียบก่อนระลอกแตก ตรวจ MP4 6.4 วินาทีที่ 1080p60 พร้อมเสียง
+- 2026-11-25T17:07:51+07:00 — C44 ปรับ Nebula Koi เป็นช็อตจอดำ 8.4 วินาที จัดวงเวทและคาร์ปคู่ที่กลางจอ ตัดภาพฉากและข้อความจากไทม์ไลน์ และตรวจเฟดจนโปร่งใสก่อน Marker ResultReady
+- 2026-11-25T17:43:01+07:00 — C44 เปลี่ยนวงเวท Nebula Koi เป็นวงพลังงานน้ำม่วงชมพูและระลอก ImageGen ลด Glow และเผื่อขอบ PNG เพิ่มจังหวะซูมเข้ากลางและเสียงวูบช่วง 7.60–8.01 วินาที ตรวจไฟล์ MP4 1080p60 และเฟดโปร่งใสที่ 8.27
+- 2026-11-25T18:53:55+07:00 — C44 เปลี่ยน 07 Lavender koi spirit เป็นสไปรต์ออร่า Low Detail 4 ท่าแบบหัวตรงจุดเดียวกัน ไล่โค้งตามทางว่าย จัด PNG แอตลาส 512x512 และตรวจ MP4 ฉบับล่าสุด
+- 2026-11-25T19:07:53+07:00 — C44 เพิ่ม Lotus-pink แบบ Low Detail ให้คาร์ปทั้งคู่มีท่าสะบัดหางและโค้งเข้าหากัน แยกจังหวะวงน้ำกับประกาย และตรวจแอตลาส PNG กับคลิป 1080p60
+- 2026-11-26 04:55 — ออกแบบโครงสร้าง Aura VFX v2 ใหม่ทั้งหมดตามผลตรวจพรีวิว (`docs/imprement_v2.md` + `docs/PROMPTS_V2_COPY.md`): ยึดสไตล์ FrostPearl หมอกฟุ้งห่อหุ้มร่างกายทั้ง 15 ออร่า, ตัด Ground 100% (0 เลเยอร์), ตัดเส้นเปลวไฟยุกยิกและสัตว์ 2D ออกจาก VFX (เก็บไฟล์เก่าไว้บนดิสก์เป็น Source), กู้คืน Hero Relics เป็น `sprite` ลอยค้างถาวร, คง Chronos Clockwork & Astrolabe, ขยาย 3 ดวงตา/ดาวพร้อมขอบเฟดใหญ่, และลดงานเจนภาพใหม่เหลือเพียง 10 ภาพ (`assets/vfx/raw_v2/00..09.png` แบ่งเป็น 2 Batch x 5 ภาพสำหรับ Codex) พร้อมกฎ `AGENTS.md` (0 อักขระต้องห้าม) — รอผู้ใช้รัน Codex Batch 1 และ Batch 2 ก่อนแปลง Transparent และสร้าง `project.json` รอบ v2
+- 2026-11-26 12:52 — ดำเนินการยกเครื่อง Aura VFX v2 ครบทั้ง 15 ออร่าสำเร็จ (`SparklingDew` ถึง `CelestialLeviathan`):
+  1) แปลงและตัดกริด `assets/vfx/raw_v2/00..09.png` (`1254x1254` พื้นดำ `#000000`) ด้วยวิธี Unmix Screen Alpha + หาจุดตัดหุบเขามืด (Valley Seam Cut) และจัดกึ่งกลางแกนแสง/วงแหวนลง `512x512` RGBA PNG (`assets/vfx/transparent_v2/00..09/`, 90 ชิ้น, `border_max <= 4` ทุกไฟล์; `00` แปลงเป็น Pure White Luma RGBA เพื่อย้อมสีได้ทุกโทนรวมถึงหมอกมืด `AbyssalShadow` โดยไม่เกิดขอบดำ)
+  2) สำรอง `project.json` v1 เดิมไว้ที่ `build/aura-project-backups/v1/` และสร้าง `project.json` + `export/` ใหม่ทั้ง 15 ออร่า (`assets/vfx/aura/*/project.json` + `export/` ที่มีเฉพาะไฟล์ที่ใช้งานจริงพร้อมแปลง Luma และหมุน `_beam.png` 90 องศา): `0` เลเยอร์พื้น (`ground`), `0` สัตว์ 2D, `0` เส้นเปลวไฟยุกยิกหน้าอก, ใช้ Volumetric Shroud รอบตัวตาม Rarity 1..15, ยก Hero Relics (`06_kelp_leaf`, `08_coral_pearl/polyp`, `16_solar_crystal`, `ASSET_P04_R2C1`, `30_lotus_petal_a/b`, `30_jade_scale_a/b`, `39_sun_pearl_vfx`, `GoldenScale`, `47_crystal_a/b/c`, `47_constellation`, `47_star_8pt`) เป็น `sprite` ลอยโคจรถาวร, คง `Chronos Clockwork` (`33..35`) & `Astrolabe` (`44..46`) & `Black Hole Singularity` (`23..24`), และขยาย `Tri-Star Eyes` พร้อมขอบเฟดกว้าง (`04` + `00_R2C1`)
+  3) ผ่าน `project.mjs validate` ครบ 15/15 ออร่า (`layers: 9..54 <= 96`, `peakParticles: 16.9..40.8 <= 128`), คงไฟล์ Source เดิมใน `assets/vfx/raw/` และ `assets/vfx/transparent/` ไว้ครบตามคำสั่ง
+  - [ ] เปิดพรีวิวตรวจสอบใน Particle Editor (`tools/particle-editor`) หรือนำเข้า Roblox Studio ตรวจสเกลหมอกห่อหุ้มตัว, ความสว่างเฟดของ Tri-Star, และวงโคจร Hero Relics ใน `CelestialLeviathan`, `DragonEmperor`, `SerpentOfTheVoid`, `LotusNaga`, `AbyssalShadow`, `FrostPearl` และระดับ Common-Epic
+- 2026-11-26 19:46 — ถอด Billboard สติกเกอร์ High-Res และวงเวทย์หมุนโคจรรอบตัวออกจากทุกออร่า v2 (`KelpWhisper`, `CoralHeart`, `TidalBloom`, `SolarFlare`, `FrostPearl`, `NebulaKoi`, `LotusNaga`, `DragonEmperor`, `CelestialLeviathan`):
+  - ลบวงโคจร `orbit()` (`position.x/z` keyframes) ทั้งหมด, ลบภาพวาด High-Res (`06_kelp_leaf`, `08_coral_pearl/polyp`, `16_solar_crystal`, `ASSET_P04_R2C1`, `05_petals_foam`, `05_stardust_scales`, `30_lotus_petal_a/b`, `30_jade_scale_a/b`, `39_sun_pearl_vfx`, `GoldenScale`, `47_crystal_a/b/c`, `47_constellation`, `47_star_8pt`) ออกจาก `project.json` และ `export/` (คงไฟล์ไว้บนดิสก์เป็น Source สำหรับใช้งานจุดอื่น)
+  - ปรับ `DragonEmperor` Crown เป็น Golden Tri-Star Eyes, คง `Chronos Clock` & `Astrolabe` & `Tri-Star Eyes` ให้ลอยขึ้น-ลงในแกนเดียวตรงแนวเดียวตามตัวละคร (`follow: "character"`, `position.y` เท่านั้น ไม่มีส่าย/หมุนเอียงแกน), และตรวจยืนยัน `0` orbit keyframes + `project.mjs validate` 15/15 + `node tools/check.mjs` ผ่าน 100%
