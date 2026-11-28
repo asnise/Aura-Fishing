@@ -8,7 +8,7 @@
 --             (filled by the controller from the player's bag / the hot fish of the hour)
 --   Busy      greeting used instead when the bag has fish (Marlin) - optional
 --   Talk      lines for the "Just chatting" choice (cycled in order)
---   Choices   up to 4 speech-bubble buttons: { Label, Icon (UIAssets key), Action }
+--   Choices   1 to 3 speech-bubble buttons (never more: Registry rejects 4+): { Label, Icon (UIAssets key), Action }
 --     Action.Kind = "SellAll"            sell every fish (same confirm as the HUD SELL ALL)
 --                 "HotFish"              say which fish sell for more this hour
 --                 "Banner", Banner = id  open a gacha page (Config/AuraBanners)
@@ -49,8 +49,7 @@ local Dialogues: { [string]: Npc } = {
 		Choices = {
 			{ Label = "Sell All Fish", Icon = "icon_fish", Action = { Kind = "SellAll" } },
 			{ Label = "Hot fish today?", Icon = "icon_flame", Action = { Kind = "HotFish" } },
-			{ Label = "Browse gear", Icon = "icon_reel", Action = { Kind = "Menu", Menu = "Shop" } },
-			{ Label = "Fuse rods", Icon = "icon_star", Action = { Kind = "Fusion" } }, -- replaced "Just chatting" (4 choices max in the bake)
+			{ Label = "Fuse rods", Icon = "icon_star", Action = { Kind = "Fusion" } }, -- 3 choices max: "Just chatting" and "Browse gear" (the HUD Shop button) were dropped
 		},
 	},
 	Sela = {

@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "name": "Fishing Hotspot",
+  "duration": 12,
+  "loop": true,
+  "scene": {
+    "background": "#12323a",
+    "glow": "#28535a",
+    "grid": false,
+    "mannequin": false,
+    "characterYaw": 0,
+    "light": {
+      "enabled": false,
+      "color": "#ffffff",
+      "brightness": 2,
+      "range": 16
+    },
+    "camera": {
+      "yaw": 0.42,
+      "pitch": 0.91,
+      "zoom": 0.47
+    }
+  },
+  "assets": [
+    {
+      "id": "boundary",
+      "name": "boundary.png",
+      "path": "textures/boundary.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "caustics",
+      "name": "caustics.png",
+      "path": "textures/caustics.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "bubble",
+      "name": "bubble.png",
+      "path": "textures/bubble.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "spark",
+      "name": "spark.png",
+      "path": "textures/spark.png",
+      "matte": "rgba"
+    }
+  ],
+  "layers": [
+    {
+      "id": "caustics",
+      "name": "Shallow water shimmer",
+      "assetId": "caustics",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0.08,
+        0
+      ],
+      "size": [
+        8.8,
+        8.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.37,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 12,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "world",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "ground",
+        "tilt": 0,
+        "spin": -30,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "boundary",
+      "name": "Gold fishing boundary",
+      "assetId": "boundary",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0.14,
+        0
+      ],
+      "size": [
+        9.95,
+        9.95
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.9,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 12,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "world",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "ground",
+        "tilt": 0,
+        "spin": 30,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "bubble",
+      "name": "Rising bubbles",
+      "assetId": "bubble",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0.13,
+        0
+      ],
+      "size": [
+        0.82,
+        0.82
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.94,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 12,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 11,
+        "lifetime": 1.45,
+        "speed": 1.35,
+        "spread": 28,
+        "radius": 3.15,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.2,
+        "spin": 22,
+        "sizeEnd": 0.25,
+        "seed": 245,
+        "randomFrame": false,
+        "radial": false,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "spark",
+      "name": "Surface glints",
+      "assetId": "spark",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0.13,
+        0
+      ],
+      "size": [
+        1.15,
+        1.15
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.68,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 12,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 4,
+        "lifetime": 0.85,
+        "speed": 0.45,
+        "spread": 30,
+        "radius": 3.3,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0,
+        "spin": 12,
+        "sizeEnd": 0.25,
+        "seed": 248,
+        "randomFrame": false,
+        "radial": false,
+        "prewarm": true,
+        "burst": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "version": 1,
+  "name": "Naga Tide World Event",
+  "duration": 60,
+  "loop": true,
+  "scene": {
+    "background": "#102c31",
+    "glow": "#26514a",
+    "grid": false,
+    "mannequin": false,
+    "characterYaw": 0,
+    "light": {
+      "enabled": false,
+      "color": "#ffffff",
+      "brightness": 2,
+      "range": 16
+    },
+    "camera": {
+      "yaw": 0.42,
+      "pitch": 0.92,
+      "zoom": 0.25
+    }
+  },
+  "assets": [
+    {
+      "id": "boundary",
+      "name": "boundary.png",
+      "path": "textures/boundary.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "caustics",
+      "name": "caustics.png",
+      "path": "textures/caustics.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "beacon",
+      "name": "beacon.png",
+      "path": "textures/beacon.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "spark",
+      "name": "spark.png",
+      "path": "textures/spark.png",
+      "matte": "rgba"
+    }
+  ],
+  "layers": [
+    {
+      "id": "caustics",
+      "name": "Water caustics",
+      "assetId": "caustics",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0.04,
+        0
+      ],
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.32,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 60,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "world",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "ground",
+        "tilt": 0,
+        "spin": -6,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "boundary",
+      "name": "Fishing boundary",
+      "assetId": "boundary",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0.05666666666666667,
+        0
+      ],
+      "size": [
+        17.166666666666668,
+        17.166666666666668
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.84,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 60,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "world",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "ground",
+        "tilt": 0,
+        "spin": 6,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "beacon",
+      "name": "Tide beacon",
+      "assetId": "beacon",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3,
+        0
+      ],
+      "size": [
+        2.3333333333333335,
+        6.666666666666667
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.74,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 60,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "id": "mx0iqldd12q",
+              "time": 0,
+              "value": 0.74,
+              "mode": "auto",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mx0iqlde297",
+              "time": 15,
+              "value": 0.57,
+              "mode": "auto",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mx0iqlde3qn",
+              "time": 30,
+              "value": 0.74,
+              "mode": "auto",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mx0iqlde4kl",
+              "time": 45,
+              "value": 0.57,
+              "mode": "auto",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mx0iqlde5mo",
+              "time": 60,
+              "value": 0.74,
+              "mode": "auto",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "spark",
+      "name": "Rising water sparks",
+      "assetId": "spark",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0.09999999999999999,
+        0
+      ],
+      "size": [
+        0.5333333333333333,
+        0.5333333333333333
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.85,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 60,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 8,
+        "lifetime": 3.5,
+        "speed": 0.39999999999999997,
+        "spread": 26,
+        "radius": 4.833333333333333,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.12,
+        "spin": 20,
+        "sizeEnd": 0.22,
+        "seed": 8674,
+        "randomFrame": false,
+        "radial": false,
+        "prewarm": true,
+        "burst": 0
+      }
+    }
+  ]
+}

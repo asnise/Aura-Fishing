@@ -12,10 +12,94 @@ export type Timing = {
 	start: number, duration: number, speed: number, offset: number,
 	fadeIn: number, fadeOut: number,
 }
+export type Key = { time: number, value: number, mode: string, inSlope: number, outSlope: number, broken: boolean }
+export type Track = { property: string, keys: { Key } }
 export type Grid = {
 	columns: number, rows: number, left: number, top: number,
 	cellWidth: number, cellHeight: number, gap: number,
 }
+
+local function autoSlope(keys: { Key }, index: number): number
+	local previous, key, following = keys[index - 1], keys[index], keys[index + 1]
+	if not previous or not following then
+		return 0
+	end
+	if (key.value - previous.value) * (following.value - key.value) <= 0 then
+		return 0
+	end
+	return (following.value - previous.value) / math.max(1e-6, following.time - previous.time)
+end
+
+local function outSlope(keys: { Key }, index: number): number
+	local key, following = keys[index], keys[index + 1]
+	if key.mode == "free" then
+		return key.outSlope
+	elseif key.mode == "linear" and following then
+		return (following.value - key.value) / math.max(1e-6, following.time - key.time)
+	end
+	return autoSlope(keys, index)
+end
+
+local function inSlope(keys: { Key }, index: number): number
+	local key, previous = keys[index], keys[index - 1]
+	if key.mode == "free" then
+		return if key.broken then key.inSlope else key.outSlope
+	elseif key.mode == "linear" and previous then
+		return (key.value - previous.value) / math.max(1e-6, key.time - previous.time)
+	end
+	return autoSlope(keys, index)
+end
+
+-- Value of a keyframe track at a project time (auto / linear / step / free Hermite tangents).
+function Playback.evalTrack(track: Track, time: number): number
+	local keys = track.keys
+	local count = #keys
+	if count == 0 then
+		return 0
+	elseif time <= keys[1].time then
+		return keys[1].value
+	elseif time >= keys[count].time then
+		return keys[count].value
+	end
+	local low, high = 1, count
+	while high - low > 1 do
+		local middle = (low + high) // 2
+		if keys[middle].time <= time then
+			low = middle
+		else
+			high = middle
+		end
+	end
+	local first, second = keys[low], keys[high]
+	if first.mode == "step" then
+		return first.value
+	end
+	local span = second.time - first.time
+	local s = (time - first.time) / span
+	local m0, m1 = outSlope(keys, low) * span, inSlope(keys, high) * span
+	local s2 = s * s
+	local s3 = s2 * s
+	return (2 * s3 - 3 * s2 + 1) * first.value + (s3 - 2 * s2 + s) * m0 + (-2 * s3 + 3 * s2) * second.value + (s3 - s2) * m1
+end
+
+function Playback.findTrack(tracks: { Track }?, property: string): Track?
+	if type(tracks) ~= "table" then
+		return nil
+	end
+	for _, track in tracks do
+		if track.property == property then
+			return track
+		end
+	end
+	return nil
+end
+
+-- Rotate a vector about the Y axis (same convention as the editor's parent / child layers).
+function Playback.rotateY(vector: Vector3, degrees: number): Vector3
+	local radians = math.rad(degrees)
+	local cosine, sine = math.cos(radians), math.sin(radians)
+	return Vector3.new(vector.X * cosine - vector.Z * sine, vector.Y, vector.X * sine + vector.Z * cosine)
+end
 
 function Playback.frameGrid(sheet: Sheet, width: number, height: number): Grid?
 	local columns, rows = sheet.columns, sheet.rows
@@ -107,13 +191,13 @@ function Playback.playhead(duration: number, loop: boolean, elapsed: number): nu
 	return if loop then time % duration else math.min(duration, time)
 end
 
-function Playback.particleRange(rate: number, lifetime: number, burstSize: number, clock: number, limit: number): (number, number, number)
+function Playback.particleRange(rate: number, lifetime: number, burstSize: number, clock: number, limit: number, prewarm: boolean?): (number, number, number)
 	if clock < 0 then
 		return 0, 1, 0
 	end
 	local burst = if clock < lifetime then math.min(burstSize, limit) else 0
 	local last = math.floor(clock * rate)
-	local first = math.max(1, math.floor((clock - lifetime) * rate) + 1, last - limit + burst + 1)
+	local first = math.max(if prewarm then -math.huge else 1, math.floor((clock - lifetime) * rate) + 1, last - limit + burst + 1)
 	return burst, first, last
 end
 

@@ -23,6 +23,7 @@ local Products = require(Config.Products)
 local MasteryCfg = require(Config.Mastery)
 local AuraStarsCfg = require(Config.AuraStars)
 local QuestsCfg = require(Config.Quests)
+local QuestMilestonesCfg = require(Config.QuestMilestones)
 local SkillsCfg = require(Config.Skills)
 local TideEventsCfg = require(Config.TideEvents)
 local Credits = require(Config.Credits)
@@ -51,6 +52,7 @@ local Registry = {
 	Mastery = MasteryCfg,
 	AuraStars = AuraStarsCfg,
 	Quests = QuestsCfg,
+	QuestMilestones = QuestMilestonesCfg,
 	Skills = SkillsCfg,
 	TideEvents = TideEventsCfg,
 	Credits = Credits,
@@ -221,7 +223,7 @@ for id, npc in Dialogues do
 	check(type(npc.Prompt) == "string", `{w}: needs Prompt (ProximityPrompt name)`)
 	check(#npc.Greetings > 0, `{w}: needs at least one Greetings line`)
 	check(#npc.Talk > 0, `{w}: needs at least one Talk line`)
-	check(#npc.Choices >= 1 and #npc.Choices <= 4, `{w}: 1..4 Choices (the screen has 4 bubbles)`)
+	check(#npc.Choices >= 1 and #npc.Choices <= 3, `{w}: 1..3 Choices (a dialogue never shows more than 3)`)
 	for i, c in npc.Choices do
 		local cw = `{w}.Choices[{i}]`
 		local k = c.Action and c.Action.Kind
@@ -331,6 +333,12 @@ for id, q in QuestsCfg do
 	if q.Kind == "CatchRarity" then
 		check(q.Rarity ~= nil and Rarities[q.Rarity :: string] ~= nil, `{w}: CatchRarity needs a valid Rarity`)
 	end
+end
+for id, ms in QuestMilestonesCfg do
+	local w = `QuestMilestones.{id}`
+	check(ms.Group == "Daily", `{w}: unknown Group '{ms.Group}' (only "Daily" has a quest list today)`)
+	check(ms.Kind == "QuestsDone", `{w}: unknown Kind '{ms.Kind}' (new kind = count it in QuestService.milestoneAdd + add it here)`)
+	check(ms.RewardGems >= 0, `{w}: RewardGems must be >= 0`)
 end
 check(questCount >= Features.Quests.PerDay, `Quests: need at least Features.Quests.PerDay ({Features.Quests.PerDay}) quests`)
 

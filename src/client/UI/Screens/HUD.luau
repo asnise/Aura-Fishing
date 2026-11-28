@@ -114,9 +114,70 @@ function Screen.StyleDepthButton(depth: any)
 		end
 	end
 	circleIcon(depth, "ui/status/bobber", T.TintSky)
-	depth.Value.Visible = false -- the popup shows the number; HUDController still keeps the text current
+	-- depth label: a small cream pill across the bottom edge of the circle (HUDController keeps the text current)
+	local label = depth.Value
+	label.Visible = true
+	label.AnchorPoint = Vector2.new(0.5, 1)
+	label.Position = UDim2.new(0.5, 0, 1, 6)
+	label.AutomaticSize = Enum.AutomaticSize.X
+	label.Size = UDim2.fromOffset(0, 20)
+	label.BackgroundColor3 = T.Panel
+	label.BackgroundTransparency = 0
+	label.TextColor3 = T.Text
+	label.TextScaled = false
+	label.TextSize = 14
+	label.FontFace = T.FontBadge
+	label.ZIndex = 5
+	if not label:FindFirstChildOfClass("UICorner") then
+		New.Pill().Parent = label
+	end
+	if not label:FindFirstChildOfClass("UIPadding") then
+		New("UIPadding", { PaddingLeft = UDim.new(0, 8), PaddingRight = UDim.new(0, 8), Parent = label })
+	end
 	if not depth:FindFirstChild("Hit") then
 		New("TextButton", { Name = "Hit", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", ZIndex = 4, Parent = depth })
+	end
+end
+
+-- Radial progress ring around a round button (Auto: one lap = one auto catch). Two clipped half-circles, each with a
+-- stroke whose UIGradient has a hard edge at 50% and is rotated to reveal a wedge: right half 0-180 deg, left half 180-360.
+-- Returns set(progress 0..1 | nil); nil hides the ring.
+function Screen.AttachCycleRing(button: GuiObject, color: Color3): (number?) -> ()
+	local old = button:FindFirstChild("CycleRing")
+	if old then
+		old:Destroy()
+	end
+	local ring = New("Frame", { Name = "CycleRing", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, 14, 1, 14), BackgroundTransparency = 1, Visible = false, ZIndex = 8, Active = false, Parent = button })
+	local THICK = 5
+	local function half(name: string, rightSide: boolean)
+		local clip = New("Frame", { Name = name, Position = UDim2.fromScale(if rightSide then 0.5 else 0, 0), Size = UDim2.fromScale(0.5, 1), BackgroundTransparency = 1, ClipsDescendants = true, ZIndex = 8, Parent = ring })
+		local disc = New("Frame", {
+			Name = "Disc",
+			Position = if rightSide then UDim2.new(-1, THICK, 0, THICK) else UDim2.fromOffset(THICK, THICK),
+			Size = UDim2.new(2, -THICK * 2, 1, -THICK * 2),
+			BackgroundTransparency = 1,
+			ZIndex = 8,
+			Parent = clip,
+		})
+		New("UICorner", { CornerRadius = UDim.new(0.5, 0), Parent = disc })
+		local stroke = New("UIStroke", { Color = color, Thickness = THICK, ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Parent = disc }) :: UIStroke
+		local gradient = New("UIGradient", {
+			Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.4999, 0), NumberSequenceKeypoint.new(0.5, 1), NumberSequenceKeypoint.new(1, 1) }),
+			Rotation = 0,
+			Parent = stroke,
+		}) :: UIGradient
+		return gradient
+	end
+	local rightGradient, leftGradient = half("Right", true), half("Left", false)
+	return function(progress: number?)
+		if progress == nil then
+			ring.Visible = false
+			return
+		end
+		ring.Visible = true
+		local angle = math.clamp(progress, 0, 1) * 360
+		rightGradient.Rotation = math.clamp(angle, 0, 180)
+		leftGradient.Rotation = 180 + math.clamp(angle - 180, 0, 180)
 	end
 end
 
@@ -179,8 +240,9 @@ function Screen.LayoutFishingDock(dock: any, size: Vector2, touch: boolean, uiSc
 	dock.Position = UDim2.new(1, -12, 1, if touch then -math.floor(180 * factor) else -12)
 
 	dock.Bag.AnchorPoint = Vector2.new(1, 0)
-	-- landscape phone (short): the top-right menu row reaches the dock's top, so the Bag chip moves left of Depth
-	dock.Bag.Position = if size.Y < 500 then UDim2.fromOffset(136, 100) else UDim2.fromOffset(350, 0)
+	-- always above the Auto button (top-right of the dock); the short-screen menu row is lifted to the top edge,
+	-- so it no longer reaches the dock
+	dock.Bag.Position = UDim2.fromOffset(350, 0)
 	dock.Bag.Size = UDim2.fromOffset(0, 40)
 
 	-- Sell = round bag icon button (Figma 3762:5764): bottom-left of CAST on touch, left of Depth on PC.

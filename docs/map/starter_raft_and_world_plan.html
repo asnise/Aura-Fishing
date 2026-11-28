@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Fishing — 2D Top-Down Map & World Roadmap Plan</title>
+  <style>
+    :root {
+      --bg-page: #f7f8fa;
+      --bg-sheet: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-dim: #475569;
+      --blue: #0284c7;
+      --blue-text: #0369a1;
+      --blue-bg: #eff8fc;
+      --amber: #92400e;
+      --amber-bg: #fef3c7;
+      --violet: #6d28d9;
+      --violet-bg: #f3e8ff;
+      --teal: #115e59;
+      --teal-bg: #ccfbf1;
+      --slate-soft: #f8fafc;
+      --font-sans: "Noto Sans Thai", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      background: var(--bg-page);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      background: var(--bg-sheet);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+    }
+
+    /* Main Workspace */
+    .container {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .workspace.full-width {
+      grid-template-columns: 1fr;
+    }
+
+    @media (max-width: 1080px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Architectural Sheet */
+    .sheet {
+      background: var(--bg-sheet);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .sheet-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sheet-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sheet-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sheet-meta {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+
+    .layer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      background: var(--slate-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-pill input {
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .svg-stage {
+      width: 100%;
+      background: #ffffff;
+      display: block;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Interactive Hover on Blueprint Nodes */
+    .bp-node {
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .bp-node:hover {
+      opacity: 0.85;
+    }
+
+    .bp-node.selected > rect,
+    .bp-node.selected > circle,
+    .bp-node.selected > polygon {
+      stroke-width: 2.5px !important;
+      stroke: #0f172a !important;
+    }
+
+    /* Side Inspector */
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-sheet);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .card-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-dim);
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .kv-list {
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .kv-k {
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .kv-v {
+      font-family: var(--font-mono);
+      color: var(--ink);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .pill.now { background: var(--teal-bg); color: var(--teal); border-color: #99f6e4; }
+    .pill.future { background: var(--violet-bg); color: var(--violet); border-color: #ddd6fe; }
+    .pill.econ { background: var(--amber-bg); color: var(--amber); border-color: #fde68a; }
+    .pill.water { background: var(--blue-bg); color: var(--blue-text); border-color: #bae6fd; }
+
+    /* Legend grid */
+    .legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .swatch {
+      width: 22px;
+      height: 12px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .swatch-line {
+      width: 22px;
+      height: 0;
+      flex-shrink: 0;
+    }
+
+    /* Section Stack & Tables */
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    table.clean-table th,
+    table.clean-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table.clean-table th {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+      background: var(--slate-soft);
+    }
+
+    table.clean-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+
+    .print-note {
+      font-size: 13px;
+      color: var(--ink-muted);
+      padding: 12px 18px;
+      background: var(--slate-soft);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title">
+        <span>Aura Fishing</span>
+        <span class="brand-tag">2D TOP-DOWN PLAN</span>
+        <span class="brand-tag">MINIMAL LIGHT SPEC</span>
+      </div>
+      <div class="brand-sub">แปลนระดับพื้นที่เกาะเริ่มต้น (แพลอยน้ำขอบเตี้ย) และแผนที่ใหญ่โรดแมพโลก Open Sea</div>
+    </div>
+
+    <div class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-view="island1">01 แปลนเกาะ 1 (แพเริ่มต้น)</button>
+      <button class="tab-btn" data-view="roadmap">02 แผนที่ใหญ่ (โรดแมพ)</button>
+      <button class="tab-btn" data-view="specs">03 ตารางสเปก &amp; ระบบ</button>
+      <button class="tab-btn" data-view="all">แสดงทั้งหมด</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="workspace" id="workspaceGrid">
+      <!-- LEFT: PLAN SHEETS -->
+      <div class="stack">
+
+        <!-- VIEW 1: ISLAND 1 TOP-DOWN + CROSS SECTION -->
+        <section id="sec-island1" class="stack">
+          <div class="sheet">
+            <div class="sheet-head">
+              <div class="sheet-title-group">
+                <div class="sheet-title">แผนที่แปลนมุมมองด้านบน: เกาะ 1 — Driftwood Haven (แพเริ่มต้น)</div>
+                <div class="sheet-meta">ORIGIN (0,0) / FOOTPRINT 174 x 142 STUDS / DECK Y +1.2 ST / FISHING ZONE: StarterBay (0-1000m)</div>
+              </div>
+              <div class="layer-controls">
+                <label class="toggle-pill"><input type="checkbox" id="chk-grid" checked /> กริด 32x32 st</label>
+                <label class="toggle-pill"><input type="checkbox" id="chk-future" checked /> จุดระบบอนาคต</label>
+                <label class="toggle-pill"><input type="checkbox" id="chk-cast" checked /> ระยะตกปลา &amp; Hotspot</label>
+                <label class="toggle-pill"><input type="checkbox" id="chk-flow" checked /> เส้นทางเดินหลัก</label>
+              </div>
+            </div>
+
+            <div class="svg-stage">
+              <!-- Island 1 Top-Down Architectural Plan -->
+              <!-- Scale: 1 stud = 4.5 px | (0,0) = (540, 460) -->
+              <svg id="svg-island1" viewBox="0 0 1100 780" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Thai, Inter, system-ui, sans-serif">
+                <defs>
+                  <!-- Drafting Grid: 32 studs = 144 px -->
+                  <pattern id="grid32" width="144" height="144" patternUnits="userSpaceOnUse" x="540" y="460">
+                    <path d="M 144 0 L 0 0 0 144" fill="none" stroke="#dbeafe" stroke-width="0.9" />
+                    <path d="M 72 0 L 72 144 M 0 72 L 144 72" fill="none" stroke="#eef6fc" stroke-width="0.5" />
+                  </pattern>
+                  <!-- Plank hatching -->
+                  <pattern id="planksH" width="16" height="9" patternUnits="userSpaceOnUse">
+                    <line x1="0" y1="0" x2="16" y2="0" stroke="#e9decb" stroke-width="0.8" />
+                  </pattern>
+                  <pattern id="planksV" width="9" height="16" patternUnits="userSpaceOnUse">
+                    <line x1="0" y1="0" x2="0" y2="16" stroke="#e9decb" stroke-width="0.8" />
+                  </pattern>
+                  <marker id="arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 2 L 8 5 L 0 8 z" fill="#0284c7" />
+                  </marker>
+                  <marker id="arrowSlate" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M 0 2 L 8 5 L 0 8 z" fill="#64748b" />
+                  </marker>
+                </defs>
+
+                <!-- 1. Shallow Water & Lagoon Background -->
+                <rect width="1100" height="780" fill="#eef7fc" />
+                <circle cx="540" cy="460" r="390" fill="#f4fafd" stroke="#d4eaf6" stroke-width="1" />
+                <g id="layer-grid">
+                  <rect width="1100" height="780" fill="url(#grid32)" />
+                </g>
+
+                <!-- 2. Casting Zones, Hotspots & Naga Tide Ring -->
+                <g id="layer-cast">
+                  <!-- Naga Tide minimum safe spawn ring (R = 45 st from Spawn (540, 491.5) -> 202.5 px) -->
+                  <circle cx="540" cy="491.5" r="202.5" fill="none" stroke="#0d9488" stroke-width="1.1" stroke-dasharray="6 5" opacity="0.55" />
+                  <rect x="654" y="198" width="224" height="22" rx="4" fill="#ffffff" stroke="#99f6e4" stroke-width="1" />
+                  <text x="766" y="213" text-anchor="middle" font-size="10.5" fill="#0f766e" font-family="ui-monospace, monospace">NAGA TIDE INNER RING (45-220 st)</text>
+
+                  <!-- Sample Cast Arcs (6-32 st) around outer piers -->
+                  <path d="M 162 424 A 72 72 0 0 1 162 316" fill="none" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.65" />
+                  <text x="106" y="366" text-anchor="end" font-size="10" fill="#0369a1" font-family="ui-monospace, monospace">Cast 6-32 st</text>
+                  <path d="M 945 385 A 72 72 0 0 1 945 485" fill="none" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.65" />
+                  <text x="988" y="438" text-anchor="start" font-size="10" fill="#0369a1" font-family="ui-monospace, monospace">Cast 6-32 st</text>
+                  <path d="M 480 55 A 68 68 0 0 1 600 55" fill="none" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.65" />
+
+                  <!-- Sample Golden Hotspot circles (R = 4 st = 18 px, 9-26 st off edge) -->
+                  <circle cx="118" cy="434" r="18" fill="#fef3c7" fill-opacity="0.7" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 2" />
+                  <text x="118" y="463" text-anchor="middle" font-size="9.5" fill="#92400e">Hotspot +50%</text>
+                  <circle cx="990" cy="492" r="18" fill="#fef3c7" fill-opacity="0.7" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 2" />
+                  <circle cx="672" cy="148" r="18" fill="#fef3c7" fill-opacity="0.7" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 2" />
+                  <text x="672" y="176" text-anchor="middle" font-size="9.5" fill="#92400e">Hotspot</text>
+
+                  <!-- Natural Kit_Nature water lilies & shallow rocks outside cast lane -->
+                  <g opacity="0.85">
+                    <circle cx="385" cy="155" r="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1" />
+                    <circle cx="399" cy="166" r="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1" />
+                    <circle cx="388" cy="153" r="3" fill="#f9a8d4" />
+                    <polygon points="735,620 755,612 768,628 746,638" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" />
+                    <polygon points="245,605 262,598 272,616 250,624" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" />
+                  </g>
+                </g>
+
+                <!-- 3. Raft Structural Decks (All bounds exact: x = 540 + 4.5*X, y = 460 + 4.5*Z) -->
+                <g id="raft-decks">
+                  <!-- Floating log & barrel shadows (visual raft cue around perimeter) -->
+                  <g fill="#dfd2be" stroke="#b5a389" stroke-width="0.8">
+                    <!-- North Rebirth barrels -->
+                    <rect x="470" y="51" width="12" height="7" rx="2" />
+                    <rect x="598" y="51" width="12" height="7" rx="2" />
+                    <rect x="470" y="159" width="12" height="7" rx="2" />
+                    <rect x="598" y="159" width="12" height="7" rx="2" />
+                    <!-- West Pier barrels -->
+                    <rect x="158" y="375" width="7" height="12" rx="2" />
+                    <rect x="158" y="458" width="7" height="12" rx="2" />
+                    <!-- East Pier barrels -->
+                    <rect x="942" y="402" width="7" height="12" rx="2" />
+                    <rect x="942" y="502" width="7" height="12" rx="2" />
+                    <!-- Harbor barrels -->
+                    <rect x="428" y="692" width="14" height="7" rx="2" />
+                    <rect x="638" y="692" width="14" height="7" rx="2" />
+                  </g>
+
+                  <!-- Hub_Plaza: X[-22,22] Z[-20,20] => x=441, y=370, w=198, h=180 -->
+                  <rect x="441" y="370" width="198" height="180" rx="4" fill="#fbf6ee" stroke="#7c664a" stroke-width="1.6" />
+                  <rect x="441" y="370" width="198" height="180" rx="4" fill="url(#planksH)" opacity="0.8" />
+
+                  <!-- Conn_E: X[22,30] Z[-10,10] => x=639, y=415, w=36, h=90 -->
+                  <rect x="639" y="415" width="36" height="90" fill="#f3eadb" stroke="#7c664a" stroke-width="1.2" />
+
+                  <!-- Raft_Market: X[30,68] Z[-24,20] => x=675, y=352, w=171, h=198 -->
+                  <rect x="675" y="352" width="171" height="198" rx="4" fill="#fbf6ee" stroke="#7c664a" stroke-width="1.6" />
+                  <rect x="675" y="352" width="171" height="198" rx="4" fill="url(#planksH)" opacity="0.7" />
+
+                  <!-- Pier_East: X[68,90] Z[-12,12] => x=846, y=406, w=99, h=108 -->
+                  <rect x="846" y="406" width="99" height="108" rx="3" fill="#f6efe3" stroke="#7c664a" stroke-width="1.5" />
+                  <rect x="846" y="406" width="99" height="108" rx="3" fill="url(#planksV)" opacity="0.8" />
+
+                  <!-- Water-level swim step SE: X[54,64] Z[20,25] => x=783, y=550, w=45, h=22 -->
+                  <rect x="783" y="550" width="45" height="22" rx="2" fill="#efe3cf" stroke="#7c664a" stroke-width="1.1" />
+
+                  <!-- Conn_W: X[-30,-22] Z[-10,10] => x=405, y=415, w=36, h=90 -->
+                  <rect x="405" y="415" width="36" height="90" fill="#f3eadb" stroke="#7c664a" stroke-width="1.2" />
+
+                  <!-- Raft_Aura: X[-60,-30] Z[-24,6] => x=270, y=352, w=135, h=135 -->
+                  <rect x="270" y="352" width="135" height="135" rx="6" fill="#fbf6ee" stroke="#7c664a" stroke-width="1.6" />
+                  <!-- Raft_Lounge_SW: X[-56,-30] Z[6,26] => x=288, y=487, w=117, h=90 -->
+                  <rect x="288" y="487" width="117" height="90" rx="4" fill="#f6efe3" stroke="#7c664a" stroke-width="1.5" />
+
+                  <!-- Pier_West: X[-84,-60] Z[-18,2] => x=162, y=379, w=108, h=90 -->
+                  <rect x="162" y="379" width="108" height="90" rx="3" fill="#f6efe3" stroke="#7c664a" stroke-width="1.5" />
+                  <rect x="162" y="379" width="108" height="90" rx="3" fill="url(#planksV)" opacity="0.8" />
+
+                  <!-- Conn_N: X[-12,12] Z[-28,-20] => x=486, y=334, w=108, h=36 -->
+                  <rect x="486" y="334" width="108" height="36" fill="#f3eadb" stroke="#7c664a" stroke-width="1.2" />
+
+                  <!-- Raft_Aquarium: X[-20,20] Z[-52,-28] => x=450, y=226, w=180, h=108 -->
+                  <rect x="450" y="226" width="180" height="108" rx="4" fill="#fbf6ee" stroke="#7c664a" stroke-width="1.6" />
+                  <!-- Recessed Aquarium Open Sea-Pen in middle: X[-10,10] Z[-46,-34] => x=495, y=253, w=90, h=54 -->
+                  <rect x="495" y="253" width="90" height="54" rx="4" fill="#dff3fc" stroke="#0d9488" stroke-width="1.6" />
+
+                  <!-- Pier_N_Rebirth: X[-6,6] Z[-66,-52] => x=513, y=163, w=54, h=63 -->
+                  <rect x="513" y="163" width="54" height="63" fill="#f3eadb" stroke="#7c664a" stroke-width="1.2" />
+
+                  <!-- Raft_Rebirth: X[-14,14] Z[-90,-66] => x=477, y=55, w=126, h=108 -->
+                  <rect x="477" y="55" width="126" height="108" rx="6" fill="#fbf6ee" stroke="#7c664a" stroke-width="1.6" />
+
+                  <!-- Conn_S (2-step gentle ramp): X[-10,10] Z[20,30] => x=495, y=550, w=90, h=45 -->
+                  <rect x="495" y="550" width="90" height="45" fill="#efe3cf" stroke="#7c664a" stroke-width="1.2" />
+                  <line x1="495" y1="565" x2="585" y2="565" stroke="#b59d7e" stroke-width="1" />
+                  <line x1="495" y1="580" x2="585" y2="580" stroke="#b59d7e" stroke-width="1" />
+
+                  <!-- Raft_Harbor (Water-level +0.5 st): X[-24,24] Z[30,52] => x=432, y=595, w=216, h=99 -->
+                  <rect x="432" y="595" width="216" height="99" rx="4" fill="#f2e7d5" stroke="#7c664a" stroke-width="1.6" />
+                  <rect x="432" y="595" width="216" height="99" rx="4" fill="url(#planksH)" opacity="0.7" />
+                </g>
+
+                <!-- 4. Edge Type Lines (Open Casting Edge vs Low Rope Curb) -->
+                <g id="edge-coding" fill="none">
+                  <!-- Open Casting Edges (cyan dashed) -->
+                  <polyline points="270,379 162,379 162,469 270,469" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="5 3" />
+                  <polyline points="288,487 288,577 405,577 405,487" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="5 3" />
+                  <polyline points="846,406 945,406 945,514 846,514" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="5 3" />
+                  <polyline points="477,163 477,55 603,55 603,163" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="5 3" />
+                  <line x1="450" y1="226" x2="450" y2="334" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="5 3" />
+                  <line x1="630" y1="226" x2="630" y2="334" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="5 3" />
+
+                  <!-- Low Rope Curb (0.9 st dotted brown along service flanks) -->
+                  <line x1="675" y1="352" x2="846" y2="352" stroke="#92400e" stroke-width="2" stroke-dasharray="2 4" />
+                  <line x1="675" y1="550" x2="783" y2="550" stroke="#92400e" stroke-width="2" stroke-dasharray="2 4" />
+                  <line x1="441" y1="370" x2="486" y2="370" stroke="#92400e" stroke-width="2" stroke-dasharray="2 4" />
+                  <line x1="594" y1="370" x2="639" y2="370" stroke="#92400e" stroke-width="2" stroke-dasharray="2 4" />
+                </g>
+
+                <!-- 5. Circulation Flow Lines -->
+                <g id="layer-flow" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.65">
+                  <line x1="540" y1="460" x2="540" y2="322" marker-end="url(#arrowSlate)" />
+                  <line x1="540" y1="460" x2="698" y2="460" marker-end="url(#arrowSlate)" />
+                  <line x1="540" y1="460" x2="390" y2="430" marker-end="url(#arrowSlate)" />
+                  <line x1="540" y1="496" x2="540" y2="622" marker-end="url(#arrowSlate)" />
+                </g>
+
+                <!-- 6. Interactive Zones & Props -->
+                <!-- Zone A1: Central Spawn & Compass -->
+                <g class="bp-node" data-id="spawn_plaza">
+                  <circle cx="540" cy="456" r="19" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+                  <polygon points="540,440 543.5,452 540,456 536.5,452" fill="#0f172a" />
+                  <polygon points="540,472 543.5,460 540,456 536.5,460" fill="#cbd5e1" />
+                  <polygon points="524,456 536,452.5 540,456 536,459.5" fill="#cbd5e1" />
+                  <polygon points="556,456 544,452.5 540,456 544,459.5" fill="#cbd5e1" />
+                  <!-- Spawn Location Pad -->
+                  <rect x="520" y="482" width="40" height="24" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" />
+                  <text x="540" y="498" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">SPAWN</text>
+                  <rect x="498" y="414" width="84" height="17" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#e2e8f0" stroke-width="0.9" />
+                  <text x="540" y="426" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">A. ลานกลาง (0, 0)</text>
+                </g>
+
+                <!-- Quest Board -->
+                <g class="bp-node" data-id="quest_board">
+                  <rect x="452" y="504" width="54" height="34" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" />
+                  <text x="479" y="519" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">QUEST</text>
+                  <text x="479" y="531" text-anchor="middle" font-size="8.2" fill="#0f766e">กระดานเควสต์</text>
+                </g>
+
+                <!-- Leaderboard + Stats Codex -->
+                <g class="bp-node" data-id="leaderboard">
+                  <rect x="574" y="504" width="54" height="34" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3" />
+                  <text x="601" y="519" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">BOARD</text>
+                  <text x="601" y="531" text-anchor="middle" font-size="8.2" fill="#475569">อันดับ / Codex</text>
+                </g>
+
+                <!-- Trade & Social Corner (NW of Plaza) -->
+                <g class="bp-node" data-id="trade_corner">
+                  <rect x="452" y="378" width="56" height="34" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.3" />
+                  <text x="480" y="393" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">TRADE</text>
+                  <text x="480" y="405" text-anchor="middle" font-size="8.2" fill="#92400e">จุดแลกเปลี่ยน</text>
+                </g>
+
+                <!-- Starter Rod Rack & Guide Sign (NE of Plaza) -->
+                <g class="bp-node" data-id="guide_rack">
+                  <rect x="572" y="378" width="56" height="34" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2" />
+                  <text x="600" y="393" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">GUIDE</text>
+                  <text x="600" y="405" text-anchor="middle" font-size="8.2" fill="#475569">ป้ายแนะนำ</text>
+                </g>
+
+                <!-- Zone B1: Old Marlin + Fish Market Counter -->
+                <g class="bp-node" data-id="fish_market">
+                  <rect x="684" y="370" width="76" height="46" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+                  <text x="722" y="390" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Old Marlin</text>
+                  <text x="722" y="404" text-anchor="middle" font-size="8.5" fill="#92400e">ขายปลา / Hot Fish</text>
+                </g>
+
+                <!-- Zone B2: Blacksmith Forge Station (Rod Fusion + Enhance) -->
+                <g class="bp-node" data-id="forge_station">
+                  <rect x="768" y="370" width="68" height="46" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+                  <text x="802" y="390" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">FORGE</text>
+                  <text x="802" y="404" text-anchor="middle" font-size="8.5" fill="#92400e">หลอม / ตีบวกเบ็ด</text>
+                </g>
+
+                <!-- Zone B3 (Future): Consumables / Fish Repurpose Bench -->
+                <g class="bp-node layer-future-el" data-id="repurpose_bench">
+                  <rect x="702" y="486" width="118" height="44" rx="4" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.3" stroke-dasharray="5 3" />
+                  <text x="761" y="505" text-anchor="middle" font-size="10" font-weight="700" fill="#6d28d9">[FUTURE] ALCHEMY</text>
+                  <text x="761" y="519" text-anchor="middle" font-size="9" fill="#6d28d9">แปรรูปปลา / ปรุงยาบัฟ</text>
+                </g>
+
+                <!-- Zone E1: East Fishing Pier -->
+                <g class="bp-node" data-id="pier_east">
+                  <rect x="858" y="424" width="76" height="72" rx="4" fill="#eff8fc" stroke="#0284c7" stroke-width="1.3" />
+                  <text x="896" y="456" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">EAST PIER</text>
+                  <text x="896" y="470" text-anchor="middle" font-size="9" fill="#0369a1">จุดตกปลาตะวันออก</text>
+                </g>
+
+                <!-- Zone C1: Aura Altar Raft (Sela) -->
+                <g class="bp-node" data-id="aura_altar">
+                  <circle cx="337" cy="419" r="38" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.6" />
+                  <circle cx="337" cy="419" r="15" fill="#dff3fc" stroke="#0284c7" stroke-width="1.2" />
+                  <text x="337" y="374" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">Aura Altar (Sela)</text>
+                  <text x="337" y="472" text-anchor="middle" font-size="9" fill="#6d28d9">สุ่มออร่า / Moonpool</text>
+                </g>
+
+                <!-- Zone E2: West Fishing Pier -->
+                <g class="bp-node" data-id="pier_west">
+                  <rect x="174" y="395" width="84" height="58" rx="4" fill="#eff8fc" stroke="#0284c7" stroke-width="1.3" />
+                  <text x="216" y="420" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">WEST PIER</text>
+                  <text x="216" y="434" text-anchor="middle" font-size="9" fill="#0369a1">จุดตกปลาตะวันตก</text>
+                </g>
+
+                <!-- Zone E3: SW Cozy Lounge / VIP Deck -->
+                <g class="bp-node" data-id="lounge_sw">
+                  <rect x="302" y="504" width="88" height="56" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.3" />
+                  <text x="346" y="528" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">LOUNGE / VIP</text>
+                  <text x="346" y="542" text-anchor="middle" font-size="9" fill="#0f766e">มุมพักผ่อน &amp; VIP Pool</text>
+                </g>
+
+                <!-- Zone C2: Aquarium Sea-Pen + Mastery Totem -->
+                <g class="bp-node" data-id="aquarium_pool">
+                  <rect x="462" y="236" width="156" height="88" rx="4" fill="none" stroke="#0d9488" stroke-width="1.3" stroke-dasharray="4 3" />
+                  <text x="540" y="284" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">AQUARIUM POOL</text>
+                  <text x="540" y="246" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">บ่อปลา Pearls / Mastery</text>
+                </g>
+
+                <!-- Zone C3 (Future): Rebirth & Prestige Shrine -->
+                <g class="bp-node layer-future-el" data-id="rebirth_shrine">
+                  <circle cx="540" cy="109" r="34" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5 3" />
+                  <text x="540" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6">[FUTURE]</text>
+                  <text x="540" y="115" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6d28d9">Rebirth Shrine</text>
+                  <text x="540" y="128" text-anchor="middle" font-size="8.2" fill="#6d28d9">Prestige Lv.50+</text>
+                </g>
+
+                <!-- Zone D: Harbor Dock + Boat Slips (Future Open Sea) -->
+                <g class="bp-node" data-id="boat_harbor">
+                  <rect x="476" y="610" width="128" height="46" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />
+                  <text x="540" y="630" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">BOAT HARBOR</text>
+                  <text x="540" y="644" text-anchor="middle" font-size="9" fill="#92400e">ท่าเรือ (ระดับน้ำ +0.5 st)</text>
+                  <!-- Moored Rowboat Left -->
+                  <path d="M 382 630 Q 405 620 426 630 L 426 654 Q 405 664 382 654 Z" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" />
+                  <text x="404" y="676" text-anchor="middle" font-size="9" fill="#0f766e">Rowboat</text>
+                </g>
+
+                <g class="bp-node layer-future-el" data-id="boat_spawn_east">
+                  <rect x="656" y="618" width="58" height="46" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 3" />
+                  <text x="685" y="638" text-anchor="middle" font-size="9" font-weight="700" fill="#6d28d9">BOAT SLIP</text>
+                  <text x="685" y="651" text-anchor="middle" font-size="8.5" fill="#6d28d9">[FUTURE]</text>
+                </g>
+
+                <!-- Open Sea Channel Arrow South -->
+                <g id="sea-channel">
+                  <line x1="540" y1="698" x2="540" y2="748" stroke="#0284c7" stroke-width="2" marker-end="url(#arrowBlue)" />
+                  <text x="540" y="766" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">ช่องทางเดินเรือสู่เกาะ Ring 1 - Ring 3 (Open Sea)</text>
+                </g>
+
+                <!-- Dimension Callouts & Compass -->
+                <g fill="#475569" font-family="ui-monospace, monospace" font-size="10">
+                  <!-- North Compass Top Left -->
+                  <circle cx="58" cy="60" r="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+                  <polygon points="58,40 63,58 58,54 53,58" fill="#0f172a" />
+                  <text x="58" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">N (-Z)</text>
+                  <text x="58" y="98" text-anchor="middle" font-size="9.5" fill="#475569">1 grid = 32 st</text>
+
+                  <!-- Overall Width Dimension Bar -->
+                  <line x1="162" y1="726" x2="945" y2="726" stroke="#94a3b8" stroke-width="1" />
+                  <line x1="162" y1="720" x2="162" y2="732" stroke="#94a3b8" stroke-width="1" />
+                  <line x1="945" y1="720" x2="945" y2="732" stroke="#94a3b8" stroke-width="1" />
+                  <rect x="492" y="716" width="122" height="18" fill="#eef7fc" />
+                  <text x="553" y="729" text-anchor="middle" fill="#475569">WIDTH: 174 STUDS</text>
+
+                  <!-- Overall Depth Dimension Bar -->
+                  <line x1="1038" y1="55" x2="1038" y2="694" stroke="#94a3b8" stroke-width="1" />
+                  <line x1="1032" y1="55" x2="1044" y2="55" stroke="#94a3b8" stroke-width="1" />
+                  <line x1="1032" y1="694" x2="1044" y2="694" stroke="#94a3b8" stroke-width="1" />
+                  <rect x="990" y="362" width="96" height="20" fill="#eef7fc" />
+                  <text x="1038" y="376" text-anchor="middle" fill="#475569">142 STUDS</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Cross Section Comparison: Low Wall / Raft Elevation -->
+            <div style="border-top: 1px solid var(--border); padding: 14px 18px; background: #ffffff;">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+                <span style="font-size:14px; font-weight:700; color:#0f172a;">รูปตัดด้านข้าง (Section Profile): เทียบความสูงแพและขอบกั้นแบบใหม่ vs แบบเดิม</span>
+                <span class="mono" style="color:#475569;">WATER SURFACE = Y 0.0 STUDS</span>
+              </div>
+              <svg viewBox="0 0 1040 165" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; display:block;" font-family="Noto Sans Thai, Inter, system-ui, sans-serif">
+                <!-- Left: OLD Stilt Boardwalk -->
+                <rect x="10" y="8" width="490" height="148" rx="6" fill="#fafafa" stroke="#e2e8f0" stroke-width="1" />
+                <text x="26" y="28" font-size="11.5" font-weight="700" fill="#475569">แบบเดิม (Stilt Boardwalk / เกาะกำแพงสูง)</text>
+                <!-- Water -->
+                <rect x="24" y="114" width="460" height="32" fill="#e3f2fa" />
+                <line x1="24" y1="114" x2="484" y2="114" stroke="#0284c7" stroke-width="1.2" />
+                <!-- Tall Stilts & Deck (+3 to +9 st) -->
+                <rect x="130" y="72" width="12" height="72" fill="#8c7355" />
+                <rect x="350" y="72" width="12" height="72" fill="#8c7355" />
+                <rect x="115" y="64" width="260" height="12" fill="#e2d1b8" stroke="#7c664a" stroke-width="1.2" />
+                <!-- Tall 3-stud Railings blocking edges -->
+                <rect x="120" y="38" width="6" height="26" fill="#7c664a" />
+                <rect x="366" y="38" width="6" height="26" fill="#7c664a" />
+                <line x1="120" y1="41" x2="372" y2="41" stroke="#7c664a" stroke-width="3" />
+                <line x1="120" y1="53" x2="372" y2="53" stroke="#b59d7e" stroke-width="1.8" />
+                <rect x="150" y="84" width="192" height="20" rx="3" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8" />
+                <text x="246" y="98" text-anchor="middle" font-size="10" fill="#475569">พื้น +3..+9 st + ราวสูง 3 st บังมุมกล้อง</text>
+
+                <!-- Right: NEW Floating Raft -->
+                <rect x="520" y="8" width="510" height="148" rx="6" fill="#ffffff" stroke="#bae6fd" stroke-width="1.2" />
+                <text x="536" y="28" font-size="11.5" font-weight="700" fill="#0369a1">แบบใหม่ (Floating Raft — ขอบเตี้ย 100%)</text>
+                <!-- Water -->
+                <rect x="534" y="114" width="482" height="32" fill="#e3f2fa" />
+                <line x1="534" y1="114" x2="1016" y2="114" stroke="#0284c7" stroke-width="1.2" />
+                <!-- Floating Log Pontoons & Barrels under raft -->
+                <circle cx="620" cy="112" r="9" fill="#d9c6aa" stroke="#7c664a" stroke-width="1.2" />
+                <circle cx="755" cy="112" r="9" fill="#d9c6aa" stroke="#7c664a" stroke-width="1.2" />
+                <circle cx="890" cy="112" r="9" fill="#d9c6aa" stroke="#7c664a" stroke-width="1.2" />
+                <!-- Main Raft Deck (+1.2 st) -->
+                <rect x="595" y="96" width="265" height="10" rx="2" fill="#fbf6ee" stroke="#7c664a" stroke-width="1.4" />
+                <!-- Water-level Step-Down Harbor / Swim Ledge (+0.4 st) -->
+                <rect x="860" y="103" width="80" height="8" rx="2" fill="#f2e7d5" stroke="#7c664a" stroke-width="1.3" />
+                <!-- Low Curb (0.25 st) at Casting Edge -->
+                <rect x="595" y="92" width="6" height="4" fill="#92400e" />
+                <!-- Low Rope Bollard (0.9 st) at Service corner only -->
+                <rect x="850" y="85" width="6" height="11" fill="#7c664a" />
+                <line x1="598" y1="76" x2="598" y2="91" stroke="#0284c7" stroke-width="1" stroke-dasharray="2 2" />
+                <text x="646" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">ขอบตกปลา 0.25 st (โล่ง ไม่บังสายตา)</text>
+                <line x1="853" y1="74" x2="853" y2="84" stroke="#92400e" stroke-width="1" stroke-dasharray="2 2" />
+                <text x="846" y="68" text-anchor="middle" font-size="10" fill="#92400e">เสาเชือกเตี้ย 0.9 st</text>
+                <text x="955" y="94" text-anchor="middle" font-size="10" fill="#115e59">แพเทียบเรือ +0.4 st</text>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: WORLD ROADMAP (SINGLE-WORLD OPEN SEA) -->
+        <section id="sec-roadmap" class="stack hidden">
+          <div class="sheet">
+            <div class="sheet-head">
+              <div class="sheet-title-group">
+                <div class="sheet-title">แผนที่ใหญ่โรดแมพ: Single-World Open Sea (16,000 x 16,000 Studs)</div>
+                <div class="sheet-meta">RING 0 STARTER RAFT -> RING 1 ARCHIPELAGO -> RING 2 FLOATING/VOLCANIC -> RING 3 ABYSSAL BOSS</div>
+              </div>
+              <div class="layer-controls">
+                <span class="pill now">Island 1: ทำก่อน (Phase 1)</span>
+                <span class="pill water">Ring 1-3: อนาคต (StreamingEnabled)</span>
+              </div>
+            </div>
+
+            <div class="svg-stage">
+              <!-- World Roadmap SVG: center (550, 375), 1000 st = 41.25 px, max R = 8000 st (330 px) -->
+              <svg id="svg-roadmap" viewBox="0 0 1100 720" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Thai, Inter, system-ui, sans-serif">
+                <defs>
+                  <marker id="routeArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M 0 2 L 8 5 L 0 8 z" fill="#0284c7" />
+                  </marker>
+                </defs>
+
+                <!-- Deep Ocean Bands (Concentric Progress Rings) -->
+                <rect width="1100" height="720" fill="#f8fafc" />
+                <!-- Hard World Boundary R = 8000 st (330 px) -->
+                <circle cx="550" cy="375" r="330" fill="#d7eaf6" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="8 6" />
+                <!-- Soft Current Boundary R = 7500 st (309 px) -->
+                <circle cx="550" cy="375" r="309" fill="#dfeff9" stroke="#64748b" stroke-width="1" stroke-dasharray="3 4" />
+                <!-- Ring 2 Outer R = 5000 st (206 px) -->
+                <circle cx="550" cy="375" r="206" fill="#e6f4fb" stroke="#93c5fd" stroke-width="1" stroke-dasharray="5 5" />
+                <!-- Ring 1 Outer R = 2500 st (103 px) -->
+                <circle cx="550" cy="375" r="103" fill="#eef8fc" stroke="#bae6fd" stroke-width="1" />
+                <!-- Ring 0 Lagoon R = 800 st (33 px) -->
+                <circle cx="550" cy="375" r="33" fill="#f5fbfe" stroke="#7dd3fc" stroke-width="1.2" />
+
+                <!-- Ring Label Badges stacked cleanly along South centerline (x=550) -->
+                <g font-family="ui-monospace, monospace" font-size="9.5" fill="#475569" text-anchor="middle">
+                  <rect x="478" y="458" width="144" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+                  <text x="550" y="470">RING 1 (1,200 - 2,500 st)</text>
+                  <rect x="478" y="560" width="144" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+                  <text x="550" y="572">RING 2 (3,000 - 5,000 st)</text>
+                  <rect x="478" y="662" width="144" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+                  <text x="550" y="674">RING 3 (5,500 - 7,500 st)</text>
+                  <text x="550" y="717" fill="#0f172a" font-weight="700">WORLD EDGE (SOFT 7,500 / HARD 8,000 st)</text>
+                </g>
+
+                <!-- Sea Lanes (Boat progression paths) -->
+                <g fill="none" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.7">
+                  <!-- Hub -> Ring 1 Coral Atoll -->
+                  <path d="M 558 368 Q 595 340 618 332" marker-end="url(#routeArrow)" />
+                  <!-- Hub -> Ring 1 Bamboo Market -->
+                  <path d="M 542 385 Q 515 415 486 424" marker-end="url(#routeArrow)" />
+                  <!-- Coral Atoll -> Ring 2 Storm Spire -->
+                  <path d="M 632 338 Q 685 395 688 462" marker-end="url(#routeArrow)" />
+                  <!-- Bamboo Market -> Ring 2 Sky Sanctum -->
+                  <path d="M 472 418 Q 430 350 420 282" marker-end="url(#routeArrow)" />
+                  <!-- Ring 2 -> Ring 3 Abyssal Trench -->
+                  <path d="M 426 260 Q 470 160 532 120" marker-end="url(#routeArrow)" />
+                  <path d="M 684 460 Q 650 220 568 120" stroke-opacity="0.45" marker-end="url(#routeArrow)" />
+                </g>
+
+                <!-- Open Sea Dynamic Encounters -->
+                <g class="bp-node" data-id="rm_sea_events">
+                  <circle cx="515" cy="245" r="7" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4" />
+                  <circle cx="515" cy="245" r="14" fill="none" stroke="#0d9488" stroke-width="1" stroke-dasharray="2 2" />
+                  <text x="496" y="242" text-anchor="end" font-size="9.5" fill="#0f766e" font-weight="600">Sea Event Beacon</text>
+                  <text x="496" y="254" text-anchor="end" font-size="8.5" fill="#0f766e">Naga Tide / Storm</text>
+
+                  <rect x="378" y="510" width="10" height="10" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+                  <text x="394" y="519" font-size="9.5" fill="#92400e">Floating Crates + Sea Hotspots</text>
+                </g>
+
+                <!-- ISLAND 1: Starter Raft (Center 0,0) -->
+                <g class="bp-node" data-id="rm_island1">
+                  <circle cx="550" cy="375" r="14" fill="#ffffff" stroke="#0f766e" stroke-width="2.5" />
+                  <rect x="543" y="368" width="14" height="14" rx="2" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2" />
+                  <rect x="478" y="395" width="144" height="36" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1.2" />
+                  <text x="550" y="410" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">1. แพเริ่มต้น (NOW)</text>
+                  <text x="550" y="424" text-anchor="middle" font-size="9" fill="#115e59">Lv 1-12 | 0-50m (Hub หลัก)</text>
+                </g>
+
+                <!-- ISLAND 2: Coral Atoll (Ring 1 NE) -->
+                <g class="bp-node" data-id="rm_island2">
+                  <circle cx="624" cy="326" r="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+                  <text x="624" y="330" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">2</text>
+                  <rect x="644" y="294" width="160" height="40" rx="4" fill="#ffffff" stroke="#bae6fd" stroke-width="1.2" />
+                  <text x="654" y="310" font-size="11" font-weight="700" fill="#0f172a">2. Coral Atoll (Ring 1)</text>
+                  <text x="654" y="324" font-size="9" fill="#0369a1">Lv 8-20 | 20-150m | Terrain + เควสต์</text>
+                </g>
+
+                <!-- ISLAND 3: Bamboo Drift Market (Ring 1 SW) -->
+                <g class="bp-node" data-id="rm_island3">
+                  <circle cx="478" cy="426" r="12" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+                  <text x="478" y="430" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">3</text>
+                  <rect x="292" y="416" width="174" height="40" rx="4" fill="#ffffff" stroke="#fde68a" stroke-width="1.2" />
+                  <text x="302" y="432" font-size="11" font-weight="700" fill="#0f172a">3. Bamboo Market (Ring 1)</text>
+                  <text x="302" y="446" font-size="9" fill="#92400e">Lv 12-25 | 50-250m | แพตลาด &amp; Trade</text>
+                </g>
+
+                <!-- ISLAND 4: Sky Lantern Sanctum (Ring 2 NW) -->
+                <g class="bp-node" data-id="rm_island4">
+                  <circle cx="418" cy="269" r="13" fill="#ffffff" stroke="#7c3aed" stroke-width="2" />
+                  <text x="418" y="273" text-anchor="middle" font-size="10" font-weight="700" fill="#6d28d9">4</text>
+                  <rect x="206" y="248" width="198" height="42" rx="4" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.2" />
+                  <text x="216" y="265" font-size="11" font-weight="700" fill="#0f172a">4. Sky Lantern Sanctum (Ring 2)</text>
+                  <text x="216" y="280" font-size="9" fill="#6d28d9">Lv 20-35 | 200-600m | เกาะลอยฟ้า &amp; ปรุงยา</text>
+                </g>
+
+                <!-- ISLAND 5: Basalt Storm Spire (Ring 2 SE) -->
+                <g class="bp-node" data-id="rm_island5">
+                  <circle cx="692" cy="474" r="13" fill="#ffffff" stroke="#b45309" stroke-width="2" />
+                  <text x="692" y="478" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">5</text>
+                  <rect x="712" y="454" width="194" height="42" rx="4" fill="#ffffff" stroke="#fde68a" stroke-width="1.2" />
+                  <text x="722" y="471" font-size="11" font-weight="700" fill="#0f172a">5. Basalt Storm Spire (Ring 2)</text>
+                  <text x="722" y="486" font-size="9" fill="#92400e">Lv 30-45 | 250-800m | เกาะภูเขาไฟมรสุม</text>
+                </g>
+
+                <!-- ZONE 6: Abyssal Trench & Void Maw (Ring 3 North) -->
+                <g class="bp-node" data-id="rm_island6">
+                  <circle cx="550" cy="111" r="15" fill="#f3e8ff" stroke="#5b21b6" stroke-width="2.2" />
+                  <text x="550" y="115" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">6</text>
+                  <rect x="576" y="90" width="232" height="44" rx="4" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.4" />
+                  <text x="586" y="108" font-size="11" font-weight="700" fill="#0f172a">6. Abyssal Trench &amp; Boss (Ring 3)</text>
+                  <text x="586" y="123" font-size="9" fill="#6d28d9">Lv 40-50+ | 801-2,000m+ | Naga / Kraken</text>
+                </g>
+
+                <!-- StreamingEnabled Scale Comparison Box Bottom-Left -->
+                <g transform="translate(26, 590)">
+                  <rect width="230" height="104" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                  <text x="14" y="22" font-size="11" font-weight="700" fill="#0f172a">Streaming Scale Guide</text>
+                  <circle cx="34" cy="48" r="14" fill="#eff8fc" stroke="#0284c7" stroke-width="1.2" />
+                  <text x="58" y="46" font-size="10" fill="#334155">StreamingTargetRadius (~1,280 st)</text>
+                  <text x="58" y="59" font-size="9" fill="#475569">โหลดทีละ 1 เกาะ กันมือถือแครช</text>
+                  <text x="14" y="84" font-size="9.5" font-family="ui-monospace, monospace" fill="#475569">Sail Time: Ring 1 ~25s / Ring 3 ~100s</text>
+                </g>
+
+                <!-- Depth Band Key Bottom-Right -->
+                <g transform="translate(840, 580)">
+                  <rect width="234" height="114" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                  <text x="14" y="22" font-size="11" font-weight="700" fill="#0f172a">Depth Zone Progression</text>
+                  <text x="14" y="42" font-size="10" fill="#0369a1">0-50m Shallow (Cotton / Starter)</text>
+                  <text x="14" y="59" font-size="10" fill="#0369a1">51-200m Mid (Hemp / Nylon)</text>
+                  <text x="14" y="76" font-size="10" fill="#1d4ed8">201-800m Deep (Silk / Abyss)</text>
+                  <text x="14" y="93" font-size="10" fill="#5b21b6">801-2,000m+ Trench &amp; Void (Star)</text>
+                </g>
+              </svg>
+            </div>
+            <div class="print-note">
+              หมายเหตุสถาปัตยกรรม (อ้างอิง <span class="mono">docs/implement.md</span>): ใช้ Single Place + Thin Terrain Water (16 st) + Native <span class="mono">StreamingEnabled</span> + <span class="mono">PlayArea</span> Boundary (Soft 7,500 / Hard 8,000 st)
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: SYSTEM ALIGNMENT TABLE -->
+        <section id="sec-specs" class="stack hidden">
+          <div class="spec-grid">
+            <div class="sheet">
+              <div class="sheet-head">
+                <div class="sheet-title-group">
+                  <div class="sheet-title">จุดวางคอนเทนต์บนเกาะ 1 (สอดคล้องระบบปัจจุบัน + อนาคต)</div>
+                  <div class="sheet-meta">1:1 Mapping กับ Config/*, Services/* และ assets/models/*</div>
+                </div>
+              </div>
+              <table class="clean-table">
+                <thead>
+                  <tr>
+                    <th>พื้นที่ / จุดวาง</th>
+                    <th>พิกัด (X, Z)</th>
+                    <th>ระบบ &amp; โมเดลที่รองรับ</th>
+                    <th>สถานะ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>A. Central Plaza</strong></td>
+                    <td class="mono">(0, 0)</td>
+                    <td>Spawn Pad, Compass, QuestBoard (<span class="mono">Prop_QuestBoard</span>), Leaderboard, Trade Table (<span class="mono">C41</span>)</td>
+                    <td><span class="pill now">Now + C41</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>B1. Market Stall</strong></td>
+                    <td class="mono">(+42, -10)</td>
+                    <td>Old Marlin (<span class="mono">SellPrompt</span>), <span class="mono">Prop_FishCounter</span>, Hot Fish Sign (<span class="mono">C18</span>)</td>
+                    <td><span class="pill now">Now</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>B2. Forge Station</strong></td>
+                    <td class="mono">(+56, -12)</td>
+                    <td><span class="mono">Prop_ForgeStation</span>, Rod Fusion (<span class="mono">C31</span>), Gear Enhance (<span class="mono">C16</span>), ระยะ 14 st (ในรัศมี 40 st ของ Marlin)</td>
+                    <td><span class="pill now">Now</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>B3. Alchemy / Bait Bench</strong></td>
+                    <td class="mono">(+46, +10)</td>
+                    <td>Fish Repurposing System (<span class="mono">DESIGN_DECISIONS §6.7</span>) แปรรูปปลาเป็นยาบัฟ/เหยื่อ</td>
+                    <td><span class="pill future">Future</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>C1. Aura Altar Raft</strong></td>
+                    <td class="mono">(-45, -9)</td>
+                    <td>Sela (<span class="mono">RollPrompt</span>), <span class="mono">Prop_Altar_PearlRaft / Moonpool</span>, Gacha &amp; Star Tokens</td>
+                    <td><span class="pill now">Now</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>C2. Aquarium Sea-Pen</strong></td>
+                    <td class="mono">(0, -40)</td>
+                    <td>บ่อปลาเปิดกลางแพ + Totem Mastery (<span class="mono">TASKS C14/C15 Map.Slots</span>)</td>
+                    <td><span class="pill now">Slot Ready</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>C3. Rebirth Shrine</strong></td>
+                    <td class="mono">(0, -78)</td>
+                    <td>Rebirth Shrine (Lv.50+), ผัง Prestige Tree 3 สาย &amp; <span class="mono">Rebirth Protected</span></td>
+                    <td><span class="pill future">Future C3+</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>D. Boat Harbor (+0.5 st)</strong></td>
+                    <td class="mono">(0, +41)</td>
+                    <td><span class="mono">Prop_Rowboat</span>, Boat Slips x2 (<span class="mono">BoatService</span>), ทางออกทะเลเปิดทิศใต้</td>
+                    <td><span class="pill future">Open Sea</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>E. 3 Fishing Piers + VIP</strong></td>
+                    <td class="mono">W / E / SW</td>
+                    <td>ขอบเตี้ย 0.25 st, Cast 6-32 st, Hotspots (9-26 st), VIP Pool Outrigger</td>
+                    <td><span class="pill now">Now</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="sheet">
+              <div class="sheet-head">
+                <div class="sheet-title-group">
+                  <div class="sheet-title">หลักการปรับปรุงแมพจาก Stilt Boardwalk เดิม</div>
+                  <div class="sheet-meta">แก้ Pain Point เก่าและรองรับ Open Sea ระยะยาว</div>
+                </div>
+              </div>
+              <table class="clean-table">
+                <thead>
+                  <tr>
+                    <th>หัวข้อ</th>
+                    <th>แบบเดิม (boardwalk.luau)</th>
+                    <th>แปลนใหม่ (Floating Raft v2)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>ระดับพื้น &amp; กำแพง</strong></td>
+                    <td>ยกสูง +3 ถึง +9 st มีรั้ว/ราวสูง 3 st ล้อมรอบทั้งลานและสะพาน</td>
+                    <td>ลอยระดับน้ำ (+0.5 ถึง +1.2 st), ขอบตกปลาสูงแค่ 0.25 st, ใช้เสาเชือกเตี้ย 0.9 st เฉพาะมุมบริการ</td>
+                  </tr>
+                  <tr>
+                    <td><strong>ระยะเดิน Loop</strong></td>
+                    <td>สะพานแคบ 8 st ยาวยื่น 150 st ทำให้เดินไกลระหว่างจุดตกปลากับร้าน</td>
+                    <td>กระชับเหลือรัศมี ~75-90 st ทางเดินกว้าง 16-20 st ลดเวลาเดินขายของและเปิดพื้นที่รอบแพให้ <span class="mono">Naga Tide</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>การรองรับเรือ</strong></td>
+                    <td>บันไดลงแพเล็ก 14x14 st ท้ายสะพาน</td>
+                    <td>ท่าเรือระดับน้ำ (+0.5 st) หน้ากว้าง 48 st พร้อมช่องจอดเรือ 2 ฝั่งหันออกช่องเดินเรือทิศใต้โดยตรง</td>
+                  </tr>
+                  <tr>
+                    <td><strong>ระบบที่รอเพิ่ม</strong></td>
+                    <td>ยังไม่มีบ่อ Aquarium จริง, จุด Trade, และโต๊ะแปรรูปปลา</td>
+                    <td>วาง Slot บ่อปลา AquariumSeaPen, โต๊ะ Trade Plaza และมุม Alchemy Repurposing ไว้พร้อมในผัง</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT SIDEBAR: CONTEXT INSPECTOR -->
+      <aside class="sidebar" id="sidebarPanel">
+        <div class="card" id="inspectorCard">
+          <div class="card-label" id="ins-tag">SELECTED ZONE / OVERVIEW</div>
+          <div class="card-title" id="ins-title">คลิกจุดบนแปลนเพื่อดูรายละเอียด</div>
+          <div class="card-desc" id="ins-desc">
+            ออกแบบแพเริ่มต้น (เกาะที่ 1) ให้ลอยชิดผิวน้ำด้วยขอบกันตกแบบเตี้ย ไม่บังมุมกล้องหรือสายเบ็ด พร้อมจัดกลุ่มฟังก์ชันให้เดินวนสั้นและต่อยอดสู่ Open Sea ได้ทันที
+          </div>
+          <div class="kv-list" id="ins-kv">
+            <div class="kv-row"><span class="kv-k">ขนาดแพเริ่มต้น</span><span class="kv-v">174 x 142 studs</span></div>
+            <div class="kv-row"><span class="kv-k">ระดับพื้นแพ</span><span class="kv-v">+1.2 st (ท่าเรือ +0.5 st)</span></div>
+            <div class="kv-row"><span class="kv-k">ความสูงขอบกั้น</span><span class="kv-v">0.25 - 0.90 st</span></div>
+            <div class="kv-row"><span class="kv-k">ระยะ Cast / Hotspot</span><span class="kv-v">6-32 st / 9-26 st</span></div>
+            <div class="kv-row"><span class="kv-k">Naga Tide Ring</span><span class="kv-v">45 - 220 st รอบ Spawn</span></div>
+          </div>
+          <div class="badge-row" id="ins-badges">
+            <span class="pill now">Minimal Light</span>
+            <span class="pill water">360 Open Cast</span>
+            <span class="pill future">Future-Ready Slots</span>
+          </div>
+        </div>
+
+        <div class="card" id="legendCard">
+          <div class="card-label" id="legend-title">LEGEND / สัญลักษณ์แปลนเกาะ 1</div>
+          <div class="legend-list" id="legend-island1">
+            <div class="legend-item">
+              <span class="swatch" style="background:#fbf6ee; border:1.5px solid #7c664a;"></span>
+              <span>พื้นแพไม้หลัก (+1.2 st) / <span class="mono">Kit_Boardwalk</span></span>
+            </div>
+            <div class="legend-item">
+              <span class="swatch" style="background:#f2e7d5; border:1.5px solid #7c664a;"></span>
+              <span>แพเทียบเรือ &amp; ทางลงน้ำ (+0.4 ถึง +0.5 st)</span>
+            </div>
+            <div class="legend-item">
+              <span class="swatch-line" style="border-top:2.5px dashed #0284c7;"></span>
+              <span>ขอบตกปลาโล่ง (0.25 st) ไม่มีกำแพงบัง</span>
+            </div>
+            <div class="legend-item">
+              <span class="swatch-line" style="border-top:2.5px dotted #92400e;"></span>
+              <span>เสาเชือกเตี้ย (0.9 st) เฉพาะขอบโซนบริการ</span>
+            </div>
+            <div class="legend-item">
+              <span class="swatch" style="background:#fef3c7; border:1.4px solid #d97706;"></span>
+              <span>โซนเศรษฐกิจ: ขายปลา / ตีบวก / หลอม / เทรด</span>
+            </div>
+            <div class="legend-item">
+              <span class="swatch" style="background:#f3e8ff; border:1.4px solid #7c3aed;"></span>
+              <span>โซนออร่า: Aura Altar / Rebirth Shrine</span>
+            </div>
+            <div class="legend-item">
+              <span class="swatch" style="background:#ccfbf1; border:1.4px solid #0d9488;"></span>
+              <span>โซนเควสต์ / บ่อปลา Aquarium / VIP Lounge</span>
+            </div>
+            <div class="legend-item">
+              <span class="swatch" style="background:#ffffff; border:1.4px dashed #7c3aed;"></span>
+              <span>[FUTURE] ช่องเตรียมไว้สำหรับระบบอนาคต</span>
+            </div>
+          </div>
+          <div class="legend-list hidden" id="legend-roadmap">
+            <div class="legend-item">
+              <span class="swatch" style="background:#ffffff; border:2.2px solid #0f766e; border-radius:999px;"></span>
+              <span>Ring 0 (0,0) เกาะแพเริ่มต้น (Phase 1 ทำก่อน)</span>
+            </div>
+            <div class="legend-item">
+              <span class="swatch" style="background:#ffffff; border:2px solid #0284c7; border-radius:999px;"></span>
+              <span>เกาะแบบ Terrain + ชายฝั่ง (Coral Atoll)</span>
+            </div>
+            <div class="legend-item">
+              <span class="swatch" style="background:#ffffff; border:2px solid #d97706; border-radius:999px;"></span>
+              <span>แพตลาดลอยน้ำ / เกาะหินภูเขาไฟ (Ring 1-2)</span>
+            </div>
+            <div class="legend-item">
+              <span class="swatch" style="background:#f3e8ff; border:2px solid #7c3aed; border-radius:999px;"></span>
+              <span>เกาะลอยฟ้า SLIM &amp; เขตบอส Abyssal (Ring 2-3)</span>
+            </div>
+            <div class="legend-item">
+              <span class="swatch-line" style="border-top:2px dashed #0284c7;"></span>
+              <span>เส้นทางเดินเรือ (30-45s Line of Sight)</span>
+            </div>
+            <div class="legend-item">
+              <span class="swatch-line" style="border-top:2px dashed #64748b;"></span>
+              <span>ขอบเขตโลก PlayArea (Soft 7,500 / Hard 8,000 st)</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const DETAILS = {
+      spawn_plaza: {
+        tag: "ZONE A / CENTER (0, 0)",
+        title: "A. ลานกลางและจุดเกิด (Spawn Plaza)",
+        desc: "จุดเริ่มต้นของผู้เล่น หันหน้าขึ้นทิศเหนือ (-Z) เพื่อให้เห็นทั้ง Aura Altar (ซ้าย), Market Stall (ขวา) และ Aquarium Pool (ตรงหน้า) ทันทีโดยไม่ต้องเดินหา",
+        kv: [
+          ["ขนาดพื้นที่", "44 x 40 studs"],
+          ["ระดับพื้น", "+1.2 studs"],
+          ["องค์ประกอบ", "SpawnLocation, Compass Inlay, Benches"],
+          ["การเชื่อมต่อ", "ทางเดินกว้าง 16-20 st ไปครบ 4 ทิศ"]
+        ],
+        badges: [["NOW", "now"], ["Core Spawn", "water"]]
+      },
+      quest_board: {
+        tag: "ZONE A / SW CORNER (-15, +12)",
+        title: "กระดานเควสต์รายวัน (Quest Board)",
+        desc: "วางใกล้เส้นทางเดินระหว่างจุดเกิดและท่าเรือ เพื่อให้ผู้เล่นรับ/เช็กเควสต์รายวัน 3 ข้อ (C7) ได้ทันทีก่อนออกไปตกปลา",
+        kv: [
+          ["โมเดล 3D", "Prop_QuestBoard (480 tris)"],
+          ["ระบบเชื่อม", "QuestService / Config.Quests"],
+          ["ระยะเดินจาก Spawn", "~16 studs"]
+        ],
+        badges: [["NOW (C7)", "now"], ["Gems Loop", "econ"]]
+      },
+      leaderboard: {
+        tag: "ZONE A / SE CORNER (+15, +12)",
+        title: "กระดานอันดับ & ป้าย Codex",
+        desc: "กระดานสถิติผู้เล่นประจำเซิร์ฟเวอร์ (Top Coins, Caught, Rebirths) พร้อมจุดอ้างอิงเข้า Stats Codex (C35)",
+        kv: [
+          ["สล็อต", "LeaderboardSlot"],
+          ["ระบบเชื่อม", "Stats Codex / Leaderstats"],
+          ["ระยะเดินจาก Spawn", "~16 studs"]
+        ],
+        badges: [["Slot Ready", "water"]]
+      },
+      trade_corner: {
+        tag: "ZONE A / NW CORNER (-15, -12)",
+        title: "มุมพบปะและแลกเปลี่ยน (Trade Plaza)",
+        desc: "พื้นที่โต๊ะร่มกลางลานสำหรับผู้เล่นมานัดแลกเปลี่ยนไอเทม (C41: Trade License, สูงสุด 4 ชิ้น, ภาษี Coins) อยู่กึ่งกลางระหว่างตลาดกับ Aura Altar",
+        kv: [
+          ["ระบบเชื่อม", "TradeService / TradeRules"],
+          ["ข้อกำหนด", "ใช้ได้กับปลา, คันเบ็ด, เหยื่อบางชนิด"],
+          ["พร็อพ", "ร่มผ้าใบ, ม้านั่ง, Prop_Chests"]
+        ],
+        badges: [["C41 Ready", "econ"]]
+      },
+      guide_rack: {
+        tag: "ZONE A / NE CORNER (+15, -12)",
+        title: "ชั้นวางเบ็ดและป้ายแนะนำ",
+        desc: "พร็อพบรรยากาศ (Rod Rack, Lanter Posts) ที่ช่วยชี้นำผู้เล่นใหม่เข้าสู่ Market & Forge Wing ทางทิศตะวันออก",
+        kv: [
+          ["โมเดล 3D", "Prop_DockFurniture"],
+          ["ระบบ", "Ambient Dressing"]
+        ],
+        badges: [["Dressing", "water"]]
+      },
+      fish_market: {
+        tag: "ZONE B1 / MARKET WING (+42, -10)",
+        title: "Old Marlin & ตลาดปลา (Fish Counter)",
+        desc: "จุดขายปลาหลักของแพ พร้อมป้าย Hot Fish ประจำชั่วโมง (x2 / x2.5 / x3) ที่มองเห็นได้ชัดเจนจากลานกลาง",
+        kv: [
+          ["โมเดล 3D", "Prop_FishCounter (1,763 tris)"],
+          ["Prompt", "Merchant.SellPrompt (Dialogues.Marlin)"],
+          ["ตัวเลือก NPC", "Sell All Fish / Hot fish? / Fuse rods"]
+        ],
+        badges: [["NOW (C18)", "econ"], ["Core Economy", "now"]]
+      },
+      forge_station: {
+        tag: "ZONE B2 / MARKET WING (+56, -12)",
+        title: "แท่นหลอมและตีบวกเบ็ด (Forge Station)",
+        desc: "จุดรวมระบบ Rod Fusion (ย้าย Mod 2 Prefix + 2 Suffix) และ Enhance (+1 ถึง +10) วางห่างจาก Old Marlin เพียง 14 studs เพื่อให้อยู่ในรัศมี NpcRange = 40 studs",
+        kv: [
+          ["โมเดล 3D", "Prop_ForgeStation (1,336 tris)"],
+          ["ระบบเชื่อม", "FusionService (40 st check) / Enhance"],
+          ["ระยะจาก Marlin", "14 studs (ผ่านเกณฑ์ 40 st)"]
+        ],
+        badges: [["NOW (C16/C31)", "econ"]]
+      },
+      repurpose_bench: {
+        tag: "ZONE B3 / FUTURE SLOT (+46, +10)",
+        title: "[FUTURE] โต๊ะแปรรูปปลา & ปรุงยา (Alchemy)",
+        desc: "พื้นที่สำรองบนแพตลาดสำหรับระบบ Fish Repurposing (DESIGN_DECISIONS §6.7) นำปลาหายากมาปรุงเป็น Buff Potions (Luck / Bite Speed) หรือเหยื่อเฉพาะทาง",
+        kv: [
+          ["ขนาดสล็อต", "14 x 10 studs"],
+          ["ระบบอนาคต", "Consumables / Potion Crafting"],
+          ["ผลลัพธ์", "เพิ่ม Sink และมูลค่าปลาหายาก"]
+        ],
+        badges: [["FUTURE", "future"], ["Economy Sink", "econ"]]
+      },
+      pier_east: {
+        tag: "ZONE E1 / EAST PIER (+79, 0)",
+        title: "สะพานตกปลาตะวันออก (East Pier)",
+        desc: "แพยื่นกว้าง 24 studs ไม่มีรั้วกั้นสูง (ขอบเตี้ย 0.25 st) ตกปลาได้รอบ 3 ด้าน (N/E/S) และมีบันไดลงน้ำทางทิศใต้",
+        kv: [
+          ["ขนาดพื้นที่", "22 x 24 studs"],
+          ["ระดับพื้น", "+1.0 st (บันไดลงน้ำ +0.4 st)"],
+          ["ระยะถึง Marlin", "~35 studs (เดินขายเร็วมาก)"]
+        ],
+        badges: [["Open Cast Edge", "water"], ["NOW", "now"]]
+      },
+      aura_altar: {
+        tag: "ZONE C1 / WEST SANCTUARY (-45, -9)",
+        title: "แท่นบูชาออร่า (Aura Altar — Sela)",
+        desc: "แพลอยน้ำทรง 8 เหลี่ยม/สี่เหลี่ยมมีบ่อน้ำตรงกลาง (Moonpool หรือ Pearl Raft) ให้ Sela ยืนต้อนรับ กด E เปิดหน้า Gacha Altar / Neon Tide และอัปดาว Star Tokens",
+        kv: [
+          ["โมเดล 3D", "Prop_Altar_Moonpool / Prop_Altar_PearlRaft"],
+          ["Prompt", "AuraAltar.RollPrompt (Dialogues.Sela)"],
+          ["ขนาดแพ", "30 x 30 studs"]
+        ],
+        badges: [["NOW (C17/B22)", "future"], ["Landmark", "water"]]
+      },
+      pier_west: {
+        tag: "ZONE E2 / WEST PIER (-72, -8)",
+        title: "สะพานตกปลาตะวันตก (West Pier)",
+        desc: "ลานตกปลากว้างด้านตะวันตก เปิดโล่ง 270 องศา มองเห็น Golden Hotspots และ Naga Tide ทางฝั่งตะวันตกได้เต็มตา",
+        kv: [
+          ["ขนาดพื้นที่", "24 x 20 studs"],
+          ["ขอบกั้น", "ขอบเตี้ย 0.25 st (ไม่บังสายเบ็ด)"],
+          ["ระยะ Cast", "6 - 32 studs ออกสู่ทะเลเปิด"]
+        ],
+        badges: [["Open Cast Edge", "water"], ["NOW", "now"]]
+      },
+      lounge_sw: {
+        tag: "ZONE E3 / SW DECK (-43, +16)",
+        title: "ลานนั่งพัก & จุดตกปลา VIP (Lounge / VIP)",
+        desc: "พื้นที่นั่งชิลใต้ร่มผ้าใบ (ร่ม + ม้านั่ง + โคมไฟ) สำหรับอวดออร่าและฉายา (Title) พร้อมขอบตกปลาฝั่งใต้ที่รองรับโซน VIP Pool ในอนาคต",
+        kv: [
+          ["ขนาดพื้นที่", "26 x 18 studs"],
+          ["ระบบเชื่อม", "VIP Pass / Social Hangout"],
+          ["พร็อพ", "Prop_DockFurniture + Umbrellas"]
+        ],
+        badges: [["Social / VIP", "now"], ["Open Edge", "water"]]
+      },
+      aquarium_pool: {
+        tag: "ZONE C2 / NORTH PLAZA (0, -40)",
+        title: "บ่อปลา Aquarium & Mastery (World Slot)",
+        desc: "บ่อน้ำเปิดกลางแพ (20 x 12 st) ตอบโจทย์ TASKS C14 ที่ระบุให้เพิ่ม Slot บ่อปลาบนแมพจริง ผู้เล่นเดินมาดูปลาที่ใส่ Tank และอัปเกรด Mastery ด้วย Pearls (/s) ได้ที่นี่",
+        kv: [
+          ["ขนาดแพ / บ่อ", "40 x 24 st (บ่อน้ำ 20 x 12 st)"],
+          ["ระบบเชื่อม", "AquariumService / MasteryScreen"],
+          ["หน่วยแสดงผล", "Pearls/s (+X/s เท่านั้น)"]
+        ],
+        badges: [["C14/C15 Slot", "now"], ["Idle Pearls", "water"]]
+      },
+      rebirth_shrine: {
+        tag: "ZONE C3 / NORTH TIP (0, -78)",
+        title: "[FUTURE] แท่น Rebirth & Prestige Tree",
+        desc: "แท่นบูชาอันเงียบสงบปลายแพทิศเหนือ หันสู่ท้องทะเลเปิด รองรับการทำ Rebirth (Lv.50+) ผัง Prestige Tree 3 สาย และการปลดล็อกแท็ก Rebirth Protected",
+        kv: [
+          ["ขนาดแพ", "28 x 24 studs (ทางเดิน 12 x 14 st)"],
+          ["ระบบเชื่อม", "RebirthService / TitleController"],
+          ["เงื่อนไข", "Lv.50+ (+10 ต่อรอบ, สูงสุด Lv.100)"]
+        ],
+        badges: [["FUTURE (C3+)", "future"], ["Prestige Tree", "future"]]
+      },
+      boat_harbor: {
+        tag: "ZONE D / SOUTH HARBOR (0, +41)",
+        title: "ท่าเทียบเรือระดับน้ำ (Boat Harbor)",
+        desc: "แพเทียบเรือที่ลดระดับลงมาชิดผิวน้ำ (+0.5 st) ด้วยบันไดเตี้ย 2 ขั้น หันออกช่องเดินเรือทิศใต้ที่ไม่มีสิ่งกีดขวาง พร้อมจุดจอด Prop_Rowboat",
+        kv: [
+          ["ขนาดท่าเรือ", "48 x 22 studs"],
+          ["ระดับพื้น", "+0.5 studs เหนือผิวน้ำ"],
+          ["โมเดล 3D", "Prop_Rowboat + Kit_Boardwalk Stairs"]
+        ],
+        badges: [["Harbor", "econ"], ["Open Sea Ready", "water"]]
+      },
+      boat_spawn_east: {
+        tag: "ZONE D2 / FUTURE SLIP (+33, +42)",
+        title: "[FUTURE] ช่องเสกเรือ & Dockmaster",
+        desc: "ช่องจอดเรือฝั่งขวาสำหรับระบบ BoatService (implement.md §6) เมื่อผู้เล่นคุยกับ Dockmaster จะเสกเรือลงช่องน้ำโล่งทิศใต้และขับออกไป Ring 1-3 ได้ทันที",
+        kv: [
+          ["ระบบอนาคต", "BoatService / BoatController"],
+          ["ฟีเจอร์", "Drop Anchor (G) เพื่อยืนตกปลาบนเรือ"]
+        ],
+        badges: [["FUTURE (Phase 2)", "future"]]
+      },
+      rm_island1: {
+        tag: "WORLD RING 0 / (0, 0)",
+        title: "1. Driftwood Haven (แพเริ่มต้น)",
+        desc: "ศูนย์กลางโลก (0,0) รวมระบบพื้นฐานครบทุกอย่าง: ขายปลา, ตีบวก/หลอมเบ็ด, กาชาออร่า, เควสต์, บ่อปลา Aquarium, Rebirth และท่าเรือเริ่มต้น",
+        kv: [
+          ["LocationId", "StarterBay"],
+          ["เลเวลแนะนำ", "Lv. 1 - 12 (Hub ใช้งานตลอดเกม)"],
+          ["ความลึก", "0 - 50m (ปัจจุบันรองรับถึง 1000m)"]
+        ],
+        badges: [["PHASE 1 (NOW)", "now"]]
+      },
+      rm_island2: {
+        tag: "WORLD RING 1 / (+1,750, -1,070)",
+        title: "2. Coral Atoll (หมู่เกาะปะการังน้ำตื้น)",
+        desc: "เกาะ Terrain + ปะการังแห่งแรกนอกฝั่ง ใช้เวลาแล่นเรือ ~20-25 วินาที มีปลาโซน Mid Water, เควสต์นักสำรวจ (ปูทางสู่ Unlimited Bait) และประภาคาร SLIM เป็นจุดสังเกต",
+        kv: [
+          ["ระยะจาก Hub", "~2,050 studs (NE)"],
+          ["ประเภทเกาะ", "Seabed-Grounded Terrain (Hollow Shell)"],
+          ["ความลึก / สายเบ็ด", "20 - 150m (Hemp / Nylon Line)"]
+        ],
+        badges: [["RING 1 (NEXT)", "water"], ["Quest / Unlimited Bait", "future"]]
+      },
+      rm_island3: {
+        tag: "WORLD RING 1 / (-1,700, +1,230)",
+        title: "3. Bamboo Drift Market (แพตลาดลอยน้ำ)",
+        desc: "เกาะแพตลาดไม้ไผ่ลอยบนผิวน้ำ (ModelStreamingMode = Atomic) จุดแวะพักขายปลา เติมเหยื่อ และจุดนัดเทรดไอเทมกลางทะเลฝั่งตะวันตกเฉียงใต้",
+        kv: [
+          ["ระยะจาก Hub", "~2,100 studs (SW)"],
+          ["ประเภทเกาะ", "Surface-Floating Raft (No Terrain)"],
+          ["ความลึก", "50 - 250m"]
+        ],
+        badges: [["RING 1", "econ"], ["Trade / Rest Stop", "econ"]]
+      },
+      rm_island4: {
+        tag: "WORLD RING 2 / (-3,200, -2,560)",
+        title: "4. Sky Lantern Sanctum (เกาะลอยฟ้า)",
+        desc: "เกาะหินลอยเหนือทะเลลึกพร้อมบ่อน้ำตกลอยฟ้า ใช้ LOD แบบ SLIM ทำให้เห็นเงาบนเส้นขอบฟ้าได้จากระยะ 4,000 studs มีแท่น Fusion ขั้นสูงและจุดปรุงยาบัฟ",
+        kv: [
+          ["ระยะจาก Hub", "~4,100 studs (NW)"],
+          ["ประเภทเกาะ", "Hovering Sky Island (Modular MeshPart)"],
+          ["ความลึก / สายเบ็ด", "200 - 600m (Spider-Silk / Abyss Line)"]
+        ],
+        badges: [["RING 2", "future"], ["4,000 st Landmark", "water"]]
+      },
+      rm_island5: {
+        tag: "WORLD RING 2 / (+3,450, +2,390)",
+        title: "5. Basalt Storm Spire (ยอดเขามรสุม)",
+        desc: "เกาะภูเขาไฟหินบะซอลต์ฝั่งตะวันออกเฉียงใต้ บ่อน้ำร้อนและโซนมรสุมสำหรับล่าปลาหายากสาย Erratic, Storm Bait และอีเวนต์พายุ",
+        kv: [
+          ["ระยะจาก Hub", "~4,200 studs (SE)"],
+          ["ประเภทเกาะ", "Volcanic Terrain + Mesh Cliffs"],
+          ["ความลึก", "250 - 800m (Abyss Line)"]
+        ],
+        badges: [["RING 2", "econ"], ["High Risk / High Reward", "econ"]]
+      },
+      rm_island6: {
+        tag: "WORLD RING 3 / (0, -6,400)",
+        title: "6. Abyssal Trench & Void Maw (เขตบอส Endgame)",
+        desc: "จุดลึกที่สุดทางเหนือ เจาะร่องน้ำลึกจำลอง (Y = -120 st + Dynamic Underwater Fog) สำหรับสาย Abyssal 801-2,000m+, แท่น Summon Bait และลานบอส Co-op (Grand Naga / Kraken)",
+        kv: [
+          ["ระยะจาก Hub", "6,400 studs (North)"],
+          ["เวลาเดินเรือ", "~85 - 105 วินาที"],
+          ["ความลึก / สายเบ็ด", "801 - 2,000m+ (Star Line 1000m+)"]
+        ],
+        badges: [["RING 3 (ENDGAME)", "future"], ["Co-op Boss Raid", "future"]]
+      },
+      rm_sea_events: {
+        tag: "OPEN SEA ENCOUNTERS",
+        title: "กิจกรรมระหว่างทางเดินเรือ (Living Sea)",
+        desc: "เติมชีวิตชีวากลางทะเลระหว่างเกาะ: วงฟอง Hotspot (ทอดสมอตกจากบนเรือ +50% Luck), ลังไม้ลอยน้ำเก็บ Coins/Gems และเสาแสงอีเวนต์โลกที่ดึงคนทั้งเซิร์ฟมารวมกัน",
+        kv: [
+          ["Sea Events", "Naga Tide / Abyssal Storm (ทุก 30 นาที)"],
+          ["ระยะมองเห็นเสาแสง", "~4,000 studs"],
+          ["ระบบที่รองรับ", "TideEventService / HotspotService / Boat Anchor"]
+        ],
+        badges: [["Social Convergence", "now"], ["Boat Anchor Fish", "water"]]
+      }
+    };
+
+    // Tab switching
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const secIsland = document.getElementById("sec-island1");
+    const secRoadmap = document.getElementById("sec-roadmap");
+    const secSpecs = document.getElementById("sec-specs");
+    const workspaceGrid = document.getElementById("workspaceGrid");
+    const sidebarPanel = document.getElementById("sidebarPanel");
+
+    function setView(view) {
+      tabBtns.forEach(b => b.classList.toggle("active", b.dataset.view === view));
+      secIsland.classList.toggle("hidden", view !== "island1" && view !== "all");
+      secRoadmap.classList.toggle("hidden", view !== "roadmap" && view !== "all");
+      secSpecs.classList.toggle("hidden", view !== "specs" && view !== "all");
+
+      const onlySpecs = view === "specs";
+      workspaceGrid.classList.toggle("full-width", onlySpecs);
+      sidebarPanel.classList.toggle("hidden", onlySpecs);
+
+      const legTitle = document.getElementById("legend-title");
+      const legI1 = document.getElementById("legend-island1");
+      const legRm = document.getElementById("legend-roadmap");
+      if (view === "roadmap") {
+        legTitle.textContent = "LEGEND / สัญลักษณ์โรดแมพโลก";
+        legI1.classList.add("hidden");
+        legRm.classList.remove("hidden");
+        selectNode("rm_island1");
+      } else if (view === "all") {
+        legTitle.textContent = "LEGEND / สัญลักษณ์ทั้งหมด";
+        legI1.classList.remove("hidden");
+        legRm.classList.remove("hidden");
+        selectNode("spawn_plaza");
+      } else {
+        legTitle.textContent = "LEGEND / สัญลักษณ์แปลนเกาะ 1";
+        legI1.classList.remove("hidden");
+        legRm.classList.add("hidden");
+        if (view === "island1") selectNode("spawn_plaza");
+      }
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => setView(btn.dataset.view));
+    });
+
+    // Layer toggles on Island 1
+    function bindToggle(chkId, selector) {
+      const chk = document.getElementById(chkId);
+      chk.addEventListener("change", () => {
+        document.querySelectorAll(selector).forEach(el => {
+          el.style.display = chk.checked ? "" : "none";
+        });
+      });
+    }
+    bindToggle("chk-grid", "#layer-grid");
+    bindToggle("chk-future", ".layer-future-el");
+    bindToggle("chk-cast", "#layer-cast");
+    bindToggle("chk-flow", "#layer-flow");
+
+    // Inspector selection
+    const insTag = document.getElementById("ins-tag");
+    const insTitle = document.getElementById("ins-title");
+    const insDesc = document.getElementById("ins-desc");
+    const insKv = document.getElementById("ins-kv");
+    const insBadges = document.getElementById("ins-badges");
+
+    function selectNode(id) {
+      const data = DETAILS[id];
+      if (!data) return;
+      document.querySelectorAll(".bp-node").forEach(n => n.classList.toggle("selected", n.dataset.id === id));
+      insTag.textContent = data.tag;
+      insTitle.textContent = data.title;
+      insDesc.textContent = data.desc;
+      insKv.innerHTML = data.kv.map(([k, v]) =>
+        `<div class="kv-row"><span class="kv-k">${k}</span><span class="kv-v">${v}</span></div>`
+      ).join("");
+      insBadges.innerHTML = data.badges.map(([label, cls]) =>
+        `<span class="pill ${cls}">${label}</span>`
+      ).join("");
+    }
+
+    document.querySelectorAll(".bp-node").forEach(node => {
+      node.addEventListener("click", () => selectNode(node.dataset.id));
+    });
+
+    // Support URL hash for direct rendering/screenshots (?view=roadmap or ?view=all)
+    const params = new URLSearchParams(window.location.search);
+    const initView = params.get("view");
+    if (initView && ["island1", "roadmap", "specs", "all"].includes(initView)) {
+      setView(initView);
+    }
+  </script>
+</body>
+</html>

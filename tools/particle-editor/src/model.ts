@@ -1,3 +1,7 @@
+import { checkHierarchy } from './hierarchy.js';
+import { MAX_KEYS, MAX_TIME, appliesTo, keyId, propertyInfo, KEY_MODES } from './anim.js';
+import type { Track } from './anim.js';
+
 export type Vec2 = [number, number];
 export type Vec3 = [number, number, number];
 export type Tier = 1 | 2 | 3;
@@ -35,7 +39,9 @@ export interface Timing {
 }
 
 export interface SpriteSettings {
-  plane: 'billboard' | 'ground';
+  plane: 'billboard' | 'ground' | 'character';
+  tilt: number;
+  spin: number;
   scaleStart: number;
   scaleEnd: number;
   depthBias: number;
@@ -55,10 +61,12 @@ export interface EmitterSettings {
   seed: number;
   randomFrame: boolean;
   radial: boolean;
+  prewarm: boolean;
   burst: number;
 }
 
 export interface RibbonSettings {
+  plane: 'upright' | 'ground';
   radius: number;
   tilt: number;
   arc: number;
@@ -83,6 +91,12 @@ interface LayerBase {
   blend: 'screen' | 'add' | 'normal';
   sheet: Sheet;
   timing: Timing;
+  /** ID of the parent layer (position and rotation are relative to it), or null at the top level. */
+  parent: string | null;
+  /** 'character': the layer's offset and rotation turn with the player's facing (a group of billboards stays behind the player). */
+  follow: 'world' | 'character';
+  /** Keyframe tracks (project seconds); empty when the layer is not animated. */
+  tracks: Track[];
 }
 
 export type Layer = LayerBase & (
@@ -101,6 +115,10 @@ export interface Project {
     glow: string;
     grid: boolean;
     mannequin: boolean;
+    /** Preview only: which way the reference mannequin faces (degrees about Y). Layers with follow 'character' turn with it. */
+    characterYaw: number;
+    /** In game: a PointLight on the player so the aura really lights its surroundings. */
+    light: { enabled: boolean; color: string; brightness: number; range: number };
     camera: Camera;
   };
   assets: Asset[];
@@ -111,7 +129,8 @@ export function createProject(name = 'Untitled effect'): Project {
   return {
     version: 1, name, duration: 6, loop: true,
     scene: {
-      background: '#101820', glow: '#233d4e', grid: true, mannequin: true,
+      background: '#101820', glow: '#233d4e', grid: true, mannequin: true, characterYaw: 0,
+      light: { enabled: false, color: '#ffffff', brightness: 2, range: 16 },
       camera: { yaw: .42, pitch: .41, zoom: 1 },
     },
     assets: [], layers: [],
@@ -125,18 +144,19 @@ export function createLayer(kind: Layer['kind'], assetId: string | null = null):
     rotation: 0, color: '#ffffff', opacity: .85, blend: 'screen',
     sheet: { columns: 1, rows: 1, crop: null, margin: 0, gap: 0, first: 0, last: 0, fps: 14, mode: 'loop', reverse: false, normalize: false },
     timing: { start: 0, duration: 6, speed: 1, offset: 0, fadeIn: .15, fadeOut: .2 },
+    parent: null, follow: 'world', tracks: [],
   };
-  if (kind === 'sprite') return { ...common, kind, sprite: { plane: 'billboard', scaleStart: 1, scaleEnd: 1, depthBias: 0 } };
+  if (kind === 'sprite') return { ...common, kind, sprite: { plane: 'billboard', tilt: 0, spin: 0, scaleStart: 1, scaleEnd: 1, depthBias: 0 } };
   if (kind === 'emitter') return {
     ...common, kind, size: [.34, .34],
     emitter: {
       rate: 12, lifetime: 1.5, speed: 1.2, spread: 50, radius: .35, direction: [0, 1, 0],
-      gravity: -.25, drag: .18, sizeEnd: .54, spin: 22, seed: 42, randomFrame: true, radial: false, burst: 0,
+      gravity: -.25, drag: .18, sizeEnd: .54, spin: 22, seed: 42, randomFrame: true, radial: false, prewarm: false, burst: 0,
     },
   };
   return {
     ...common, kind, position: [0, 2.48, 0], size: [1, 1.7],
-    ribbon: { radius: 1.65, tilt: 15, arc: 360, speed: 34, phase: 0, scroll: 0, taper: false },
+    ribbon: { plane: 'upright', radius: 1.65, tilt: 15, arc: 360, speed: 34, phase: 0, scroll: 0, taper: false },
   };
 }
 
@@ -236,6 +256,38 @@ function readSheet(value: unknown, root: string): Sheet {
   };
 }
 
+function readTracks(value: unknown, root: string, kind: Layer['kind']): Track[] {
+  const tracks: Track[] = [];
+  const seen = new Set<string>();
+  for (const [index, item] of list(value, root).entries()) {
+    const at = root + '[' + index + ']';
+    const data = record(item, at);
+    const property = string(data.property, at + '.property');
+    const info = propertyInfo(property);
+    if (!info || !appliesTo(property, kind)) invalid(at + '.property', 'is not an animatable property of this layer');
+    if (seen.has(property)) invalid(at + '.property', 'is already animated');
+    seen.add(property);
+    const rawKeys = list(data.keys, at + '.keys');
+    if (rawKeys.length > MAX_KEYS) invalid(at + '.keys', 'must have at most ' + MAX_KEYS + ' keys');
+    const keys = rawKeys.map((entry, k) => {
+      const keyAt = at + '.keys[' + k + ']';
+      const key = record(entry, keyAt);
+      return {
+        id: key.id === undefined ? keyId() : string(key.id, keyAt + '.id'),
+        time: number(key.time, keyAt + '.time', Number.NaN, 0, MAX_TIME),
+        value: number(key.value, keyAt + '.value', Number.NaN, info.min, info.max),
+        mode: choice(key.mode, keyAt + '.mode', KEY_MODES, 'auto'),
+        inSlope: number(key.inSlope, keyAt + '.inSlope', 0, -1e6, 1e6),
+        outSlope: number(key.outSlope, keyAt + '.outSlope', 0, -1e6, 1e6),
+        broken: boolean(key.broken, keyAt + '.broken', false),
+      };
+    }).sort((a, b) => a.time - b.time);
+    for (let k = 1; k < keys.length; k++) if (keys[k].time - keys[k - 1].time < 1e-4) invalid(at + '.keys', 'has two keys at the same time');
+    if (keys.length) tracks.push({ property, keys });
+  }
+  return tracks;
+}
+
 function readLayer(value: unknown, index: number, assets: Set<string>): Layer {
   const root = 'layers[' + index + ']';
   const data = record(value, root);
@@ -266,13 +318,18 @@ function readLayer(value: unknown, index: number, assets: Set<string>): Layer {
       fadeIn: number(timing.fadeIn, root + '.timing.fadeIn', .15, 0, 600),
       fadeOut: number(timing.fadeOut, root + '.timing.fadeOut', .2, 0, 600),
     },
+    parent: data.parent === undefined || data.parent === null ? null : string(data.parent, root + '.parent'),
+    follow: choice(data.follow, root + '.follow', ['world', 'character'], 'world'),
+    tracks: readTracks(data.tracks, root + '.tracks', kind),
   };
 
   if (defaults.kind === 'sprite') {
     const at = root + '.sprite';
     const params = optionalRecord(data.sprite, at);
     return { ...common, kind: 'sprite', sprite: {
-      plane: choice(params.plane, at + '.plane', ['billboard', 'ground'], 'billboard'),
+      plane: choice(params.plane, at + '.plane', ['billboard', 'ground', 'character'], 'billboard'),
+      tilt: number(params.tilt, at + '.tilt', 0, -360, 360),
+      spin: number(params.spin, at + '.spin', 0, -3600, 3600),
       scaleStart: number(params.scaleStart, at + '.scaleStart', 1, 0, 30),
       scaleEnd: number(params.scaleEnd, at + '.scaleEnd', 1, 0, 30),
       depthBias: number(params.depthBias, at + '.depthBias', 0, -1000, 1000),
@@ -296,6 +353,7 @@ function readLayer(value: unknown, index: number, assets: Set<string>): Layer {
       seed: number(params.seed, at + '.seed', e.seed, -2147483648, 2147483647, true),
       randomFrame: boolean(params.randomFrame, at + '.randomFrame', e.randomFrame),
       radial: boolean(params.radial, at + '.radial', e.radial),
+      prewarm: boolean(params.prewarm, at + '.prewarm', e.prewarm),
       burst: number(params.burst, at + '.burst', e.burst, 0, 600, true),
     } };
   }
@@ -303,6 +361,7 @@ function readLayer(value: unknown, index: number, assets: Set<string>): Layer {
   const params = optionalRecord(data.ribbon, at);
   const r = defaults.ribbon;
   return { ...common, kind: 'ribbon', ribbon: {
+    plane: choice(params.plane, at + '.plane', ['upright', 'ground'], r.plane),
     radius: number(params.radius, at + '.radius', r.radius, .001, 250),
     tilt: number(params.tilt, at + '.tilt', r.tilt, -360, 360),
     arc: number(params.arc, at + '.arc', r.arc, 1, 360),
@@ -328,10 +387,13 @@ export function parseProject(value: unknown): Project {
   const defaults = createProject();
   const scene = optionalRecord(data.scene, 'scene');
   const camera = optionalRecord(scene.camera, 'scene.camera');
+  const light = optionalRecord(scene.light, 'scene.light');
   const assets = list(data.assets, 'assets').map(readAsset);
   const assetIds = idSet(assets, 'assets');
   const layers = list(data.layers, 'layers').map((item, index) => readLayer(item, index, assetIds));
   idSet(layers, 'layers');
+  const problem = checkHierarchy(layers);
+  if (problem) throw new Error(problem);
   return {
     version: 1, name: string(data.name, 'Project.name', defaults.name),
     duration: number(data.duration, 'Project.duration', defaults.duration, .1, 600),
@@ -341,6 +403,13 @@ export function parseProject(value: unknown): Project {
       glow: color(scene.glow, 'scene.glow', defaults.scene.glow),
       grid: boolean(scene.grid, 'scene.grid', true),
       mannequin: boolean(scene.mannequin, 'scene.mannequin', true),
+      characterYaw: number(scene.characterYaw, 'scene.characterYaw', 0, -360, 360),
+      light: {
+        enabled: boolean(light.enabled, 'scene.light.enabled', false),
+        color: color(light.color, 'scene.light.color', '#ffffff'),
+        brightness: number(light.brightness, 'scene.light.brightness', 2, 0, 20),
+        range: number(light.range, 'scene.light.range', 16, 1, 60),
+      },
       camera: {
         yaw: number(camera.yaw, 'scene.camera.yaw', .42, -100000, 100000),
         pitch: number(camera.pitch, 'scene.camera.pitch', .41, .03, 1.45),

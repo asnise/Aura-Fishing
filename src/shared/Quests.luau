@@ -1,7 +1,8 @@
 --!strict
 -- Daily quests (C7), shared by server and client. Pool: Config/Quests. Numbers: Features.Quests.
---   profile.Quests = { Day = dayKey, List = { {Id, Progress, Claimed} }, Unclaimed = bool }
---   Unclaimed = some quest is done but not claimed (Main Menu red dot).
+--   profile.Quests = { Day = dayKey, List = { {Id, Progress, Claimed} }, Milestones = { [id] = {Progress, Claimed} }, Unclaimed = bool }
+--   Unclaimed = some quest or milestone is done but not claimed (Main Menu red dot).
+--   Milestones (Config/QuestMilestones): a quest whose value is "quests of the group done", reset with the day.
 
 local Registry = require(script.Parent.Registry)
 
@@ -20,6 +21,8 @@ export type QuestState = {
 }
 
 local Quests = {}
+
+export type MilestoneState = QuestState & { IsMilestone: boolean, Sub: string }
 
 -- Day number that changes at ResetHourUTC.
 function Quests.DayKey(now: number?): number
@@ -68,6 +71,53 @@ function Quests.State(profile: any): { QuestState }
 				Icon = q.Icon,
 			})
 		end
+	end
+	return out
+end
+
+-- Quests of today's list that reached their target (a milestone saved before it existed starts from this).
+function Quests.DoneCount(pq: any): number
+	local n = 0
+	for _, e in pq.List do
+		local q = Registry.Quests[e.Id]
+		if q and e.Progress >= q.Target then
+			n += 1
+		end
+	end
+	return n
+end
+
+-- Milestone quests of today (same fields as QuestState; Index = the milestone id, which ClaimQuest accepts).
+-- Target for "QuestsDone" is the size of today's quest list. Empty until the day's quests are rolled.
+function Quests.Milestones(profile: any): { MilestoneState }
+	local out = {}
+	local pq = profile.Quests
+	if not pq or pq.Day ~= Quests.DayKey() or #pq.List == 0 then
+		return out
+	end
+	local ids = {}
+	for id in Registry.QuestMilestones do
+		table.insert(ids, id)
+	end
+	table.sort(ids)
+	for _, id in ids do
+		local m = Registry.QuestMilestones[id]
+		local e = pq.Milestones and pq.Milestones[id]
+		local progress = if e then e.Progress else Quests.DoneCount(pq)
+		local target = #pq.List
+		table.insert(out, {
+			Index = id :: any,
+			Id = id,
+			Text = m.Text,
+			Sub = m.Sub,
+			IsMilestone = true,
+			Progress = math.min(progress, target),
+			Target = target,
+			Done = progress >= target,
+			Claimed = e ~= nil and e.Claimed == true,
+			RewardGems = m.RewardGems,
+			Icon = m.Icon,
+		})
 	end
 	return out
 end

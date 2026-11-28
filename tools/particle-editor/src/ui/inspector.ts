@@ -1,5 +1,8 @@
 import type { Asset, Layer, Project, Rect, Sheet } from "../model.js";
+import { appliesTo, findTrack, keyAt } from "../anim.js";
+import { descendants } from "../hierarchy.js";
 import { button, byId, clamp, element } from "./dom.js";
+import { icon } from "./icons.js";
 import { SheetPreview } from "./sheet-preview.js";
 
 export type InspectorMode = "properties" | "sheet" | "scene" | "asset";
@@ -15,15 +18,64 @@ interface Actions {
   changeSheet: (layerId: string) => void;
   useAsset: (id: string) => void;
   spriteFromAsset: (id: string) => void;
+  time: () => number;
+  setParent: (layerId: string, parent: string | null) => void;
+  toggleKey: (layerId: string, property: string) => void;
 }
+
+// Animatable fields: inspector section title -> field label -> property path.
+const SECTION_PROPS: Record<string, Record<string, string>> = {
+  Appearance: { Opacity: "opacity" },
+  Transform: { "Position X": "position.x", "Position Y": "position.y", "Position Z": "position.z", "Size W": "size.w", "Size H": "size.h", "Rotation (deg)": "rotation" },
+  Sprite: { "Tilt (deg)": "sprite.tilt" },
+  Emitter: { "Rate (/s)": "emitter.rate", Speed: "emitter.speed", "Spread (deg)": "emitter.spread", Radius: "emitter.radius", Gravity: "emitter.gravity" },
+  Ribbon: { Radius: "ribbon.radius", "Tilt (deg)": "ribbon.tilt", "Arc (deg)": "ribbon.arc", "Phase (deg)": "ribbon.phase" },
+};
 
 function setting<T, Key extends keyof T>(update: Update<T>, key: Key): Commit<T[Key]> {
   return (value) => update((target) => { target[key] = value; });
 }
 
+// Drag a number label left/right to scrub its value (Shift = fine, Alt = coarse). One undo step per drag.
+function scrub(name: HTMLElement, input: HTMLInputElement): void {
+  name.dataset.scrub = "";
+  name.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0 || (event.target as Element).closest("button")) return;
+    event.preventDefault();
+    name.setPointerCapture(event.pointerId);
+    const min = Number(input.min), max = Number(input.max);
+    const integer = input.step === "1";
+    const origin = input.valueAsNumber;
+    const base = Number.isFinite(origin) ? origin : 0;
+    const range = max - min;
+    const perPixel = range > 1000 ? 1 : Math.max(range / 400, 0.005);
+    const x0 = event.clientX;
+    window.dispatchEvent(new Event("scrub-start"));
+    const move = (next: PointerEvent): void => {
+      const scale = next.shiftKey ? 0.01 : next.altKey ? 10 : 1;
+      let value = clamp(base + (next.clientX - x0) * perPixel * scale, min, max);
+      value = integer ? Math.round(value) : Number(value.toFixed(4));
+      input.value = String(value);
+      input.dispatchEvent(new Event("change"));
+    };
+    const stop = (): void => {
+      name.removeEventListener("pointermove", move);
+      name.removeEventListener("pointerup", stop);
+      name.removeEventListener("pointercancel", stop);
+      window.dispatchEvent(new Event("scrub-end"));
+    };
+    name.addEventListener("pointermove", move);
+    name.addEventListener("pointerup", stop);
+    name.addEventListener("pointercancel", stop);
+  });
+}
+
 function field(label: string, input: HTMLElement, compact = false): HTMLLabelElement {
   const result = element("label", compact ? "field compact-field" : "field");
-  result.append(element("span", "", label), input);
+  const name = element("span", "", label);
+  name.title = label;
+  if (input instanceof HTMLInputElement && input.type === "number") scrub(name, input);
+  result.append(name, input);
   input.dataset.field = input.getAttribute("aria-label") ?? label;
   return result;
 }
@@ -124,9 +176,17 @@ function colorField(label: string, value: string, commit: Commit<string>): HTMLL
   return field(label, input);
 }
 
+const collapsed = new Set<string>();
+
 function section(title: string, ...fields: HTMLElement[]): HTMLElement {
   const result = element("section", "inspector-section");
-  result.append(element("h3", "", title), ...fields);
+  const head = element("h3", "", title);
+  result.classList.toggle("collapsed", collapsed.has(title));
+  head.addEventListener("click", () => {
+    if (collapsed.delete(title)) result.classList.remove("collapsed");
+    else { collapsed.add(title); result.classList.add("collapsed"); }
+  });
+  result.append(head, ...fields);
   return result;
 }
 
@@ -159,6 +219,7 @@ export class Inspector {
     else if (layer) this.showLayer(layer);
     else this.body.replaceChildren(element("p", "empty-inspector", "Select or add a layer to edit it."));
 
+    if (mode === "properties" && layer) this.decorateKeys(layer);
     this.body.scrollTop = scroll;
     if (fieldName) {
       const control = this.body.querySelector<HTMLElement>(`[data-field="${CSS.escape(fieldName)}"]`);
@@ -172,6 +233,29 @@ export class Inspector {
     this.preview?.update(time, force);
   }
 
+  /** Keyframe diamond beside every animatable property: hollow = static, outline = animated, filled = key at playhead. */
+  private decorateKeys(layer: Layer): void {
+    const time = this.actions.time();
+    const source = this.actions.project().layers.find((item) => item.id === layer.id) ?? layer;
+    for (const section of this.body.querySelectorAll<HTMLElement>(".inspector-section")) {
+      const fields = SECTION_PROPS[section.querySelector("h3")?.textContent ?? ""];
+      if (!fields) continue;
+      for (const input of section.querySelectorAll<HTMLInputElement>("input[type=number]")) {
+        const path = fields[input.dataset.field ?? ""];
+        const label = input.closest(".field")?.querySelector("span");
+        if (!path || !label || !appliesTo(path, layer.kind)) continue;
+        const track = findTrack(source, path);
+        const state = keyAt(track, time) ? "key" : track ? "animated" : "none";
+        const toggle = button("", () => this.actions.toggleKey(layer.id, path), "key-toggle");
+        toggle.dataset.state = state;
+        toggle.title = state === "key" ? "Remove key at playhead" : "Add key at playhead";
+        toggle.append(icon("LuDiamond", 10));
+        label.prepend(toggle);
+        if (state !== "none") input.closest(".field")?.setAttribute("data-animated", state);
+      }
+    }
+  }
+
   renameLayer(): void {
     const name = this.body.querySelector<HTMLInputElement>(`[data-field="Layer name"]`);
     name?.focus();
@@ -183,6 +267,13 @@ export class Inspector {
       const layer = draft.layers.find((item) => item.id === id);
       if (layer) change(layer);
     }, rebuild);
+  }
+
+  private parentField(layer: Layer): HTMLElement {
+    const layers = this.actions.project().layers;
+    const blocked = descendants(layers, layer.id);
+    const options: [string, string][] = [["", "None (top level)"], ...layers.filter((item) => item.id !== layer.id && !blocked.has(item.id)).map((item): [string, string] => [item.id, item.name])];
+    return selectField("Parent", layer.parent ?? "", options, (value) => { this.actions.setParent(layer.id, value || null); return true; });
   }
 
   private textureField(layer: Layer, rebuild = false): HTMLElement {
@@ -204,6 +295,8 @@ export class Inspector {
         return true;
       }),
       this.textureField(layer),
+      this.parentField(layer),
+      selectField("Follow", layer.follow, [["world", "World (fixed)"], ["character", "Player facing"]], setting(update, "follow")),
       selectField("Quality tier", String(layer.tier), [["1", "1"], ["2", "2"], ["3", "3"]], (value) => setting(update, "tier")(Number(value) as Layer["tier"])),
       booleanField("Visible", layer.visible, setting(update, "visible")),
     );
@@ -234,7 +327,9 @@ export class Inspector {
       const settings: Update<typeof layer.sprite> = (change) => update((target) => { if (target.kind === "sprite") change(target.sprite); });
       const { sprite } = layer;
       return section("Sprite",
-        selectField("Plane", sprite.plane, [["billboard", "Billboard"], ["ground", "Ground"]], setting(settings, "plane")),
+        selectField("Plane", sprite.plane, [["billboard", "Billboard"], ["ground", "Ground"], ["character", "Character"]], setting(settings, "plane")),
+        numberField("Tilt (deg)", sprite.tilt, -360, 360, setting(settings, "tilt")),
+        numberField("Spin (deg/s)", sprite.spin, -3600, 3600, setting(settings, "spin")),
         numberField("Start scale", sprite.scaleStart, 0, 30, setting(settings, "scaleStart")),
         numberField("End scale", sprite.scaleEnd, 0, 30, setting(settings, "scaleEnd")),
         numberField("Depth bias", sprite.depthBias, -1000, 1000, setting(settings, "depthBias")),
@@ -246,6 +341,7 @@ export class Inspector {
       return section("Emitter",
         numberField("Rate (/s)", emitter.rate, 0, 600, setting(settings, "rate")),
         numberField("Burst", emitter.burst, 0, 600, setting(settings, "burst"), true),
+        booleanField("Prewarm", emitter.prewarm, setting(settings, "prewarm")),
         numberField("Lifetime (s)", emitter.lifetime, 0.01, 60, setting(settings, "lifetime")),
         numberField("Speed", emitter.speed, 0, 250, setting(settings, "speed")),
         numberField("Spread (deg)", emitter.spread, 0, 360, setting(settings, "spread")),
@@ -263,6 +359,7 @@ export class Inspector {
     const settings: Update<typeof layer.ribbon> = (change) => update((target) => { if (target.kind === "ribbon") change(target.ribbon); });
     const { ribbon } = layer;
     return section("Ribbon",
+      selectField("Plane", ribbon.plane, [["upright", "Upright"], ["ground", "Ground"]], setting(settings, "plane")),
       numberField("Radius", ribbon.radius, 0.001, 250, setting(settings, "radius")),
       numberField("Tilt (deg)", ribbon.tilt, -360, 360, setting(settings, "tilt")),
       numberField("Arc (deg)", ribbon.arc, 1, 360, setting(settings, "arc")),
@@ -333,6 +430,7 @@ export class Inspector {
     const { scene } = project;
     const update: Update<Project> = (change) => this.actions.edit(change);
     const editScene: Update<Project["scene"]> = (change) => update((draft) => change(draft.scene));
+    const editLight: Update<Project["scene"]["light"]> = (change) => update((draft) => change(draft.scene.light));
     const editCamera: Update<Project["scene"]["camera"]> = (change) => editScene((draft) => change(draft.camera));
     this.body.replaceChildren(heading("Scene"),
       section("Project",
@@ -345,6 +443,13 @@ export class Inspector {
         colorField("Glow", scene.glow, setting(editScene, "glow")),
         booleanField("Grid", scene.grid, setting(editScene, "grid")),
         booleanField("Mannequin", scene.mannequin, setting(editScene, "mannequin")),
+        numberField("Player facing (deg)", scene.characterYaw, -360, 360, setting(editScene, "characterYaw")),
+      ),
+      section("Light (in game)",
+        booleanField("Enabled", scene.light.enabled, setting(editLight, "enabled")),
+        colorField("Color", scene.light.color, setting(editLight, "color")),
+        numberField("Brightness", scene.light.brightness, 0, 20, setting(editLight, "brightness")),
+        numberField("Range (studs)", scene.light.range, 1, 60, setting(editLight, "range")),
       ),
       section("Camera",
         numberField("Yaw (rad)", scene.camera.yaw, -100000, 100000, setting(editCamera, "yaw")),

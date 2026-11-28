@@ -1,0 +1,1087 @@
+{
+  "version": 1,
+  "name": "Frost Pearl",
+  "duration": 6,
+  "loop": true,
+  "scene": {
+    "background": "#0b1422",
+    "glow": "#1f3d62",
+    "grid": true,
+    "mannequin": true,
+    "characterYaw": 0,
+    "camera": {
+      "yaw": 0.35,
+      "pitch": 0.25,
+      "zoom": 0.54
+    },
+    "light": {
+      "enabled": true,
+      "color": "#3dbcff",
+      "brightness": 2.2,
+      "range": 18
+    }
+  },
+  "assets": [
+    {
+      "id": "mistA",
+      "name": "ASSET_P03_R1C1.png",
+      "path": "textures/ASSET_P03_R1C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "mistB",
+      "name": "ASSET_P03_R1C2.png",
+      "path": "textures/ASSET_P03_R1C2.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "mWhite",
+      "name": "v2_00_R1C1.png",
+      "path": "textures/v2_00_R1C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "rays",
+      "name": "ASSET_P03_R2C1.png",
+      "path": "textures/ASSET_P03_R2C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "beamIn",
+      "name": "ASSET_P02_R2C1.png",
+      "path": "textures/ASSET_P02_R2C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "beamOut",
+      "name": "ASSET_P02_R2C2.png",
+      "path": "textures/ASSET_P02_R2C2.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "halo",
+      "name": "19_pearl_gothic_halo.png",
+      "path": "textures/19_pearl_gothic_halo.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "feather",
+      "name": "v2_00_R2C1.png",
+      "path": "textures/v2_00_R2C1.png",
+      "matte": "rgba"
+    }
+  ],
+  "layers": [
+    {
+      "id": "14087298-ff08-4762-b16a-4521ea84f91a",
+      "name": "Pearl Back Halo",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3.8,
+        -1.5
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "character",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "3cc2bc5a-2080-4b12-88e9-18c4ad784b4a",
+      "name": "Back | Soft Ice Feather",
+      "assetId": "feather",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        9.4,
+        9.4
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#a8e2ff",
+      "opacity": 0.28,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "14087298-ff08-4762-b16a-4521ea84f91a",
+      "follow": "world",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": -0.2
+      }
+    },
+    {
+      "id": "a68f540a-4870-4055-834d-993fc6028a9b",
+      "name": "Back | Minimalist Ice-Pearl Halo",
+      "assetId": "halo",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        7.8,
+        7.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.9,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "14087298-ff08-4762-b16a-4521ea84f91a",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpic2y21",
+              "time": 0,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": 0.6535,
+              "outSlope": 0.6535,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic2zf1",
+              "time": 0.375,
+              "value": 8.0206,
+              "mode": "free",
+              "inSlope": 0.4621,
+              "outSlope": 0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic30t4",
+              "time": 0.75,
+              "value": 8.112,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic31c3",
+              "time": 1.125,
+              "value": 8.0206,
+              "mode": "free",
+              "inSlope": -0.4621,
+              "outSlope": -0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic32rw",
+              "time": 1.5,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": -0.6535,
+              "outSlope": -0.6535,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic33ut",
+              "time": 1.875,
+              "value": 7.5794,
+              "mode": "free",
+              "inSlope": -0.4621,
+              "outSlope": -0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic34sq",
+              "time": 2.25,
+              "value": 7.488,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic35ed",
+              "time": 2.625,
+              "value": 7.5794,
+              "mode": "free",
+              "inSlope": 0.4621,
+              "outSlope": 0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic3645",
+              "time": 3,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": 0.6535,
+              "outSlope": 0.6535,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic37l",
+              "time": 3.375,
+              "value": 8.0206,
+              "mode": "free",
+              "inSlope": 0.4621,
+              "outSlope": 0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic38bs",
+              "time": 3.75,
+              "value": 8.112,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic39rz",
+              "time": 4.125,
+              "value": 8.0206,
+              "mode": "free",
+              "inSlope": -0.4621,
+              "outSlope": -0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic3ap7",
+              "time": 4.5,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": -0.6535,
+              "outSlope": -0.6535,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic3bz",
+              "time": 4.875,
+              "value": 7.5794,
+              "mode": "free",
+              "inSlope": -0.4621,
+              "outSlope": -0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic3cr6",
+              "time": 5.25,
+              "value": 7.488,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic3dvt",
+              "time": 5.625,
+              "value": 7.5794,
+              "mode": "free",
+              "inSlope": 0.4621,
+              "outSlope": 0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic3e4y",
+              "time": 6,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": 0.6535,
+              "outSlope": 0.6535,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpic3frx",
+              "time": 0,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": 0.6535,
+              "outSlope": 0.6535,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic3gbj",
+              "time": 0.375,
+              "value": 8.0206,
+              "mode": "free",
+              "inSlope": 0.4621,
+              "outSlope": 0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic3h7u",
+              "time": 0.75,
+              "value": 8.112,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic3ihi",
+              "time": 1.125,
+              "value": 8.0206,
+              "mode": "free",
+              "inSlope": -0.4621,
+              "outSlope": -0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic3jsb",
+              "time": 1.5,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": -0.6535,
+              "outSlope": -0.6535,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic3kdj",
+              "time": 1.875,
+              "value": 7.5794,
+              "mode": "free",
+              "inSlope": -0.4621,
+              "outSlope": -0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic3l72",
+              "time": 2.25,
+              "value": 7.488,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic3mtq",
+              "time": 2.625,
+              "value": 7.5794,
+              "mode": "free",
+              "inSlope": 0.4621,
+              "outSlope": 0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic3nwu",
+              "time": 3,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": 0.6535,
+              "outSlope": 0.6535,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic3o49",
+              "time": 3.375,
+              "value": 8.0206,
+              "mode": "free",
+              "inSlope": 0.4621,
+              "outSlope": 0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic3pud",
+              "time": 3.75,
+              "value": 8.112,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic3qyx",
+              "time": 4.125,
+              "value": 8.0206,
+              "mode": "free",
+              "inSlope": -0.4621,
+              "outSlope": -0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic3rta",
+              "time": 4.5,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": -0.6535,
+              "outSlope": -0.6535,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic3s6d",
+              "time": 4.875,
+              "value": 7.5794,
+              "mode": "free",
+              "inSlope": -0.4621,
+              "outSlope": -0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic3toq",
+              "time": 5.25,
+              "value": 7.488,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic3uwu",
+              "time": 5.625,
+              "value": 7.5794,
+              "mode": "free",
+              "inSlope": 0.4621,
+              "outSlope": 0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic3vdg",
+              "time": 6,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": 0.6535,
+              "outSlope": 0.6535,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "character",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "783c7ce3-9eb7-482e-8693-335619e098ff",
+      "name": "Frost Core",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3,
+        0
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "character",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "b72b4de8-03b7-4b9a-a51d-f4ed6dcb5e03",
+      "name": "Core | Radial Light Rays",
+      "assetId": "rays",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        7.8,
+        7.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.58,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "783c7ce3-9eb7-482e-8693-335619e098ff",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpic3w3n",
+              "time": 0,
+              "value": 0,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpic3xev",
+              "time": 6,
+              "value": 360,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.04
+      }
+    },
+    {
+      "id": "530041f3-4595-4bd5-8111-889b1053b345",
+      "name": "Shroud | Volumetric Cloud A",
+      "assetId": "mistA",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.7,
+        3.7
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.56,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "783c7ce3-9eb7-482e-8693-335619e098ff",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 2.5,
+        "lifetime": 1.75,
+        "speed": 0.92,
+        "spread": 128,
+        "radius": 1.42,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": 18,
+        "sizeEnd": 1.42,
+        "seed": 901,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "3f7dc62f-af42-43ac-a730-8a64f6a98814",
+      "name": "Shroud | Volumetric Cloud B",
+      "assetId": "mistB",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.55,
+        3.55
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.52,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "783c7ce3-9eb7-482e-8693-335619e098ff",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 2.3000000000000003,
+        "lifetime": 1.8375000000000001,
+        "speed": 0.92,
+        "spread": 128,
+        "radius": 1.5336,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": -16,
+        "sizeEnd": 1.4768,
+        "seed": 918,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "69a7d545-0def-433b-9bf4-00511a27bce3",
+      "name": "Shroud | White Frost Vapor",
+      "assetId": "mWhite",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.6,
+        3.6
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#dff4ff",
+      "opacity": 0.28,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "783c7ce3-9eb7-482e-8693-335619e098ff",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 1.6,
+        "lifetime": 1.9,
+        "speed": 0.8,
+        "spread": 135,
+        "radius": 1.5,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": 14,
+        "sizeEnd": 1.45,
+        "seed": 911,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "77cd7c6e-345e-457c-a931-86caa7390cbe",
+      "name": "Frost Orbital Ribbons",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "world",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "5de79b70-0bcd-43ec-ac28-25935cd52f3b",
+      "name": "Orbit | Prismatic Frost Stream A",
+      "assetId": "beamIn",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3.2,
+        0
+      ],
+      "size": [
+        1,
+        1.5
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.8,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "77cd7c6e-345e-457c-a931-86caa7390cbe",
+      "follow": "world",
+      "tracks": [],
+      "kind": "ribbon",
+      "ribbon": {
+        "plane": "upright",
+        "radius": 4.2,
+        "tilt": 14,
+        "arc": 300,
+        "speed": 60,
+        "phase": 0,
+        "scroll": 1.5,
+        "taper": true
+      }
+    },
+    {
+      "id": "d942fb65-84ee-43f1-af4a-bda80af38281",
+      "name": "Orbit | Prismatic Frost Stream B",
+      "assetId": "beamOut",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3.6,
+        0
+      ],
+      "size": [
+        1,
+        1.25
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.7,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "77cd7c6e-345e-457c-a931-86caa7390cbe",
+      "follow": "world",
+      "tracks": [],
+      "kind": "ribbon",
+      "ribbon": {
+        "plane": "upright",
+        "radius": 4.9,
+        "tilt": -18,
+        "arc": 270,
+        "speed": -60,
+        "phase": 160,
+        "scroll": -1.5,
+        "taper": true
+      }
+    }
+  ]
+}

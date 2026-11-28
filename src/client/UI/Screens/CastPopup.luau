@@ -25,17 +25,19 @@ function Screen.Build(): ScreenGui
 	local gui = New("ScreenGui", {
 		Name = "CastPopup",
 		ResetOnSpawn = false,
-		IgnoreGuiInset = false,
+		IgnoreGuiInset = true,
 		DisplayOrder = 18,
 		Enabled = false,
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 	}) :: ScreenGui
 
-	-- Transparent input shield: a tap outside the window closes it (no dark backdrop, see AGENTS rule 9).
+	-- Back Screen Overlay + input shield: dims the screen like the menu backdrop; a tap outside the window closes it.
 	New("TextButton", {
 		Name = "Shield",
 		Size = UDim2.fromScale(1, 1),
-		BackgroundTransparency = 1,
+		BackgroundColor3 = Color3.new(0, 0, 0),
+		BackgroundTransparency = 0.35,
+		BorderSizePixel = 0,
 		Text = "",
 		AutoButtonColor = false,
 		Active = true,

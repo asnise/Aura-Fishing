@@ -1,0 +1,457 @@
+{
+  "version": 1,
+  "name": "Coral Heart",
+  "duration": 6,
+  "loop": true,
+  "scene": {
+    "background": "#0b1422",
+    "glow": "#5a2334",
+    "grid": true,
+    "mannequin": true,
+    "characterYaw": 0,
+    "camera": {
+      "yaw": 0.35,
+      "pitch": 0.25,
+      "zoom": 0.54
+    },
+    "light": {
+      "enabled": true,
+      "color": "#ff3d62",
+      "brightness": 2.2,
+      "range": 18
+    }
+  },
+  "assets": [
+    {
+      "id": "mA",
+      "name": "v2_02_R1C1.png",
+      "path": "textures/v2_02_R1C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "mB",
+      "name": "v2_02_R1C2.png",
+      "path": "textures/v2_02_R1C2.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "rays",
+      "name": "v2_00_R2C2.png",
+      "path": "textures/v2_00_R2C2.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "bub",
+      "name": "08_coral_bubble.png",
+      "path": "textures/08_coral_bubble.png",
+      "matte": "rgba"
+    }
+  ],
+  "layers": [
+    {
+      "id": "effcee47-90d8-4114-ac32-354b5da68167",
+      "name": "Coral Body Shroud",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3,
+        0
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "character",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "2c4a3e30-2f6a-428d-873e-69fd906b2201",
+      "name": "Core | Warm Coral Rays",
+      "assetId": "rays",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        6.2,
+        6.2
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ff96aa",
+      "opacity": 0.38,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "effcee47-90d8-4114-ac32-354b5da68167",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkphd7m0",
+              "time": 0,
+              "value": 0,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkphd8sz",
+              "time": 6,
+              "value": 360,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.04
+      }
+    },
+    {
+      "id": "98bc5b21-3ed9-4e26-ba5c-5e856acbfd8d",
+      "name": "Shroud | Volumetric Cloud A",
+      "assetId": "mA",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.4,
+        3.4
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.46,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "effcee47-90d8-4114-ac32-354b5da68167",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 2.3,
+        "lifetime": 1.85,
+        "speed": 0.85,
+        "spread": 130,
+        "radius": 1.36,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": 18,
+        "sizeEnd": 1.36,
+        "seed": 401,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "060dbcf5-a28c-40d1-8da3-b3f0b574bc6d",
+      "name": "Shroud | Volumetric Cloud B",
+      "assetId": "mB",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.25,
+        3.25
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.4,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "effcee47-90d8-4114-ac32-354b5da68167",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 2.116,
+        "lifetime": 1.9425000000000001,
+        "speed": 0.85,
+        "spread": 135,
+        "radius": 1.4688,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": -16,
+        "sizeEnd": 1.4144,
+        "seed": 418,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "f27e6f2c-e05f-4656-9ba3-cab1c3c414bd",
+      "name": "Coral Reef Bubbles",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        2.8,
+        0
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "world",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "e250401e-0110-48dd-9c76-bff4036b6e96",
+      "name": "Field | Coral Bubbles",
+      "assetId": "bub",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.44,
+        0.44
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.7,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "f27e6f2c-e05f-4656-9ba3-cab1c3c414bd",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 2.4,
+        "lifetime": 2,
+        "speed": 0.9,
+        "spread": 80,
+        "radius": 2.1,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": 22,
+        "sizeEnd": 0.72,
+        "seed": 405,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    }
+  ]
+}

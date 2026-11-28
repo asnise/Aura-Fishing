@@ -3,6 +3,7 @@
 local HttpService = game:GetService("HttpService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local Selection = game:GetService("Selection")
 local StudioService = game:GetService("StudioService")
 
 local ImportSession = require(script.ImportSession)
@@ -88,12 +89,20 @@ paint = function()
 	local ready, pending = counts()
 	local enabled = not busy
 	local uploadOwner = owner()
-	view.count.Text = string.format("Textures    %d/%d linked", ready, #rows)
+	local missing = 0
+	for _, row in rows do
+		if not row.binding and not row.picked then missing += 1 end
+	end
+	local function chip(color: Color3, text: string): string
+		return string.format('<font color="#%s"><b>%s</b></font>', color:ToHex(), text)
+	end
+	view.count.Text = string.format("Textures    %s     %s     %s", chip(View.colors.linked, ready .. " uploaded"), chip(View.colors.ready, pending .. " ready to upload"), chip(View.colors.missing, missing .. " missing"))
 	view.owner.Text = string.format("Upload to %s (%s %s)", if usePlaceOwner then "place owner" else "Studio account", uploadOwner.kind.Name, tostring(uploadOwner.id))
 	view.upload.Text = if pending == 1 then "Upload 1 PNG" elseif pending > 1 then string.format("Upload %d PNGs", pending) else "Upload PNGs"
 	view.auraId.TextEditable = enabled and project ~= nil
 	View.setEnabled(view.open, enabled)
 	View.setEnabled(view.applyIds, enabled and #rows > 0)
+	View.setEnabled(view.fromSelection, enabled and #rows > 0)
 	View.setEnabled(view.choose, enabled and #rows > 0)
 	View.setEnabled(view.owner, enabled and game.CreatorId > 0)
 	View.setEnabled(view.upload, enabled and pending > 0)
@@ -105,13 +114,16 @@ paint = function()
 	local items: { View.Row } = {}
 	for _, row in rows do
 		local picked, binding = row.picked, row.binding
-		local detail = if binding then string.format("Linked    %d x %d", binding.width, binding.height)
+		local state = if binding then "linked" elseif picked then "ready" else "missing"
+		local tag = if binding then (if row.manual then "LINKED (ID)" else "UPLOADED") elseif picked then "READY TO UPLOAD" else "MISSING"
+		local detail = if binding then string.format("ID %s    %d x %d", binding.id, binding.width, binding.height)
 			elseif picked then string.format("Ready to upload    %d x %d", picked.width, picked.height)
 			else "Choose a PNG or link an existing image"
 		if row.asset.matte == "luma" then detail ..= "    Luma alpha" end
 		table.insert(items, {
-			name = row.asset.name, fileName = row.asset.path, status = detail, imageId = if binding then binding.id else nil,
+			name = row.asset.name, fileName = row.asset.path, status = detail, state = state, tag = tag, imageId = if binding then binding.id else nil,
 			choose = function() chooseRow(row) end,
+			notify = status,
 			useId = function(id)
 				run(function()
 					ImportSession.useId(row, id)
@@ -190,7 +202,10 @@ local function importAura()
 	if not current then return end
 	local auraId = view.auraId.Text:match("^%s*(.-)%s*$") or ""
 	local frames, unavailable = ImportSession.measureFrames(current, rows, status)
-	local model = ModelImport.apply(auraId, current, ImportSession.bindings(rows), frames)
+	local coreScale = math.clamp(tonumber(view.coreScale.Text) or 1, 0, 1)
+	local lightScale = math.clamp(tonumber(view.lightScale.Text) or 1, 0, 4)
+	pluginInstance:SetSetting("AuraTune", { core = view.coreScale.Text, light = view.lightScale.Text })
+	local model = ModelImport.apply(auraId, Project.tune(current, coreScale, lightScale), ImportSession.bindings(rows), frames)
 	if unavailable > 0 then
 		status(string.format("Imported %s. %d layers use full cells. Choose their PNGs and reimport to normalize.", model.Name, unavailable))
 	else
@@ -237,6 +252,37 @@ view.open.Activated:Connect(function()
 	end)
 end)
 
+-- Reads the image IDs of the selected Decals / Textures / ImageLabels (and everything inside the selection),
+-- writes them as "<name>.png <id>" lines into the paste box, then links them like pasted IDs.
+local GENERIC = { decal = true, texture = true, imagelabel = true, imagebutton = true, surfaceappearance = true }
+view.fromSelection.Activated:Connect(function()
+	run(function()
+		local lines: { string } = {}
+		local function visit(inst: Instance)
+			local image: string? = nil
+			if inst:IsA("Decal") or inst:IsA("Texture") then image = inst.Texture
+			elseif inst:IsA("ImageLabel") or inst:IsA("ImageButton") then image = inst.Image
+			elseif inst:IsA("SurfaceAppearance") then image = inst.ColorMap end
+			local id = image and (image:match("rbxassetid://(%d+)") or image:match("[?&]id=(%d+)"))
+			if not id then return end
+			local name = inst.Name
+			if GENERIC[name:lower()] and inst.Parent then name = inst.Parent.Name end
+			table.insert(lines, (name:gsub("%.png$", "")) .. ".png " .. id)
+		end
+		for _, inst in Selection:Get() do
+			visit(inst)
+			for _, child in inst:GetDescendants() do visit(child) end
+		end
+		if #lines == 0 then
+			status("Nothing usable selected. Select Decals / Textures / ImageLabels that use your uploaded images.")
+			return
+		end
+		view.bulk.Text = table.concat(lines, "\n")
+		local applied, failed = applyPastedIds(view.bulk.Text)
+		status(string.format("Found %d images in the selection, linked %d%s. Press Import aura.", #lines, applied, if failed > 0 then string.format(", %d could not be read", failed) else ""))
+	end)
+end)
+
 view.applyIds.Activated:Connect(function()
 	run(function()
 		local applied, failed = applyPastedIds(view.bulk.Text)
@@ -279,5 +325,10 @@ view.import.Activated:Connect(function()
 	end)
 end)
 
+local savedTune = pluginInstance:GetSetting("AuraTune")
+if type(savedTune) == "table" then
+	view.coreScale.Text = if type(savedTune.core) == "string" and savedTune.core ~= "" then savedTune.core else "1"
+	view.lightScale.Text = if type(savedTune.light) == "string" and savedTune.light ~= "" then savedTune.light else "1"
+end
 pluginInstance.Unloading:Connect(function() unloaded = true end)
 paint()

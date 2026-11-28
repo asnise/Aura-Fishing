@@ -6,7 +6,8 @@ type Object = { [string]: any }
 type Range = { default: number, min: number, max: number, integer: boolean? }
 export type Asset = { id: string, name: string, path: string, matte: string }
 export type Binding = { id: string, width: number, height: number }
-export type Data = { version: number, name: string, duration: number, loop: boolean, assets: { Asset }, layers: { Object } }
+export type Light = { enabled: boolean, color: string, brightness: number, range: number }
+export type Data = { version: number, name: string, duration: number, loop: boolean, light: Light, assets: { Asset }, layers: { Object } }
 export type FrameMetadata = { bounds: { { x: number, y: number, width: number, height: number } }, maxHeight: number }
 
 local Project = {}
@@ -119,6 +120,8 @@ local TIMING = {
 
 local SETTINGS: { [string]: { [string]: Range } } = {
 	sprite = {
+		tilt = { default = 0, min = -360, max = 360 },
+		spin = { default = 0, min = -3600, max = 3600 },
 		scaleStart = { default = 1, min = 0, max = 30 },
 		scaleEnd = { default = 1, min = 0, max = 30 },
 		depthBias = { default = 0, min = -1000, max = 1000 },
@@ -146,6 +149,53 @@ local SETTINGS: { [string]: { [string]: Range } } = {
 	},
 }
 
+local PROPERTY_RANGES: { [string]: { number } } = {
+	["position.x"] = { -1000, 1000 }, ["position.y"] = { -1000, 1000 }, ["position.z"] = { -1000, 1000 },
+	["size.w"] = { 0.001, 1000 }, ["size.h"] = { 0.001, 1000 }, rotation = { -36000, 36000 }, opacity = { 0, 1 },
+	["sprite.tilt"] = { -360, 360 },
+	["emitter.rate"] = { 0, 600 }, ["emitter.speed"] = { 0, 250 }, ["emitter.spread"] = { 0, 360 },
+	["emitter.radius"] = { 0, 250 }, ["emitter.gravity"] = { -250, 250 },
+	["ribbon.radius"] = { 0.001, 250 }, ["ribbon.tilt"] = { -360, 360 }, ["ribbon.arc"] = { 1, 360 }, ["ribbon.phase"] = { -36000, 36000 },
+}
+
+local function readTracks(value: any, field: string, kind: string): { Object }
+	local tracks: { Object } = {}
+	local seen: { [string]: boolean } = {}
+	for index, item in array(value, field) do
+		local at = field .. "[" .. index .. "]"
+		local data = object(item, at)
+		local property = label(data.property, at .. ".property")
+		local range = PROPERTY_RANGES[property]
+		local owner = string.match(property, "^(%a+)%.")
+		if not range or (owner and owner ~= "position" and owner ~= "size" and owner ~= kind) then
+			fail(at .. ".property", "is not an animatable property of this layer.")
+		end
+		if seen[property] then fail(at .. ".property", "is already animated.") end
+		seen[property] = true
+		local rawKeys = array(data.keys, at .. ".keys")
+		if #rawKeys > 512 then fail(at .. ".keys", "must have at most 512 keys.") end
+		local keys: { Object } = {}
+		for keyIndex, entry in rawKeys do
+			local keyAt = at .. ".keys[" .. keyIndex .. "]"
+			local key = object(entry, keyAt)
+			table.insert(keys, {
+				time = numeric(key.time, keyAt .. ".time", 0, 0, 600),
+				value = numeric(key.value, keyAt .. ".value", range[1], range[1], range[2]),
+				mode = choice(key.mode, keyAt .. ".mode", { "auto", "linear", "step", "free" }),
+				inSlope = numeric(key.inSlope, keyAt .. ".inSlope", 0, -1e6, 1e6),
+				outSlope = numeric(key.outSlope, keyAt .. ".outSlope", 0, -1e6, 1e6),
+				broken = boolean(key.broken, keyAt .. ".broken", false),
+			})
+		end
+		table.sort(keys, function(a, b) return a.time < b.time end)
+		for keyIndex = 2, #keys do
+			if keys[keyIndex].time - keys[keyIndex - 1].time < 1e-4 then fail(at .. ".keys", "has two keys at the same time.") end
+		end
+		if #keys > 0 then table.insert(tracks, { property = property, keys = keys }) end
+	end
+	return tracks
+end
+
 local SIZE = { sprite = { 2.8, 2.8 }, emitter = { 0.34, 0.34 }, ribbon = { 1, 1.7 } }
 local NAMES = { sprite = "Sprite", emitter = "Emitter", ribbon = "Ribbon" }
 
@@ -159,12 +209,14 @@ local function readLayer(data: Object, field: string, assets: { [string]: boolea
 	local settings = object(if data[kind] == nil then {} else data[kind], at)
 	local kindSettings = ranges(settings, at, SETTINGS[kind])
 	if kind == "sprite" then
-		kindSettings.plane = choice(settings.plane, at .. ".plane", { "billboard", "ground" })
+		kindSettings.plane = choice(settings.plane, at .. ".plane", { "billboard", "ground", "character" })
 	elseif kind == "emitter" then
 		kindSettings.direction = tuple(settings.direction, at .. ".direction", { 0, 1, 0 }, -250, 250)
 		kindSettings.randomFrame = boolean(settings.randomFrame, at .. ".randomFrame", true)
 		kindSettings.radial = boolean(settings.radial, at .. ".radial", false)
+		kindSettings.prewarm = boolean(settings.prewarm, at .. ".prewarm", false)
 	else
+		kindSettings.plane = choice(settings.plane, at .. ".plane", { "upright", "ground" })
 		kindSettings.taper = boolean(settings.taper, at .. ".taper", false)
 	end
 	return {
@@ -182,6 +234,9 @@ local function readLayer(data: Object, field: string, assets: { [string]: boolea
 		blend = choice(data.blend, field .. ".blend", { "screen", "add", "normal" }),
 		sheet = readSheet(data.sheet, field .. ".sheet"),
 		timing = ranges(object(if data.timing == nil then {} else data.timing, field .. ".timing"), field .. ".timing", TIMING),
+		parent = if data.parent ~= nil then label(data.parent, field .. ".parent") else nil,
+		follow = choice(data.follow, field .. ".follow", { "world", "character" }),
+		tracks = readTracks(data.tracks, field .. ".tracks", kind),
 		[kind] = kindSettings,
 	}
 end
@@ -216,8 +271,32 @@ function Project.decode(contents: string): Data
 		layerIds[layer.id] = true
 		table.insert(layers, layer)
 	end
+	local parents: { [string]: string } = {}
+	for index, layer in layers do
+		if layer.parent then
+			if layer.parent == layer.id then fail("layers[" .. index .. "].parent", "cannot be the layer itself.") end
+			if not layerIds[layer.parent] then fail("layers[" .. index .. "].parent", "does not match a layer ID.") end
+			parents[layer.id] = layer.parent
+		end
+	end
+	for index, layer in layers do
+		local current, steps = layer.parent, 0
+		while current do
+			steps += 1
+			if steps > #layers then fail("layers[" .. index .. "].parent", "forms a loop.") end
+			current = parents[current]
+		end
+	end
+	local scene = if type(data.scene) == "table" then data.scene else {}
+	local light = if type(scene.light) == "table" then scene.light else {}
+	local lightColor = if type(light.color) == "string" and light.color:match("^#%x%x%x%x%x%x$") then light.color else "#ffffff"
 	return {
 		version = 1,
+		light = {
+			enabled = light.enabled == true, color = lightColor,
+			brightness = numeric(light.brightness, "scene.light.brightness", 2, 0, 20),
+			range = numeric(light.range, "scene.light.range", 16, 1, 60),
+		},
 		name = label(data.name, "Project.name", "Untitled effect"),
 		duration = numeric(data.duration, "Project.duration", 6, 0.1, 600),
 		loop = boolean(data.loop, "Project.loop", true),
@@ -249,6 +328,38 @@ local function beamOnly(project: Data, assetId: string): boolean
 		end
 	end
 	return found
+end
+
+-- Studio-side tuning for one import: Core layers get coreScale x their opacity (keyframes too), the in-game light range gets
+-- lightScale x. Returns a copy; the opened project (and project.json) stay as they are.
+function Project.tune(project: Data, coreScale: number, lightScale: number): Data
+	if coreScale == 1 and lightScale == 1 then return project end
+	local tuned = table.clone(project)
+	tuned.light = table.clone(project.light)
+	tuned.light.range = math.clamp(project.light.range * lightScale, 1, 60)
+	tuned.layers = {}
+	for _, layer in project.layers do
+		local copy = layer
+		if layer.kind ~= "group" and string.find(string.lower(layer.name), "core", 1, true) then
+			copy = table.clone(layer)
+			copy.opacity = math.clamp(layer.opacity * coreScale, 0, 1)
+			copy.tracks = {}
+			for _, track in layer.tracks do
+				local scaled = table.clone(track)
+				if track.property == "opacity" then
+					scaled.keys = {}
+					for _, key in track.keys do
+						local moved = table.clone(key)
+						moved.value = math.clamp(key.value * coreScale, 0, 1)
+						table.insert(scaled.keys, moved)
+					end
+				end
+				table.insert(copy.tracks, scaled)
+			end
+		end
+		table.insert(tuned.layers, copy)
+	end
+	return tuned
 end
 
 function Project.encodeForGame(project: Data, bindings: { [string]: Binding }, frames: { [string]: FrameMetadata }?): string
@@ -289,7 +400,7 @@ function Project.encodeForGame(project: Data, bindings: { [string]: Binding }, f
 		end
 	end
 	return HttpService:JSONEncode({
-		version = project.version, name = project.name, duration = project.duration, loop = project.loop,
+		version = project.version, name = project.name, duration = project.duration, loop = project.loop, light = project.light,
 		assets = assets, layers = layers,
 	})
 end

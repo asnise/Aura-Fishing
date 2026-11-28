@@ -27,6 +27,9 @@ local ORDER: { ModuleScript } = {
 	Services.DailyLoginService,
 	Services.DevService,
 	Services.BoundaryService,
+	Services.TimeService,
+	Services.MenuPresenceService,
+	Services.ShowcaseService,
 }
 
 for _, module in ORDER do

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tile Water | Aura Fishing</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fbf7ee;
+      --card: #fffefa;
+      --ink: #173c42;
+      --muted: #4d666a;
+      --line: #e6dccb;
+      --shore: #57c9c6;
+      --bay: #2297ad;
+      --deep: #155b83;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.65 "Leelawadee UI", Tahoma, sans-serif;
+    }
+    main { max-width: 72rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+    h1, h2, p, figure { margin: 0; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.1; }
+    h2 { margin-bottom: .6rem; font-size: 1.35rem; }
+    .palette strong { display: block; }
+    p + p { margin-top: .75rem; }
+    a { color: #145a68; text-underline-offset: .16em; }
+    a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px solid #145a68; outline-offset: 4px; }
+    img { display: block; width: 100%; height: auto; border-radius: .8rem; }
+    header p { margin-top: .65rem; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1.25rem; margin-top: 1.25rem; }
+    .card { padding: clamp(1rem, 3vw, 1.5rem); background: var(--card); border: 1px solid var(--line); border-radius: 1rem; }
+    .gallery { margin-top: 1.25rem; }
+    .presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+    .preset {
+      padding: .55rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: .8rem;
+      color: inherit;
+      cursor: pointer;
+      font: inherit;
+      text-align: left;
+    }
+    .preset img { aspect-ratio: 1; border-radius: .45rem; }
+    .preset strong { display: block; margin-top: .4rem; }
+    .preset[aria-pressed="true"] { border-color: #145a68; box-shadow: 0 0 0 1px #145a68; }
+    .context, figcaption, .note { color: var(--muted); font-size: .9rem; }
+    figcaption { margin-top: .45rem; }
+    .palette { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 1.25rem 0 0; }
+    .swatch { display: block; height: 1.5rem; margin-bottom: .3rem; border-radius: .45rem; }
+    .shore { background: var(--shore); }
+    .bay { background: var(--bay); }
+    .deep { background: var(--deep); }
+    .texture-controls {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+    }
+    .texture-controls label { display: block; font-weight: 700; }
+    .texture-controls input {
+      display: block;
+      width: 100%;
+      margin: .45rem 0;
+      font: inherit;
+    }
+    .texture-controls button { font: inherit; }
+    .texture-controls p { margin-top: .45rem; overflow-wrap: anywhere; }
+    #tile-texture { aspect-ratio: 1; object-fit: contain; background: var(--bay); }
+    .tile-plan {
+      position: relative;
+      aspect-ratio: 1;
+      margin: .65rem 0;
+      border: 1px solid #386d7b;
+      border-radius: .55rem;
+      background-color: var(--bay);
+      background-size: calc(100% / 3) calc(100% / 3);
+    }
+    .tile-plan::after {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        linear-gradient(to right, #fff9 1px, transparent 1px) left top / calc(100% / 3) 100%,
+        linear-gradient(to bottom, #fff9 1px, transparent 1px) left top / 100% calc(100% / 3);
+      content: "";
+      visibility: hidden;
+    }
+    #tile-grid:checked ~ .tile-plan::after { visibility: visible; }
+    #tile-grid { accent-color: #176777; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: .45rem .35rem; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+    th:first-child, td:first-child { padding-left: 0; }
+    code { overflow-wrap: anywhere; font-size: .9em; }
+    table + p { margin-top: .65rem; }
+    ol { margin: 0; padding-inline-start: 1.35rem; }
+    li + li { margin-top: .45rem; }
+    footer { margin-top: 1.25rem; }
+    @media (max-width: 48rem) {
+      .pair { grid-template-columns: minmax(0, 1fr); }
+      .presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="context">Aura Fishing / Driftwood Haven / Material</div>
+      <h1>Tile Water</h1>
+      <p>เลือก Color Map เพื่อเทียบลายน้ำ 1:1 กับพรีวิวปูซ้ำ</p>
+    </header>
+
+    <section class="card gallery" aria-labelledby="variants">
+      <h2 id="variants">โทนสดใส</h2>
+      <div class="presets">
+        <button class="preset" type="button" data-texture="Sunny Turquoise" aria-pressed="true">
+          <img src="../../assets/materials/TileWater/SunnyTurquoise.png" alt="">
+          <strong>Sunny Turquoise</strong>
+          <span class="note">ฟ้าเทอร์ควอยซ์ใสกลางแดด</span>
+        </button>
+        <button class="preset" type="button" data-texture="Mint Shoal" aria-pressed="false">
+          <img src="../../assets/materials/TileWater/MintShoal.png" alt="">
+          <strong>Mint Shoal</strong>
+          <span class="note">เขียวมิ้นต์สำหรับน้ำตื้น</span>
+        </button>
+        <button class="preset" type="button" data-texture="Sky Ripple" aria-pressed="false">
+          <img src="../../assets/materials/TileWater/SkyRipple.png" alt="">
+          <strong>Sky Ripple</strong>
+          <span class="note">ฟ้าใสกับลายแสงสีฟ้าเงิน</span>
+        </button>
+        <button class="preset" type="button" data-texture="Peach Lagoon" aria-pressed="false">
+          <img src="../../assets/materials/TileWater/PeachLagoon.png" alt="">
+          <strong>Peach Lagoon</strong>
+          <span class="note">น้ำสีอะควากับแสงพีชอ่อน</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="pair">
+      <section class="card" aria-labelledby="single-tile">
+        <h2 id="single-tile">Texture 1:1</h2>
+        <img id="tile-texture" src="../../assets/materials/TileWater/SunnyTurquoise.png" data-original="../../assets/materials/TileWater/Color.png" width="1254" height="1254" alt="Texture ผิวน้ำที่เลือกในสัดส่วน 1:1">
+        <div class="texture-controls">
+          <label for="texture-file">เปลี่ยน Texture จากไฟล์</label>
+          <input id="texture-file" type="file" accept="image/*" aria-describedby="texture-status">
+          <p id="texture-status" class="note" role="status">Sunny Turquoise</p>
+          <button id="reset-texture" type="button">คืนภาพต้นฉบับ</button>
+          <p><a id="texture-download" href="../../assets/materials/TileWater/SunnyTurquoise.png" download>ดาวน์โหลด Texture ที่เลือก</a></p>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="tiling">
+        <h2 id="tiling">พรีวิวปูซ้ำ 3 × 3</h2>
+        <input id="tile-grid" type="checkbox">
+        <label for="tile-grid">แสดงแนวต่อไทล์</label>
+        <div id="texture-repeat" class="tile-plan" role="img" aria-label="Texture ปัจจุบันปูซ้ำสามคูณสามช่องโดยใช้ภาพเดียวกัน"></div>
+        <p class="note">เลือกไฟล์ภาพจัตุรัสเพื่อเปลี่ยนพรีวิวทั้งสองมุมมอง</p>
+      </section>
+    </div>
+
+    <div class="pair">
+      <section class="card" aria-labelledby="material">
+        <h2 id="material">Material ใน Roblox Studio</h2>
+        <p>สร้าง <code>MaterialVariant</code> ชื่อ <code>TileWater</code> ใน Material Manager แล้วใช้กับ Part ของผิวตกแต่ง</p>
+        <table>
+          <thead><tr><th scope="col">คุณสมบัติ</th><th scope="col">ค่าตั้งต้น</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>BaseMaterial</code></th><td><code>SmoothPlastic</code></td></tr>
+            <tr><th scope="row"><code>ColorMapContent</code></th><td>นำเข้า <a href="../../assets/upload/2026-11-28_tile_water/TileWater_SunnyTurquoise_Color.png" download>Color Map ที่เตรียมไว้</a> ผ่านช่อง Color</td></tr>
+            <tr><th scope="row"><code>StudsPerTile</code></th><td>32 studs</td></tr>
+            <tr><th scope="row"><code>MaterialPattern</code></th><td><code>Regular</code></td></tr>
+          </tbody>
+        </table>
+        <p>เปลี่ยน Texture ที่ช่อง <strong>Color</strong> ของ <code>TileWater</code> เพื่อให้ทุก Part ที่ใช้ Material นี้รับภาพใหม่ด้วยขนาดไทล์เดิม</p>
+        <p class="note"><a href="https://create.roblox.com/docs/parts/materials#custom-materials">เอกสาร Custom Materials</a></p>
+      </section>
+      <section class="card" aria-labelledby="studio">
+        <h2 id="studio">Terrain Water สำหรับตกปลา</h2>
+        <p>วางช่วงน้ำ <code>Enum.Material.Water</code> ขนาด 128 × 128 studs ชิดกันที่ <code>Y = 0</code> แล้วลาดพื้นทรายผ่านแนวต่อจากน้ำตื้นสู่ทะเลเปิด</p>
+        <table>
+          <thead><tr><th scope="col">คุณสมบัติ</th><th scope="col">ค่าที่เสนอ</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>WaterColor</code></th><td><code>#2B91A2</code> (43, 145, 162)</td></tr>
+            <tr><th scope="row"><code>WaterTransparency</code></th><td>0.36</td></tr>
+            <tr><th scope="row"><code>WaterReflectance</code></th><td>0.24</td></tr>
+            <tr><th scope="row"><code>WaterWaveSize</code></th><td>0.08 studs</td></tr>
+            <tr><th scope="row"><code>WaterWaveSpeed</code></th><td>12 รอบต่อนาที</td></tr>
+          </tbody>
+        </table>
+        <p class="note">ค่าเหล่านี้มีผลทั่ว Terrain ในเพลส สีบนชีตเป็นเป้าภาพของแต่ละระยะ ส่วน <code>WaterColor</code> เป็นสีฐานสำหรับเริ่มจูนใน Studio <a href="https://create.roblox.com/docs/parts/terrain#water-appearance">เอกสาร Terrain Water</a></p>
+      </section>
+    </div>
+
+    <div class="pair">
+      <section class="card" aria-labelledby="location">
+        <h2 id="location">โทนน้ำรอบแพ</h2>
+        <figure>
+          <img src="driftwood_haven_1b_environment_v2.png" width="1672" height="941" loading="lazy" alt="แพไม้และเรือพายบนผิวน้ำสีฟ้าอมเขียวของ Driftwood Haven">
+          <figcaption>ภาพอ้างอิง Driftwood Haven จากท่าเรือ</figcaption>
+        </figure>
+        <div class="palette" role="group" aria-label="โทนสีเป้าหมายตามระยะ">
+          <div><span class="swatch shore"></span><strong>ริมแพ</strong><code>#57C9C6</code></div>
+          <div><span class="swatch bay"></span><strong>อ่าว</strong><code>#2297AD</code></div>
+          <div><span class="swatch deep"></span><strong>ทะเลเปิด</strong><code>#155B83</code></div>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="fishing">
+        <h2 id="fishing">น้ำกับจังหวะตกปลา</h2>
+        <p>ให้ผิวน้ำช่วงเหวี่ยงเบ็ดมีแค่ระลอกเบา ๆ วางกอบัวเดิมตามริมแพและเว้นช่องเรือกับแนวตกปลาไว้โล่ง สีเขียวเรืองใช้กับวง Naga Tide เดิมเฉพาะจุดเกิดกิจกรรม</p>
+        <p>ครอบผิวน้ำที่ตกได้ด้วย Part ติดแท็ก <code>FishingZone</code> พร้อมแอตทริบิวต์ <code>LocationId = "StarterBay"</code> ใช้ <code>CanCollide = false</code> และ <code>CanQuery = false</code> กับ Part ของเอฟเฟกต์ผิวน้ำเพื่อให้ Raycast ของเบ็ดเจอ Terrain Water</p>
+      </section>
+    </div>
+
+    <div class="pair">
+      <section class="card" aria-labelledby="review">
+        <h2 id="review">จุดตรวจเมื่อวางในแมพ</h2>
+        <ol>
+          <li>ปู Material ซ้ำจากด้านบนแล้วดูจากท่าเรือ +0.5 studs เพื่อตรวจแนวต่อและลายซ้ำระยะไกล</li>
+          <li>เหวี่ยงเบ็ดลงกลางไทล์และข้ามแนวต่อใน StarterBay ตรวจว่าทุ่นอยู่บนผิวน้ำและยังเห็นชัดบนมือถือ ช่วงกลางวันและเย็น</li>
+          <li>เทียบผิวน้ำปกติกับจุด Naga Tide แล้วตรวจว่าขอบวงกิจกรรมยังเห็นชัดจากท่าเรือ</li>
+        </ol>
+      </section>
+    </div>
+
+    <footer class="note">
+      อ้างอิง <a href="starter_raft_and_world_plan.html">แปลนแพและโลก</a>,
+      <a href="naga_tide_7_boat_fishing.png">ภาพ Naga Tide</a> และ
+      <a href="../../src/shared/FishingSpot.luau">เงื่อนไขจุดตกปลาปัจจุบัน</a>
+    </footer>
+  </main>
+  <script>
+    const tile = document.getElementById("tile-texture");
+    const repeat = document.getElementById("texture-repeat");
+    const picker = document.getElementById("texture-file");
+    const textureStatus = document.getElementById("texture-status");
+    const reset = document.getElementById("reset-texture");
+    const download = document.getElementById("texture-download");
+    const presets = document.querySelectorAll("[data-texture]");
+    const initialPreset = document.querySelector('[data-texture][aria-pressed="true"]');
+    const originalSource = tile.dataset.original;
+    let activeUrl = null;
+    let selection = 0;
+
+    function showTexture(source, description, {file = null, preset = null} = {}) {
+      tile.src = source;
+      repeat.style.backgroundImage = `url("${source}")`;
+      textureStatus.textContent = description;
+      download.href = source;
+      download.download = file?.name ?? source.split("/").at(-1);
+      reset.disabled = source === originalSource;
+      for (const button of presets) {
+        button.setAttribute("aria-pressed", String(button === preset));
+      }
+      if (activeUrl) URL.revokeObjectURL(activeUrl);
+      activeUrl = file ? source : null;
+    }
+
+    for (const preset of presets) {
+      preset.addEventListener("click", () => {
+        selection++;
+        const source = preset.querySelector("img").getAttribute("src");
+        showTexture(source, preset.dataset.texture, {preset});
+      });
+    }
+
+    picker.addEventListener("change", async () => {
+      const file = picker.files[0];
+      if (!file) return;
+      const request = ++selection;
+      picker.value = "";
+      const localUrl = URL.createObjectURL(file);
+      const candidate = new Image();
+      candidate.src = localUrl;
+
+      try {
+        await candidate.decode();
+      } catch {
+        URL.revokeObjectURL(localUrl);
+        if (request === selection) textureStatus.textContent = "เปิดไฟล์ภาพนี้ไม่ได้";
+        return;
+      }
+
+      if (request !== selection) {
+        URL.revokeObjectURL(localUrl);
+        return;
+      }
+      if (candidate.naturalWidth !== candidate.naturalHeight) {
+        URL.revokeObjectURL(localUrl);
+        textureStatus.textContent = "เลือกภาพที่กว้างและสูงเท่ากัน (1:1)";
+        return;
+      }
+
+      const size = candidate.naturalWidth;
+      showTexture(localUrl, `${file.name} / ${size} × ${size} px`, {file});
+    });
+
+    reset.addEventListener("click", () => {
+      selection++;
+      showTexture(originalSource, "Color.png / 1254 × 1254 px");
+    });
+
+    initialPreset.click();
+  </script>
+</body>
+</html>

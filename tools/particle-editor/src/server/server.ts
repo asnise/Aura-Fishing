@@ -1,10 +1,13 @@
 import { randomBytes } from "node:crypto";
-import { readFile, realpath, stat } from "node:fs/promises";
+import { createWriteStream } from "node:fs";
+import { mkdir, readFile, realpath, rename, stat } from "node:fs/promises";
+import { pipeline } from "node:stream/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { extname, resolve } from "node:path";
+import { dirname, extname, isAbsolute, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { ProjectFiles, RequestError } from "./files.js";
+import { recentList, recentUpdate } from "./recent.js";
 
 const { values: options } = parseArgs({ options: {
   workspace: { type: "string" },
@@ -110,6 +113,7 @@ async function handle(request: IncomingMessage, response: ServerResponse): Promi
       if (route === "/api/session") return sendJson(response, files.state);
       if (route === "/api/samples") return sendJson(response, await files.samples());
       if (route === "/api/events") return subscribe(response);
+      if (route === "/api/recent") return sendJson(response, await recentList());
       if (route === "/api/texture") {
         const path = url.searchParams.get("path");
         if (!path) throw new RequestError(400, "Choose a texture file.");
@@ -120,9 +124,24 @@ async function handle(request: IncomingMessage, response: ServerResponse): Promi
       }
     }
 
+    // Rendered video from the editor page: streamed to disk, no dialog (used by headless export and the MCP tool).
+    if (request.method === "POST" && route === "/api/save-video") {
+      const target = url.searchParams.get("path") ?? "";
+      if (!isAbsolute(target) || !/\.(mp4|webm)$/i.test(target)) throw new RequestError(400, "Give an absolute .mp4 or .webm path.");
+      await mkdir(dirname(target), { recursive: true });
+      const part = target + ".part";
+      await pipeline(request, createWriteStream(part));
+      await rename(part, target);
+      return sendJson(response, { path: target, bytes: (await stat(target)).size });
+    }
+
     if (request.method === "POST") {
       const body = await requestBody(request);
       if (route === "/api/sample") return sendJson(response, await files.run(() => files.sample(optionalText(body, "id") ?? "")));
+      if (route === "/api/recent") {
+        const paths = Array.isArray(body.paths) ? body.paths.filter((item): item is string => typeof item === "string") : undefined;
+        return sendJson(response, await recentUpdate(optionalText(body, "action") ?? "", optionalText(body, "path"), paths));
+      }
       if (route === "/api/new") return sendJson(response, await files.run(() => files.newProject(optionalText(body, "name"))));
       if (route === "/api/open") return sendJson(response, await files.run(() => files.open(optionalText(body, "path"))));
       if (route === "/api/save") {
@@ -133,7 +152,7 @@ async function handle(request: IncomingMessage, response: ServerResponse): Promi
     }
   } else if (request.method === "GET") {
     const file = route === "/" ? "/ui/index.html" : route;
-    if (file === "/model.js" || /^\/(?:ui|render)\/(?:[\w-]+\/)*[\w.-]+\.(?:html|css|js|png|svg|woff2)$/.test(file)) {
+    if (/^\/(?:model|anim|hierarchy)\.js$/.test(file) || /^\/(?:ui|render)\/(?:[\w-]+\/)*[\w.-]+\.(?:html|css|js|png|svg|woff2)$/.test(file)) {
       const bytes = await readFile(resolve(appDirectory, file.slice(1)));
       response.writeHead(200, { "Content-Type": staticTypes[extname(file)], "Content-Length": bytes.length });
       response.end(bytes);

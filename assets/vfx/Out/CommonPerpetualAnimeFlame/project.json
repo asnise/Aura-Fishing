@@ -1,0 +1,1725 @@
+{
+  "version": 1,
+  "name": "Common Perpetual Anime Flame (Azure)",
+  "duration": 6,
+  "loop": true,
+  "scene": {
+    "background": "#0b1420",
+    "glow": "#132942",
+    "grid": true,
+    "mannequin": true,
+    "camera": {
+      "yaw": 0.38,
+      "pitch": 0.32,
+      "zoom": 0.9
+    },
+    "light": {
+      "enabled": true,
+      "color": "#3dd5ff",
+      "brightness": 2.2,
+      "range": 18
+    }
+  },
+  "assets": [
+    {
+      "id": "inner-flame",
+      "name": "ASSET_C01 | Inner stylized anime flame 2x2 flipbook",
+      "path": "textures/ASSET_C01.png",
+      "matte": "luma"
+    },
+    {
+      "id": "dark-ink-flame",
+      "name": "ASSET_C02 | Outer dark ink shadow flame 2x2 flipbook",
+      "path": "textures/ASSET_C02.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "core-glow",
+      "name": "ASSET_C03_R1C1 | Soft radial core aura glow",
+      "path": "textures/ASSET_C03_R1C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "star-sparkle",
+      "name": "ASSET_C03_R1C2 | 4-point anime star sparkle glint",
+      "path": "textures/ASSET_C03_R1C2.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "flame-droplet",
+      "name": "ASSET_C03_R2C1 | Stylized liquid flame droplet",
+      "path": "textures/ASSET_C03_R2C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "glow-pool",
+      "name": "ASSET_C03_R2C2 | Circular ground glow pool",
+      "path": "textures/ASSET_C03_R2C2.png",
+      "matte": "rgba"
+    }
+  ],
+  "layers": [
+    {
+      "id": "30677bc6-3d38-42c7-bf79-c5364ca00105",
+      "name": "Flame Glow",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.85,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "ground-glow-pool",
+      "name": "Zone B | PE_GroundGlowPool",
+      "assetId": "glow-pool",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0.02,
+        0
+      ],
+      "size": [
+        5.6,
+        5.6
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#0099ff",
+      "opacity": 0.48,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "fixed",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "30677bc6-3d38-42c7-bf79-c5364ca00105",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwwhrcocddda",
+              "time": 0,
+              "value": 5.6,
+              "mode": "free",
+              "inSlope": 1.0471975511965976,
+              "outSlope": 1.0471975511965976,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocder3",
+              "time": 0.375,
+              "value": 5.953553390593274,
+              "mode": "free",
+              "inSlope": 0.740480489693061,
+              "outSlope": 0.740480489693061,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocdfjn",
+              "time": 0.75,
+              "value": 6.1,
+              "mode": "free",
+              "inSlope": 6.412235645739299e-17,
+              "outSlope": 6.412235645739299e-17,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocdgkt",
+              "time": 1.125,
+              "value": 5.953553390593274,
+              "mode": "free",
+              "inSlope": -0.7404804896930609,
+              "outSlope": -0.7404804896930609,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocdhhx",
+              "time": 1.5,
+              "value": 5.6,
+              "mode": "free",
+              "inSlope": -1.0471975511965976,
+              "outSlope": -1.0471975511965976,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocdifr",
+              "time": 1.875,
+              "value": 5.246446609406726,
+              "mode": "free",
+              "inSlope": -0.7404804896930614,
+              "outSlope": -0.7404804896930614,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocdja9",
+              "time": 2.25,
+              "value": 5.1,
+              "mode": "free",
+              "inSlope": -1.9236706937217895e-16,
+              "outSlope": -1.9236706937217895e-16,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocdkm1",
+              "time": 2.625,
+              "value": 5.246446609406726,
+              "mode": "free",
+              "inSlope": 0.7404804896930608,
+              "outSlope": 0.7404804896930608,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocdl4w",
+              "time": 3,
+              "value": 5.6,
+              "mode": "free",
+              "inSlope": 1.0471975511965976,
+              "outSlope": 1.0471975511965976,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocdmz9",
+              "time": 3.375,
+              "value": 5.953553390593274,
+              "mode": "free",
+              "inSlope": 0.7404804896930611,
+              "outSlope": 0.7404804896930611,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocdnq4",
+              "time": 3.75,
+              "value": 6.1,
+              "mode": "free",
+              "inSlope": 1.2507100484226e-15,
+              "outSlope": 1.2507100484226e-15,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocdoe7",
+              "time": 4.125,
+              "value": 5.953553390593274,
+              "mode": "free",
+              "inSlope": -0.7404804896930614,
+              "outSlope": -0.7404804896930614,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocdp89",
+              "time": 4.5,
+              "value": 5.6,
+              "mode": "free",
+              "inSlope": -1.0471975511965976,
+              "outSlope": -1.0471975511965976,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocdqkn",
+              "time": 4.875,
+              "value": 5.246446609406727,
+              "mode": "free",
+              "inSlope": -0.7404804896930619,
+              "outSlope": -0.7404804896930619,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocdrms",
+              "time": 5.25,
+              "value": 5.1,
+              "mode": "free",
+              "inSlope": -4.488564952017509e-16,
+              "outSlope": -4.488564952017509e-16,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocdszc",
+              "time": 5.625,
+              "value": 5.246446609406726,
+              "mode": "free",
+              "inSlope": 0.7404804896930612,
+              "outSlope": 0.7404804896930612,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocdtsz",
+              "time": 6,
+              "value": 5.6,
+              "mode": "free",
+              "inSlope": 1.0471975511965976,
+              "outSlope": 1.0471975511965976,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwwhrcocduu2",
+              "time": 0,
+              "value": 5.6,
+              "mode": "free",
+              "inSlope": 1.0471975511965976,
+              "outSlope": 1.0471975511965976,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocdvx",
+              "time": 0.375,
+              "value": 5.953553390593274,
+              "mode": "free",
+              "inSlope": 0.740480489693061,
+              "outSlope": 0.740480489693061,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocdwpd",
+              "time": 0.75,
+              "value": 6.1,
+              "mode": "free",
+              "inSlope": 6.412235645739299e-17,
+              "outSlope": 6.412235645739299e-17,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocdxws",
+              "time": 1.125,
+              "value": 5.953553390593274,
+              "mode": "free",
+              "inSlope": -0.7404804896930609,
+              "outSlope": -0.7404804896930609,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocdyi2",
+              "time": 1.5,
+              "value": 5.6,
+              "mode": "free",
+              "inSlope": -1.0471975511965976,
+              "outSlope": -1.0471975511965976,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocdzd4",
+              "time": 1.875,
+              "value": 5.246446609406726,
+              "mode": "free",
+              "inSlope": -0.7404804896930614,
+              "outSlope": -0.7404804896930614,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoce0rw",
+              "time": 2.25,
+              "value": 5.1,
+              "mode": "free",
+              "inSlope": -1.9236706937217895e-16,
+              "outSlope": -1.9236706937217895e-16,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoce1yx",
+              "time": 2.625,
+              "value": 5.246446609406726,
+              "mode": "free",
+              "inSlope": 0.7404804896930608,
+              "outSlope": 0.7404804896930608,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoce2kd",
+              "time": 3,
+              "value": 5.6,
+              "mode": "free",
+              "inSlope": 1.0471975511965976,
+              "outSlope": 1.0471975511965976,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoce3y5",
+              "time": 3.375,
+              "value": 5.953553390593274,
+              "mode": "free",
+              "inSlope": 0.7404804896930611,
+              "outSlope": 0.7404804896930611,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoce41v",
+              "time": 3.75,
+              "value": 6.1,
+              "mode": "free",
+              "inSlope": 1.2507100484226e-15,
+              "outSlope": 1.2507100484226e-15,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoce5dp",
+              "time": 4.125,
+              "value": 5.953553390593274,
+              "mode": "free",
+              "inSlope": -0.7404804896930614,
+              "outSlope": -0.7404804896930614,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoce6zo",
+              "time": 4.5,
+              "value": 5.6,
+              "mode": "free",
+              "inSlope": -1.0471975511965976,
+              "outSlope": -1.0471975511965976,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoce7ua",
+              "time": 4.875,
+              "value": 5.246446609406727,
+              "mode": "free",
+              "inSlope": -0.7404804896930619,
+              "outSlope": -0.7404804896930619,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoce8c6",
+              "time": 5.25,
+              "value": 5.1,
+              "mode": "free",
+              "inSlope": -4.488564952017509e-16,
+              "outSlope": -4.488564952017509e-16,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoce9p4",
+              "time": 5.625,
+              "value": 5.246446609406726,
+              "mode": "free",
+              "inSlope": 0.7404804896930612,
+              "outSlope": 0.7404804896930612,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoceava",
+              "time": 6,
+              "value": 5.6,
+              "mode": "free",
+              "inSlope": 1.0471975511965976,
+              "outSlope": 1.0471975511965976,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "ground",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 0.94,
+        "scaleEnd": 1.08,
+        "depthBias": -1.8
+      }
+    },
+    {
+      "id": "d3ab5ee9-c6d4-4953-ab49-678bbabbe00a",
+      "name": "Flame Body",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        1.9,
+        0
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.85,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "tracks": [
+        {
+          "property": "position.x",
+          "keys": [
+            {
+              "id": "mwwhrcocc774",
+              "time": 0,
+              "value": 0,
+              "mode": "free",
+              "inSlope": 0.3769911184307752,
+              "outSlope": 0.3769911184307752,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocc8mt",
+              "time": 0.375,
+              "value": 0.12727922061357855,
+              "mode": "free",
+              "inSlope": 0.266572976289502,
+              "outSlope": 0.266572976289502,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocc9op",
+              "time": 0.75,
+              "value": 0.18,
+              "mode": "free",
+              "inSlope": 2.308404832466148e-17,
+              "outSlope": 2.308404832466148e-17,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoccay0",
+              "time": 1.125,
+              "value": 0.12727922061357855,
+              "mode": "free",
+              "inSlope": -0.26657297628950194,
+              "outSlope": -0.26657297628950194,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoccb2y",
+              "time": 1.5,
+              "value": 2.2043642384652358e-17,
+              "mode": "free",
+              "inSlope": -0.3769911184307752,
+              "outSlope": -0.3769911184307752,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocccdf",
+              "time": 1.875,
+              "value": -0.1272792206135785,
+              "mode": "free",
+              "inSlope": -0.2665729762895021,
+              "outSlope": -0.2665729762895021,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoccd91",
+              "time": 2.25,
+              "value": -0.18,
+              "mode": "free",
+              "inSlope": -6.925214497398444e-17,
+              "outSlope": -6.925214497398444e-17,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoccel3",
+              "time": 2.625,
+              "value": -0.12727922061357858,
+              "mode": "free",
+              "inSlope": 0.26657297628950194,
+              "outSlope": 0.26657297628950194,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoccflr",
+              "time": 3,
+              "value": -4.4087284769304716e-17,
+              "mode": "free",
+              "inSlope": 0.3769911184307752,
+              "outSlope": 0.3769911184307752,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoccg69",
+              "time": 3.375,
+              "value": 0.12727922061357852,
+              "mode": "free",
+              "inSlope": 0.26657297628950205,
+              "outSlope": 0.26657297628950205,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocchj",
+              "time": 3.75,
+              "value": 0.18,
+              "mode": "free",
+              "inSlope": 4.502556174321361e-16,
+              "outSlope": 4.502556174321361e-16,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocci19",
+              "time": 4.125,
+              "value": 0.1272792206135785,
+              "mode": "free",
+              "inSlope": -0.2665729762895021,
+              "outSlope": -0.2665729762895021,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoccjg4",
+              "time": 4.5,
+              "value": 6.613092715395706e-17,
+              "mode": "free",
+              "inSlope": -0.3769911184307752,
+              "outSlope": -0.3769911184307752,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocck2",
+              "time": 4.875,
+              "value": -0.12727922061357838,
+              "mode": "free",
+              "inSlope": -0.26657297628950233,
+              "outSlope": -0.26657297628950233,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoccl1l",
+              "time": 5.25,
+              "value": -0.18,
+              "mode": "free",
+              "inSlope": -1.6158833827263037e-16,
+              "outSlope": -1.6158833827263037e-16,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoccmnj",
+              "time": 5.625,
+              "value": -0.1272792206135785,
+              "mode": "free",
+              "inSlope": 0.2665729762895021,
+              "outSlope": 0.2665729762895021,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoccnzw",
+              "time": 6,
+              "value": -8.817456953860943e-17,
+              "mode": "free",
+              "inSlope": 0.3769911184307752,
+              "outSlope": 0.3769911184307752,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "dark-ink-flame-back",
+      "name": "Zone A | PE_DarkInkFlameBack",
+      "assetId": "dark-ink-flame",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        2.6,
+        3.6
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#041b38",
+      "opacity": 0.92,
+      "blend": "normal",
+      "sheet": {
+        "columns": 2,
+        "rows": 2,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 3,
+        "fps": 8,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "d3ab5ee9-c6d4-4953-ab49-678bbabbe00a",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 8,
+        "lifetime": 0.9,
+        "speed": 2.9,
+        "spread": 12,
+        "radius": 1.2,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 1.5,
+        "drag": 1.2,
+        "spin": 0,
+        "sizeEnd": 2.2,
+        "seed": 101,
+        "randomFrame": true,
+        "radial": false,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "core-ambient-glow",
+      "name": "Zone B | PE_CoreAmbientGlow",
+      "assetId": "core-glow",
+      "visible": true,
+      "tier": 2,
+      "position": [
+        0,
+        2.8,
+        0
+      ],
+      "size": [
+        4.6,
+        4.6
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#22b8ff",
+      "opacity": 0.42,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "fixed",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "30677bc6-3d38-42c7-bf79-c5364ca00105",
+      "tracks": [
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "id": "mwwhrcoceb9j",
+              "time": 0,
+              "value": 0.3940331049542874,
+              "mode": "auto",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocec5b",
+              "time": 0.6666666666666666,
+              "value": 0.3752616650704294,
+              "mode": "auto",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoceduy",
+              "time": 1.3333333333333333,
+              "value": 0.39026495113968845,
+              "mode": "auto",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoceeuq",
+              "time": 2,
+              "value": 0.33500938455574214,
+              "mode": "auto",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocef8o",
+              "time": 2.6666666666666665,
+              "value": 0.4630412412621081,
+              "mode": "auto",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoceg9w",
+              "time": 3.3333333333333335,
+              "value": 0.4893254050333053,
+              "mode": "auto",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocehvq",
+              "time": 4,
+              "value": 0.3370266570523381,
+              "mode": "auto",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocei7g",
+              "time": 4.666666666666667,
+              "value": 0.46354363768361506,
+              "mode": "auto",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocejh1",
+              "time": 5.333333333333333,
+              "value": 0.3407289139740169,
+              "mode": "auto",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocekmp",
+              "time": 6,
+              "value": 0.3940331049542874,
+              "mode": "auto",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 0.92,
+        "scaleEnd": 1.08,
+        "depthBias": -0.9
+      }
+    },
+    {
+      "id": "inner-bright-flame",
+      "name": "Zone A | PE_InnerBrightFlame",
+      "assetId": "inner-flame",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        2.1,
+        3
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#00c8ff",
+      "opacity": 0.95,
+      "blend": "add",
+      "sheet": {
+        "columns": 2,
+        "rows": 2,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 3,
+        "fps": 9.5,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "d3ab5ee9-c6d4-4953-ab49-678bbabbe00a",
+      "tracks": [
+        {
+          "property": "position.x",
+          "keys": [
+            {
+              "id": "mwwhrcocco82",
+              "time": 0,
+              "value": 0.08414709848078966,
+              "mode": "free",
+              "inSlope": 0.16974097548329733,
+              "outSlope": 0.16974097548329733,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoccpde",
+              "time": 0.25,
+              "value": 0.09770612638994758,
+              "mode": "free",
+              "inSlope": -0.06690285925845701,
+              "outSlope": -0.06690285925845701,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoccq75",
+              "time": 0.5,
+              "value": 0.05403023058681398,
+              "mode": "free",
+              "inSlope": -0.2643559064081456,
+              "outSlope": -0.2643559064081456,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoccreq",
+              "time": 0.75,
+              "value": -0.02129584151592961,
+              "mode": "free",
+              "inSlope": -0.3069528488773751,
+              "outSlope": -0.3069528488773751,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoccsx0",
+              "time": 1,
+              "value": -0.08414709848078965,
+              "mode": "free",
+              "inSlope": -0.16974097548329733,
+              "outSlope": -0.16974097548329733,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocct4k",
+              "time": 1.25,
+              "value": -0.09770612638994759,
+              "mode": "free",
+              "inSlope": 0.0669028592584567,
+              "outSlope": 0.0669028592584567,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoccuig",
+              "time": 1.5,
+              "value": -0.05403023058681399,
+              "mode": "free",
+              "inSlope": 0.26435590640814555,
+              "outSlope": 0.26435590640814555,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoccv8d",
+              "time": 1.75,
+              "value": 0.0212958415159296,
+              "mode": "free",
+              "inSlope": 0.3069528488773751,
+              "outSlope": 0.3069528488773751,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoccwpn",
+              "time": 2,
+              "value": 0.08414709848078965,
+              "mode": "free",
+              "inSlope": 0.16974097548329736,
+              "outSlope": 0.16974097548329736,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoccx70",
+              "time": 2.25,
+              "value": 0.09770612638994756,
+              "mode": "free",
+              "inSlope": -0.0669028592584572,
+              "outSlope": -0.0669028592584572,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoccysv",
+              "time": 2.5,
+              "value": 0.054030230586814144,
+              "mode": "free",
+              "inSlope": -0.26435590640814527,
+              "outSlope": -0.26435590640814527,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocczi7",
+              "time": 2.75,
+              "value": -0.021295841515929673,
+              "mode": "free",
+              "inSlope": -0.30695284887737506,
+              "outSlope": -0.30695284887737506,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocd0s9",
+              "time": 3,
+              "value": -0.08414709848078963,
+              "mode": "free",
+              "inSlope": -0.1697409754832974,
+              "outSlope": -0.1697409754832974,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocd1y7",
+              "time": 3.25,
+              "value": -0.09770612638994759,
+              "mode": "free",
+              "inSlope": 0.06690285925845661,
+              "outSlope": 0.06690285925845661,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocd2ef",
+              "time": 3.5,
+              "value": -0.05403023058681401,
+              "mode": "free",
+              "inSlope": 0.26435590640814555,
+              "outSlope": 0.26435590640814555,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocd3ni",
+              "time": 3.75,
+              "value": 0.021295841515929663,
+              "mode": "free",
+              "inSlope": 0.30695284887737506,
+              "outSlope": 0.30695284887737506,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocd41",
+              "time": 4,
+              "value": 0.08414709848078963,
+              "mode": "free",
+              "inSlope": 0.16974097548329742,
+              "outSlope": 0.16974097548329742,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocd5lp",
+              "time": 4.25,
+              "value": 0.0977061263899476,
+              "mode": "free",
+              "inSlope": -0.06690285925845658,
+              "outSlope": -0.06690285925845658,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocd6kd",
+              "time": 4.5,
+              "value": 0.054030230586814026,
+              "mode": "free",
+              "inSlope": -0.2643559064081455,
+              "outSlope": -0.2643559064081455,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocd7tg",
+              "time": 4.75,
+              "value": -0.021295841515929476,
+              "mode": "free",
+              "inSlope": -0.3069528488773752,
+              "outSlope": -0.3069528488773752,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocd8uz",
+              "time": 5,
+              "value": -0.08414709848078944,
+              "mode": "free",
+              "inSlope": -0.16974097548329842,
+              "outSlope": -0.16974097548329842,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocd9k8",
+              "time": 5.25,
+              "value": -0.09770612638994758,
+              "mode": "free",
+              "inSlope": 0.06690285925845708,
+              "outSlope": 0.06690285925845708,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocdagz",
+              "time": 5.5,
+              "value": -0.05403023058681388,
+              "mode": "free",
+              "inSlope": 0.26435590640814577,
+              "outSlope": 0.26435590640814577,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocdb6m",
+              "time": 5.75,
+              "value": 0.021295841515929465,
+              "mode": "free",
+              "inSlope": 0.3069528488773752,
+              "outSlope": 0.3069528488773752,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocdc73",
+              "time": 6,
+              "value": 0.08414709848078962,
+              "mode": "free",
+              "inSlope": 0.1697409754832975,
+              "outSlope": 0.1697409754832975,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 9,
+        "lifetime": 0.8,
+        "speed": 3.4,
+        "spread": 10,
+        "radius": 1,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 2,
+        "drag": 1,
+        "spin": 0,
+        "sizeEnd": 1.6,
+        "seed": 202,
+        "randomFrame": true,
+        "radial": false,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "275cb451-2e4a-4af7-8551-6b140670f501",
+      "name": "Flame Sparks",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        2.4,
+        0
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.85,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "rising-droplets",
+      "name": "Zone C | PE_RisingDroplets",
+      "assetId": "flame-droplet",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0.2,
+        0
+      ],
+      "size": [
+        0.35,
+        0.55
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#4de0ff",
+      "opacity": 0.9,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "fixed",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "275cb451-2e4a-4af7-8551-6b140670f501",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 7,
+        "lifetime": 0.8,
+        "speed": 5.5,
+        "spread": 18,
+        "radius": 1.2,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 2.5,
+        "drag": 1.8,
+        "spin": 0,
+        "sizeEnd": 0.08,
+        "seed": 303,
+        "randomFrame": false,
+        "radial": false,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "star-sparkles",
+      "name": "Zone C | PE_StarSparkles",
+      "assetId": "star-sparkle",
+      "visible": true,
+      "tier": 2,
+      "position": [
+        0,
+        -0.2,
+        0
+      ],
+      "size": [
+        0.7,
+        0.7
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.95,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "fixed",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "275cb451-2e4a-4af7-8551-6b140670f501",
+      "tracks": [
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "id": "mwwhrcocel0",
+              "time": 0,
+              "value": 0.7,
+              "mode": "free",
+              "inSlope": 1.0471975511965976,
+              "outSlope": 1.0471975511965976,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocemok",
+              "time": 0.1875,
+              "value": 0.8767766952966368,
+              "mode": "free",
+              "inSlope": 0.740480489693061,
+              "outSlope": 0.740480489693061,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocen4h",
+              "time": 0.375,
+              "value": 0.95,
+              "mode": "free",
+              "inSlope": 6.412235645739299e-17,
+              "outSlope": 6.412235645739299e-17,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoceom3",
+              "time": 0.5625,
+              "value": 0.8767766952966368,
+              "mode": "free",
+              "inSlope": -0.7404804896930609,
+              "outSlope": -0.7404804896930609,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocepbc",
+              "time": 0.75,
+              "value": 0.7,
+              "mode": "free",
+              "inSlope": -1.0471975511965976,
+              "outSlope": -1.0471975511965976,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoceq3y",
+              "time": 0.9375,
+              "value": 0.5232233047033632,
+              "mode": "free",
+              "inSlope": -0.7404804896930614,
+              "outSlope": -0.7404804896930614,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocert4",
+              "time": 1.125,
+              "value": 0.44999999999999996,
+              "mode": "free",
+              "inSlope": -1.9236706937217895e-16,
+              "outSlope": -1.9236706937217895e-16,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocesdu",
+              "time": 1.3125,
+              "value": 0.523223304703363,
+              "mode": "free",
+              "inSlope": 0.7404804896930608,
+              "outSlope": 0.7404804896930608,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoceti2",
+              "time": 1.5,
+              "value": 0.6999999999999998,
+              "mode": "free",
+              "inSlope": 1.0471975511965976,
+              "outSlope": 1.0471975511965976,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoceu5t",
+              "time": 1.6875,
+              "value": 0.8767766952966368,
+              "mode": "free",
+              "inSlope": 0.7404804896930611,
+              "outSlope": 0.7404804896930611,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocev18",
+              "time": 1.875,
+              "value": 0.95,
+              "mode": "free",
+              "inSlope": 1.2507100484226e-15,
+              "outSlope": 1.2507100484226e-15,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocewy3",
+              "time": 2.0625,
+              "value": 0.8767766952966367,
+              "mode": "free",
+              "inSlope": -0.7404804896930614,
+              "outSlope": -0.7404804896930614,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocexpm",
+              "time": 2.25,
+              "value": 0.7000000000000001,
+              "mode": "free",
+              "inSlope": -1.0471975511965976,
+              "outSlope": -1.0471975511965976,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcoceyqu",
+              "time": 2.4375,
+              "value": 0.5232233047033633,
+              "mode": "free",
+              "inSlope": -0.7404804896930619,
+              "outSlope": -0.7404804896930619,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocezws",
+              "time": 2.625,
+              "value": 0.44999999999999996,
+              "mode": "free",
+              "inSlope": -4.488564952017509e-16,
+              "outSlope": -4.488564952017509e-16,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocf07i",
+              "time": 2.8125,
+              "value": 0.5232233047033632,
+              "mode": "free",
+              "inSlope": 0.7404804896930612,
+              "outSlope": 0.7404804896930612,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocf1ss",
+              "time": 3,
+              "value": 0.6999999999999998,
+              "mode": "free",
+              "inSlope": 1.0471975511965976,
+              "outSlope": 1.0471975511965976,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocf287",
+              "time": 3.1875,
+              "value": 0.8767766952966366,
+              "mode": "free",
+              "inSlope": 0.740480489693062,
+              "outSlope": 0.740480489693062,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocf3fg",
+              "time": 3.375,
+              "value": 0.95,
+              "mode": "free",
+              "inSlope": 5.771012081165369e-16,
+              "outSlope": 5.771012081165369e-16,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocf4oj",
+              "time": 3.5625,
+              "value": 0.8767766952966372,
+              "mode": "free",
+              "inSlope": -0.7404804896930598,
+              "outSlope": -0.7404804896930598,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocf5f5",
+              "time": 3.75,
+              "value": 0.7000000000000005,
+              "mode": "free",
+              "inSlope": -1.0471975511965976,
+              "outSlope": -1.0471975511965976,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocf6e",
+              "time": 3.9375,
+              "value": 0.523223304703363,
+              "mode": "free",
+              "inSlope": -0.7404804896930608,
+              "outSlope": -0.7404804896930608,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcocf7zt",
+              "time": 4.125,
+              "value": 0.44999999999999996,
+              "mode": "free",
+              "inSlope": 1.1548506112399473e-15,
+              "outSlope": 1.1548506112399473e-15,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcodf81o",
+              "time": 4.3125,
+              "value": 0.5232233047033628,
+              "mode": "free",
+              "inSlope": 0.7404804896930598,
+              "outSlope": 0.7404804896930598,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcodf9qn",
+              "time": 4.5,
+              "value": 0.6999999999999997,
+              "mode": "free",
+              "inSlope": 1.0471975511965976,
+              "outSlope": 1.0471975511965976,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcodfat1",
+              "time": 4.6875,
+              "value": 0.8767766952966369,
+              "mode": "free",
+              "inSlope": 0.7404804896930609,
+              "outSlope": 0.7404804896930609,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcodfbq1",
+              "time": 4.875,
+              "value": 0.95,
+              "mode": "free",
+              "inSlope": 2.6937871662173793e-15,
+              "outSlope": 2.6937871662173793e-15,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcodfcvb",
+              "time": 5.0625,
+              "value": 0.8767766952966372,
+              "mode": "free",
+              "inSlope": -0.7404804896930597,
+              "outSlope": -0.7404804896930597,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcodfd74",
+              "time": 5.25,
+              "value": 0.7000000000000002,
+              "mode": "free",
+              "inSlope": -1.0471975511965976,
+              "outSlope": -1.0471975511965976,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcodfe8o",
+              "time": 5.4375,
+              "value": 0.5232233047033636,
+              "mode": "free",
+              "inSlope": -0.7404804896930636,
+              "outSlope": -0.7404804896930636,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcodffmz",
+              "time": 5.625,
+              "value": 0.44999999999999996,
+              "mode": "free",
+              "inSlope": 8.983611854103754e-16,
+              "outSlope": 8.983611854103754e-16,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcodfgi9",
+              "time": 5.8125,
+              "value": 0.5232233047033628,
+              "mode": "free",
+              "inSlope": 0.7404804896930596,
+              "outSlope": 0.7404804896930596,
+              "broken": false
+            },
+            {
+              "id": "mwwhrcodfhwn",
+              "time": 6,
+              "value": 0.6999999999999997,
+              "mode": "free",
+              "inSlope": 1.0471975511965976,
+              "outSlope": 1.0471975511965976,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 6,
+        "lifetime": 0.35,
+        "speed": 1,
+        "spread": 180,
+        "radius": 1.6,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.5,
+        "spin": 45,
+        "sizeEnd": 0.1,
+        "seed": 404,
+        "randomFrame": false,
+        "radial": false,
+        "prewarm": true,
+        "burst": 0
+      }
+    }
+  ]
+}

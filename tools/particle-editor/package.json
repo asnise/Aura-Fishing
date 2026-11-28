@@ -3,17 +3,27 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test",
-    "start": "node scripts/start.mjs",
+    "start": "electron electron/main.mjs",
     "project": "node scripts/project.mjs",
     "studio": "node scripts/studio.mjs",
-    "exe": "node scripts/build.mjs && powershell.exe -NoProfile -ExecutionPolicy Bypass -File pack/build-launcher.ps1 -OutputDirectory ../../build/aura-particle-editor"
+    "exe": "node scripts/build.mjs && node scripts/pack.mjs",
+    "video": "node scripts/video.mjs",
+    "review": "node scripts/review-sheet.mjs",
+    "mcp": "node scripts/mcp.mjs"
   },
   "devDependencies": {
     "@types/node": "22.13.10",
-    "typescript": "5.8.2"
+    "electron": "45.5.0",
+    "mp4-muxer": "5.2.2",
+    "rcedit": "5.0.2",
+    "react-icons": "5.7.0",
+    "typescript": "5.8.2",
+    "webm-muxer": "5.1.4"
   }
 }

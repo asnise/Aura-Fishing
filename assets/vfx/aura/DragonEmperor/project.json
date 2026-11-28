@@ -1,0 +1,6662 @@
+{
+  "version": 1,
+  "name": "Dragon Emperor",
+  "duration": 8,
+  "loop": true,
+  "scene": {
+    "background": "#0b1422",
+    "glow": "#4a2b04",
+    "grid": true,
+    "mannequin": true,
+    "characterYaw": 0,
+    "camera": {
+      "yaw": 0.35,
+      "pitch": 0.25,
+      "zoom": 0.5
+    },
+    "light": {
+      "enabled": true,
+      "color": "#ffde3d",
+      "brightness": 2.2,
+      "range": 18
+    }
+  },
+  "assets": [
+    {
+      "id": "mA",
+      "name": "v2_09_R1C1.png",
+      "path": "textures/v2_09_R1C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "mB",
+      "name": "v2_09_R1C2.png",
+      "path": "textures/v2_09_R1C2.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "mC",
+      "name": "v2_05_R1C1.png",
+      "path": "textures/v2_05_R1C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "mWhite",
+      "name": "v2_00_R1C1.png",
+      "path": "textures/v2_00_R1C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "rays",
+      "name": "v2_09_R2C3.png",
+      "path": "textures/v2_09_R2C3.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "ring",
+      "name": "v2_09_R3C3.png",
+      "path": "textures/v2_09_R3C3.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "ringS",
+      "name": "v2_05_R2C3.png",
+      "path": "textures/v2_05_R2C3.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "halo",
+      "name": "38_imperial_sun_halo.png",
+      "path": "textures/38_imperial_sun_halo.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "feather",
+      "name": "v2_00_R2C1.png",
+      "path": "textures/v2_00_R2C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "star12",
+      "name": "v2_04_R3C3.png",
+      "path": "textures/v2_04_R3C3.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "cross",
+      "name": "v2_00_R2C3.png",
+      "path": "textures/v2_00_R2C3.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "shimmer",
+      "name": "v2_04_R2C2.png",
+      "path": "textures/v2_04_R2C2.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "bFlame",
+      "name": "40_beam_flame.png",
+      "path": "textures/40_beam_flame.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "bSilk",
+      "name": "40_beam_silk.png",
+      "path": "textures/40_beam_silk.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "bDust",
+      "name": "40_beam_stardust.png",
+      "path": "textures/40_beam_stardust.png",
+      "matte": "rgba"
+    }
+  ],
+  "layers": [
+    {
+      "id": "69c2f856-7eb2-4abf-b9cf-95e035f49c81",
+      "name": "Imperial Back Sun Halo",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        4.4,
+        -2
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "character",
+      "tracks": [
+        {
+          "property": "position.y",
+          "keys": [
+            {
+              "id": "mwxkkpkpxcqn",
+              "time": 0,
+              "value": 4.4,
+              "mode": "free",
+              "inSlope": 0.2199,
+              "outSlope": 0.2199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxdgv",
+              "time": 0.5,
+              "value": 4.499,
+              "mode": "free",
+              "inSlope": 0.1555,
+              "outSlope": 0.1555,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxeo7",
+              "time": 1,
+              "value": 4.54,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxfx",
+              "time": 1.5,
+              "value": 4.499,
+              "mode": "free",
+              "inSlope": -0.1555,
+              "outSlope": -0.1555,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxgs2",
+              "time": 2,
+              "value": 4.4,
+              "mode": "free",
+              "inSlope": -0.2199,
+              "outSlope": -0.2199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxhpc",
+              "time": 2.5,
+              "value": 4.301,
+              "mode": "free",
+              "inSlope": -0.1555,
+              "outSlope": -0.1555,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxi5h",
+              "time": 3,
+              "value": 4.26,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxjld",
+              "time": 3.5,
+              "value": 4.301,
+              "mode": "free",
+              "inSlope": 0.1555,
+              "outSlope": 0.1555,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxkar",
+              "time": 4,
+              "value": 4.4,
+              "mode": "free",
+              "inSlope": 0.2199,
+              "outSlope": 0.2199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxlxo",
+              "time": 4.5,
+              "value": 4.499,
+              "mode": "free",
+              "inSlope": 0.1555,
+              "outSlope": 0.1555,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxm5r",
+              "time": 5,
+              "value": 4.54,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxnpd",
+              "time": 5.5,
+              "value": 4.499,
+              "mode": "free",
+              "inSlope": -0.1555,
+              "outSlope": -0.1555,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxog6",
+              "time": 6,
+              "value": 4.4,
+              "mode": "free",
+              "inSlope": -0.2199,
+              "outSlope": -0.2199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxp1l",
+              "time": 6.5,
+              "value": 4.301,
+              "mode": "free",
+              "inSlope": -0.1555,
+              "outSlope": -0.1555,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxqpi",
+              "time": 7,
+              "value": 4.26,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxrn5",
+              "time": 7.5,
+              "value": 4.301,
+              "mode": "free",
+              "inSlope": 0.1555,
+              "outSlope": 0.1555,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxsat",
+              "time": 8,
+              "value": 4.4,
+              "mode": "free",
+              "inSlope": 0.2199,
+              "outSlope": 0.2199,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "8ac87619-ceb9-4d4e-8423-03101a3bd197",
+      "name": "Back | Sovereign Gold Feather Halo",
+      "assetId": "feather",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        11.8,
+        11.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffd750",
+      "opacity": 0.34,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "69c2f856-7eb2-4abf-b9cf-95e035f49c81",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpkpve39",
+              "time": 0,
+              "value": 11.8,
+              "mode": "free",
+              "inSlope": 1.1121,
+              "outSlope": 1.1121,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpvflz",
+              "time": 0.5,
+              "value": 12.3006,
+              "mode": "free",
+              "inSlope": 0.7864,
+              "outSlope": 0.7864,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpvg5",
+              "time": 1,
+              "value": 12.508,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpvhq0",
+              "time": 1.5,
+              "value": 12.3006,
+              "mode": "free",
+              "inSlope": -0.7864,
+              "outSlope": -0.7864,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpvigz",
+              "time": 2,
+              "value": 11.8,
+              "mode": "free",
+              "inSlope": -1.1121,
+              "outSlope": -1.1121,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpvj15",
+              "time": 2.5,
+              "value": 11.2994,
+              "mode": "free",
+              "inSlope": -0.7864,
+              "outSlope": -0.7864,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpvk1r",
+              "time": 3,
+              "value": 11.092,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpvlvb",
+              "time": 3.5,
+              "value": 11.2994,
+              "mode": "free",
+              "inSlope": 0.7864,
+              "outSlope": 0.7864,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpvmtc",
+              "time": 4,
+              "value": 11.8,
+              "mode": "free",
+              "inSlope": 1.1121,
+              "outSlope": 1.1121,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpvn6m",
+              "time": 4.5,
+              "value": 12.3006,
+              "mode": "free",
+              "inSlope": 0.7864,
+              "outSlope": 0.7864,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpvo66",
+              "time": 5,
+              "value": 12.508,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpvpzf",
+              "time": 5.5,
+              "value": 12.3006,
+              "mode": "free",
+              "inSlope": -0.7864,
+              "outSlope": -0.7864,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpvqix",
+              "time": 6,
+              "value": 11.8,
+              "mode": "free",
+              "inSlope": -1.1121,
+              "outSlope": -1.1121,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpvrox",
+              "time": 6.5,
+              "value": 11.2994,
+              "mode": "free",
+              "inSlope": -0.7864,
+              "outSlope": -0.7864,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpvskt",
+              "time": 7,
+              "value": 11.092,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpvtj5",
+              "time": 7.5,
+              "value": 11.2994,
+              "mode": "free",
+              "inSlope": 0.7864,
+              "outSlope": 0.7864,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpvuez",
+              "time": 8,
+              "value": 11.8,
+              "mode": "free",
+              "inSlope": 1.1121,
+              "outSlope": 1.1121,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpkpvv1r",
+              "time": 0,
+              "value": 11.8,
+              "mode": "free",
+              "inSlope": 1.1121,
+              "outSlope": 1.1121,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpvw86",
+              "time": 0.5,
+              "value": 12.3006,
+              "mode": "free",
+              "inSlope": 0.7864,
+              "outSlope": 0.7864,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpvxul",
+              "time": 1,
+              "value": 12.508,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpvygv",
+              "time": 1.5,
+              "value": 12.3006,
+              "mode": "free",
+              "inSlope": -0.7864,
+              "outSlope": -0.7864,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpvzej",
+              "time": 2,
+              "value": 11.8,
+              "mode": "free",
+              "inSlope": -1.1121,
+              "outSlope": -1.1121,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpw0w7",
+              "time": 2.5,
+              "value": 11.2994,
+              "mode": "free",
+              "inSlope": -0.7864,
+              "outSlope": -0.7864,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpw1t3",
+              "time": 3,
+              "value": 11.092,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpw2hj",
+              "time": 3.5,
+              "value": 11.2994,
+              "mode": "free",
+              "inSlope": 0.7864,
+              "outSlope": 0.7864,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpw38g",
+              "time": 4,
+              "value": 11.8,
+              "mode": "free",
+              "inSlope": 1.1121,
+              "outSlope": 1.1121,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpw49k",
+              "time": 4.5,
+              "value": 12.3006,
+              "mode": "free",
+              "inSlope": 0.7864,
+              "outSlope": 0.7864,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpw56s",
+              "time": 5,
+              "value": 12.508,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpw6sv",
+              "time": 5.5,
+              "value": 12.3006,
+              "mode": "free",
+              "inSlope": -0.7864,
+              "outSlope": -0.7864,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpw7xl",
+              "time": 6,
+              "value": 11.8,
+              "mode": "free",
+              "inSlope": -1.1121,
+              "outSlope": -1.1121,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpw8ef",
+              "time": 6.5,
+              "value": 11.2994,
+              "mode": "free",
+              "inSlope": -0.7864,
+              "outSlope": -0.7864,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpw9yr",
+              "time": 7,
+              "value": 11.092,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpwa57",
+              "time": 7.5,
+              "value": 11.2994,
+              "mode": "free",
+              "inSlope": 0.7864,
+              "outSlope": 0.7864,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpwbwq",
+              "time": 8,
+              "value": 11.8,
+              "mode": "free",
+              "inSlope": 1.1121,
+              "outSlope": 1.1121,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": -0.25
+      }
+    },
+    {
+      "id": "08486559-94f8-4255-9fcf-bfecfd93f44d",
+      "name": "Back | Imperial Gold Vapor Backing",
+      "assetId": "ring",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        10.4,
+        10.4
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.48,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "69c2f856-7eb2-4abf-b9cf-95e035f49c81",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpkpwced",
+              "time": 0,
+              "value": 0,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpwdys",
+              "time": 8,
+              "value": 360,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": -0.15
+      }
+    },
+    {
+      "id": "33ec68ab-45ee-47f3-b828-022491b058ae",
+      "name": "Back | Imperial Sun Halo",
+      "assetId": "halo",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        9.8,
+        9.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.94,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "69c2f856-7eb2-4abf-b9cf-95e035f49c81",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpkpwem5",
+              "time": 0,
+              "value": 9.8,
+              "mode": "free",
+              "inSlope": 0.6158,
+              "outSlope": 0.6158,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpwfr5",
+              "time": 0.5,
+              "value": 10.0772,
+              "mode": "free",
+              "inSlope": 0.4354,
+              "outSlope": 0.4354,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpwgts",
+              "time": 1,
+              "value": 10.192,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpwhs",
+              "time": 1.5,
+              "value": 10.0772,
+              "mode": "free",
+              "inSlope": -0.4354,
+              "outSlope": -0.4354,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpwin2",
+              "time": 2,
+              "value": 9.8,
+              "mode": "free",
+              "inSlope": -0.6158,
+              "outSlope": -0.6158,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpwjk7",
+              "time": 2.5,
+              "value": 9.5228,
+              "mode": "free",
+              "inSlope": -0.4354,
+              "outSlope": -0.4354,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpwkzg",
+              "time": 3,
+              "value": 9.408,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpwl7i",
+              "time": 3.5,
+              "value": 9.5228,
+              "mode": "free",
+              "inSlope": 0.4354,
+              "outSlope": 0.4354,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpwmw0",
+              "time": 4,
+              "value": 9.8,
+              "mode": "free",
+              "inSlope": 0.6158,
+              "outSlope": 0.6158,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpwnf2",
+              "time": 4.5,
+              "value": 10.0772,
+              "mode": "free",
+              "inSlope": 0.4354,
+              "outSlope": 0.4354,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpwojq",
+              "time": 5,
+              "value": 10.192,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpwpdy",
+              "time": 5.5,
+              "value": 10.0772,
+              "mode": "free",
+              "inSlope": -0.4354,
+              "outSlope": -0.4354,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpwqlc",
+              "time": 6,
+              "value": 9.8,
+              "mode": "free",
+              "inSlope": -0.6158,
+              "outSlope": -0.6158,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpwrh9",
+              "time": 6.5,
+              "value": 9.5228,
+              "mode": "free",
+              "inSlope": -0.4354,
+              "outSlope": -0.4354,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpws37",
+              "time": 7,
+              "value": 9.408,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpwtq9",
+              "time": 7.5,
+              "value": 9.5228,
+              "mode": "free",
+              "inSlope": 0.4354,
+              "outSlope": 0.4354,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpwuox",
+              "time": 8,
+              "value": 9.8,
+              "mode": "free",
+              "inSlope": 0.6158,
+              "outSlope": 0.6158,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpkpwvua",
+              "time": 0,
+              "value": 9.8,
+              "mode": "free",
+              "inSlope": 0.6158,
+              "outSlope": 0.6158,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpwwvp",
+              "time": 0.5,
+              "value": 10.0772,
+              "mode": "free",
+              "inSlope": 0.4354,
+              "outSlope": 0.4354,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpwxjx",
+              "time": 1,
+              "value": 10.192,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpwyrk",
+              "time": 1.5,
+              "value": 10.0772,
+              "mode": "free",
+              "inSlope": -0.4354,
+              "outSlope": -0.4354,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpwz51",
+              "time": 2,
+              "value": 9.8,
+              "mode": "free",
+              "inSlope": -0.6158,
+              "outSlope": -0.6158,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpx011",
+              "time": 2.5,
+              "value": 9.5228,
+              "mode": "free",
+              "inSlope": -0.4354,
+              "outSlope": -0.4354,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpx1jf",
+              "time": 3,
+              "value": 9.408,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpx2b7",
+              "time": 3.5,
+              "value": 9.5228,
+              "mode": "free",
+              "inSlope": 0.4354,
+              "outSlope": 0.4354,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpx35l",
+              "time": 4,
+              "value": 9.8,
+              "mode": "free",
+              "inSlope": 0.6158,
+              "outSlope": 0.6158,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpx4gv",
+              "time": 4.5,
+              "value": 10.0772,
+              "mode": "free",
+              "inSlope": 0.4354,
+              "outSlope": 0.4354,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpx5xe",
+              "time": 5,
+              "value": 10.192,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpx65f",
+              "time": 5.5,
+              "value": 10.0772,
+              "mode": "free",
+              "inSlope": -0.4354,
+              "outSlope": -0.4354,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpx7qw",
+              "time": 6,
+              "value": 9.8,
+              "mode": "free",
+              "inSlope": -0.6158,
+              "outSlope": -0.6158,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpx8ig",
+              "time": 6.5,
+              "value": 9.5228,
+              "mode": "free",
+              "inSlope": -0.4354,
+              "outSlope": -0.4354,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpx93z",
+              "time": 7,
+              "value": 9.408,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxa7h",
+              "time": 7.5,
+              "value": 9.5228,
+              "mode": "free",
+              "inSlope": 0.4354,
+              "outSlope": 0.4354,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxbc8",
+              "time": 8,
+              "value": 9.8,
+              "mode": "free",
+              "inSlope": 0.6158,
+              "outSlope": 0.6158,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "character",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "8c61cdd4-b741-4398-b486-0c087b0fdf9f",
+      "name": "Imperial Sovereign Crown",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        7.8,
+        -3.1
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "character",
+      "tracks": [
+        {
+          "property": "position.y",
+          "keys": [
+            {
+              "id": "mwxkkpkpxtda",
+              "time": 0,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": 0.2513,
+              "outSlope": 0.2513,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxub7",
+              "time": 0.5,
+              "value": 7.9131,
+              "mode": "free",
+              "inSlope": 0.1777,
+              "outSlope": 0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxvbh",
+              "time": 1,
+              "value": 7.96,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxwi3",
+              "time": 1.5,
+              "value": 7.9131,
+              "mode": "free",
+              "inSlope": -0.1777,
+              "outSlope": -0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxxue",
+              "time": 2,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": -0.2513,
+              "outSlope": -0.2513,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxy77",
+              "time": 2.5,
+              "value": 7.6869,
+              "mode": "free",
+              "inSlope": -0.1777,
+              "outSlope": -0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpxzvb",
+              "time": 3,
+              "value": 7.64,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpy0zs",
+              "time": 3.5,
+              "value": 7.6869,
+              "mode": "free",
+              "inSlope": 0.1777,
+              "outSlope": 0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpy1s5",
+              "time": 4,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": 0.2513,
+              "outSlope": 0.2513,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpy29m",
+              "time": 4.5,
+              "value": 7.9131,
+              "mode": "free",
+              "inSlope": 0.1777,
+              "outSlope": 0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkpy3hs",
+              "time": 5,
+              "value": 7.96,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqy4c5",
+              "time": 5.5,
+              "value": 7.9131,
+              "mode": "free",
+              "inSlope": -0.1777,
+              "outSlope": -0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqy5bl",
+              "time": 6,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": -0.2513,
+              "outSlope": -0.2513,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqy6v0",
+              "time": 6.5,
+              "value": 7.6869,
+              "mode": "free",
+              "inSlope": -0.1777,
+              "outSlope": -0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqy7zo",
+              "time": 7,
+              "value": 7.64,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqy83x",
+              "time": 7.5,
+              "value": 7.6869,
+              "mode": "free",
+              "inSlope": 0.1777,
+              "outSlope": 0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqy9t2",
+              "time": 8,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": 0.2513,
+              "outSlope": 0.2513,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "e0a95b77-026b-4251-b961-dbc99028eb26",
+      "name": "Crown | Imperial Zenith Star",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        1.3,
+        -0.3
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "8c61cdd4-b741-4398-b486-0c087b0fdf9f",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "position.y",
+          "keys": [
+            {
+              "id": "mwxkkpkq12br1",
+              "time": 0,
+              "value": 1.3,
+              "mode": "free",
+              "inSlope": 0.2827,
+              "outSlope": 0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq12cmk",
+              "time": 0.5,
+              "value": 1.4273,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq12dll",
+              "time": 1,
+              "value": 1.48,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq12ep5",
+              "time": 1.5,
+              "value": 1.4273,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq12fdu",
+              "time": 2,
+              "value": 1.3,
+              "mode": "free",
+              "inSlope": -0.2827,
+              "outSlope": -0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq12gti",
+              "time": 2.5,
+              "value": 1.1727,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq12hgj",
+              "time": 3,
+              "value": 1.12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq12ih4",
+              "time": 3.5,
+              "value": 1.1727,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq12jkx",
+              "time": 4,
+              "value": 1.3,
+              "mode": "free",
+              "inSlope": 0.2827,
+              "outSlope": 0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq12khw",
+              "time": 4.5,
+              "value": 1.4273,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq12lwz",
+              "time": 5,
+              "value": 1.48,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq12maf",
+              "time": 5.5,
+              "value": 1.4273,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq12neg",
+              "time": 6,
+              "value": 1.3,
+              "mode": "free",
+              "inSlope": -0.2827,
+              "outSlope": -0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq12omt",
+              "time": 6.5,
+              "value": 1.1727,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq12pf9",
+              "time": 7,
+              "value": 1.12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq12qf2",
+              "time": 7.5,
+              "value": 1.1727,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq12rvu",
+              "time": 8,
+              "value": 1.3,
+              "mode": "free",
+              "inSlope": 0.2827,
+              "outSlope": 0.2827,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "ebe799fb-2e05-4ef1-a6fc-1b5f510540b5",
+      "name": "Crown | Imperial Zenith Star | Giant Feather Bloom",
+      "assetId": "feather",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        9.870000000000001,
+        9.870000000000001
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffd750",
+      "opacity": 0.42,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "e0a95b77-026b-4251-b961-dbc99028eb26",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpkqyab7",
+              "time": 0,
+              "value": 9.87,
+              "mode": "free",
+              "inSlope": 1.2403,
+              "outSlope": 1.2403,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqyb2c",
+              "time": 0.5,
+              "value": 10.4283,
+              "mode": "free",
+              "inSlope": 0.877,
+              "outSlope": 0.877,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqycgt",
+              "time": 1,
+              "value": 10.6596,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqydyq",
+              "time": 1.5,
+              "value": 10.4283,
+              "mode": "free",
+              "inSlope": -0.877,
+              "outSlope": -0.877,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqyesi",
+              "time": 2,
+              "value": 9.87,
+              "mode": "free",
+              "inSlope": -1.2403,
+              "outSlope": -1.2403,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqyfa2",
+              "time": 2.5,
+              "value": 9.3117,
+              "mode": "free",
+              "inSlope": -0.877,
+              "outSlope": -0.877,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqyg2g",
+              "time": 3,
+              "value": 9.0804,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqyhfi",
+              "time": 3.5,
+              "value": 9.3117,
+              "mode": "free",
+              "inSlope": 0.877,
+              "outSlope": 0.877,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqyiug",
+              "time": 4,
+              "value": 9.87,
+              "mode": "free",
+              "inSlope": 1.2403,
+              "outSlope": 1.2403,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqyjlh",
+              "time": 4.5,
+              "value": 10.4283,
+              "mode": "free",
+              "inSlope": 0.877,
+              "outSlope": 0.877,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqyk21",
+              "time": 5,
+              "value": 10.6596,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqyl2c",
+              "time": 5.5,
+              "value": 10.4283,
+              "mode": "free",
+              "inSlope": -0.877,
+              "outSlope": -0.877,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqym28",
+              "time": 6,
+              "value": 9.87,
+              "mode": "free",
+              "inSlope": -1.2403,
+              "outSlope": -1.2403,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqyn0",
+              "time": 6.5,
+              "value": 9.3117,
+              "mode": "free",
+              "inSlope": -0.877,
+              "outSlope": -0.877,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqyoqz",
+              "time": 7,
+              "value": 9.0804,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqypaq",
+              "time": 7.5,
+              "value": 9.3117,
+              "mode": "free",
+              "inSlope": 0.877,
+              "outSlope": 0.877,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqyqhb",
+              "time": 8,
+              "value": 9.87,
+              "mode": "free",
+              "inSlope": 1.2403,
+              "outSlope": 1.2403,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpkqyr5x",
+              "time": 0,
+              "value": 9.87,
+              "mode": "free",
+              "inSlope": 1.2403,
+              "outSlope": 1.2403,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqys1c",
+              "time": 0.5,
+              "value": 10.4283,
+              "mode": "free",
+              "inSlope": 0.877,
+              "outSlope": 0.877,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqyt4e",
+              "time": 1,
+              "value": 10.6596,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqyupi",
+              "time": 1.5,
+              "value": 10.4283,
+              "mode": "free",
+              "inSlope": -0.877,
+              "outSlope": -0.877,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqyvqn",
+              "time": 2,
+              "value": 9.87,
+              "mode": "free",
+              "inSlope": -1.2403,
+              "outSlope": -1.2403,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqyw8e",
+              "time": 2.5,
+              "value": 9.3117,
+              "mode": "free",
+              "inSlope": -0.877,
+              "outSlope": -0.877,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqyx77",
+              "time": 3,
+              "value": 9.0804,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqyyw",
+              "time": 3.5,
+              "value": 9.3117,
+              "mode": "free",
+              "inSlope": 0.877,
+              "outSlope": 0.877,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqyz4t",
+              "time": 4,
+              "value": 9.87,
+              "mode": "free",
+              "inSlope": 1.2403,
+              "outSlope": 1.2403,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqz09d",
+              "time": 4.5,
+              "value": 10.4283,
+              "mode": "free",
+              "inSlope": 0.877,
+              "outSlope": 0.877,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqz155",
+              "time": 5,
+              "value": 10.6596,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqz2kw",
+              "time": 5.5,
+              "value": 10.4283,
+              "mode": "free",
+              "inSlope": -0.877,
+              "outSlope": -0.877,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqz3vj",
+              "time": 6,
+              "value": 9.87,
+              "mode": "free",
+              "inSlope": -1.2403,
+              "outSlope": -1.2403,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqz4fi",
+              "time": 6.5,
+              "value": 9.3117,
+              "mode": "free",
+              "inSlope": -0.877,
+              "outSlope": -0.877,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqz5mk",
+              "time": 7,
+              "value": 9.0804,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqz6o5",
+              "time": 7.5,
+              "value": 9.3117,
+              "mode": "free",
+              "inSlope": 0.877,
+              "outSlope": 0.877,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqz7uw",
+              "time": 8,
+              "value": 9.87,
+              "mode": "free",
+              "inSlope": 1.2403,
+              "outSlope": 1.2403,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": -0.2
+      }
+    },
+    {
+      "id": "000ec28a-4e5f-4873-bb4c-26a273eaf00f",
+      "name": "Crown | Imperial Zenith Star | Celestial Eye Ring",
+      "assetId": "ring",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        4.83,
+        4.83
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.86,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "e0a95b77-026b-4251-b961-dbc99028eb26",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpkqz878",
+              "time": 0,
+              "value": 0,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqz9p1",
+              "time": 8,
+              "value": -360,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.08
+      }
+    },
+    {
+      "id": "c642de21-6f9c-4dcb-8427-36cfa1fd26ec",
+      "name": "Crown | Imperial Zenith Star | Celestial Star Cross",
+      "assetId": "star12",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        5.670000000000001,
+        5.670000000000001
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.96,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "e0a95b77-026b-4251-b961-dbc99028eb26",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpkqzacb",
+              "time": 0,
+              "value": 5.67,
+              "mode": "free",
+              "inSlope": 0.9352,
+              "outSlope": 0.9352,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqzb43",
+              "time": 0.3333333333333333,
+              "value": 5.9507,
+              "mode": "free",
+              "inSlope": 0.6613,
+              "outSlope": 0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqzce5",
+              "time": 0.6666666666666666,
+              "value": 6.0669,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqzdcj",
+              "time": 1,
+              "value": 5.9507,
+              "mode": "free",
+              "inSlope": -0.6613,
+              "outSlope": -0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqzey5",
+              "time": 1.3333333333333333,
+              "value": 5.67,
+              "mode": "free",
+              "inSlope": -0.9352,
+              "outSlope": -0.9352,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqzfo0",
+              "time": 1.6666666666666667,
+              "value": 5.3893,
+              "mode": "free",
+              "inSlope": -0.6613,
+              "outSlope": -0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqzgbj",
+              "time": 2,
+              "value": 5.2731,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqzhvp",
+              "time": 2.3333333333333335,
+              "value": 5.3893,
+              "mode": "free",
+              "inSlope": 0.6613,
+              "outSlope": 0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqziks",
+              "time": 2.6666666666666665,
+              "value": 5.67,
+              "mode": "free",
+              "inSlope": 0.9352,
+              "outSlope": 0.9352,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqzjka",
+              "time": 3,
+              "value": 5.9507,
+              "mode": "free",
+              "inSlope": 0.6613,
+              "outSlope": 0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqzkix",
+              "time": 3.3333333333333335,
+              "value": 6.0669,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqzljt",
+              "time": 3.6666666666666665,
+              "value": 5.9507,
+              "mode": "free",
+              "inSlope": -0.6613,
+              "outSlope": -0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqzm62",
+              "time": 4,
+              "value": 5.67,
+              "mode": "free",
+              "inSlope": -0.9352,
+              "outSlope": -0.9352,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqznkj",
+              "time": 4.333333333333333,
+              "value": 5.3893,
+              "mode": "free",
+              "inSlope": -0.6613,
+              "outSlope": -0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqzo8k",
+              "time": 4.666666666666667,
+              "value": 5.2731,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqzp3l",
+              "time": 5,
+              "value": 5.3893,
+              "mode": "free",
+              "inSlope": 0.6613,
+              "outSlope": 0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqzqd6",
+              "time": 5.333333333333333,
+              "value": 5.67,
+              "mode": "free",
+              "inSlope": 0.9352,
+              "outSlope": 0.9352,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqzrud",
+              "time": 5.666666666666667,
+              "value": 5.9507,
+              "mode": "free",
+              "inSlope": 0.6613,
+              "outSlope": 0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqzsy5",
+              "time": 6,
+              "value": 6.0669,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqztrb",
+              "time": 6.333333333333333,
+              "value": 5.9507,
+              "mode": "free",
+              "inSlope": -0.6613,
+              "outSlope": -0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqzu98",
+              "time": 6.666666666666667,
+              "value": 5.67,
+              "mode": "free",
+              "inSlope": -0.9352,
+              "outSlope": -0.9352,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqzvxi",
+              "time": 7,
+              "value": 5.3893,
+              "mode": "free",
+              "inSlope": -0.6613,
+              "outSlope": -0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqzw97",
+              "time": 7.333333333333333,
+              "value": 5.2731,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqzx1o",
+              "time": 7.666666666666667,
+              "value": 5.3893,
+              "mode": "free",
+              "inSlope": 0.6613,
+              "outSlope": 0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkqzyoj",
+              "time": 8,
+              "value": 5.67,
+              "mode": "free",
+              "inSlope": 0.9352,
+              "outSlope": 0.9352,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpkqzzh3",
+              "time": 0,
+              "value": 5.67,
+              "mode": "free",
+              "inSlope": 0.9352,
+              "outSlope": 0.9352,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq100oy",
+              "time": 0.3333333333333333,
+              "value": 5.9507,
+              "mode": "free",
+              "inSlope": 0.6613,
+              "outSlope": 0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq101cs",
+              "time": 0.6666666666666666,
+              "value": 6.0669,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq1029e",
+              "time": 1,
+              "value": 5.9507,
+              "mode": "free",
+              "inSlope": -0.6613,
+              "outSlope": -0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq103c9",
+              "time": 1.3333333333333333,
+              "value": 5.67,
+              "mode": "free",
+              "inSlope": -0.9352,
+              "outSlope": -0.9352,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq104tr",
+              "time": 1.6666666666666667,
+              "value": 5.3893,
+              "mode": "free",
+              "inSlope": -0.6613,
+              "outSlope": -0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10518",
+              "time": 2,
+              "value": 5.2731,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq1067v",
+              "time": 2.3333333333333335,
+              "value": 5.3893,
+              "mode": "free",
+              "inSlope": 0.6613,
+              "outSlope": 0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq107rf",
+              "time": 2.6666666666666665,
+              "value": 5.67,
+              "mode": "free",
+              "inSlope": 0.9352,
+              "outSlope": 0.9352,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10883",
+              "time": 3,
+              "value": 5.9507,
+              "mode": "free",
+              "inSlope": 0.6613,
+              "outSlope": 0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq109ns",
+              "time": 3.3333333333333335,
+              "value": 6.0669,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10aio",
+              "time": 3.6666666666666665,
+              "value": 5.9507,
+              "mode": "free",
+              "inSlope": -0.6613,
+              "outSlope": -0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10bdt",
+              "time": 4,
+              "value": 5.67,
+              "mode": "free",
+              "inSlope": -0.9352,
+              "outSlope": -0.9352,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10cwr",
+              "time": 4.333333333333333,
+              "value": 5.3893,
+              "mode": "free",
+              "inSlope": -0.6613,
+              "outSlope": -0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10dhw",
+              "time": 4.666666666666667,
+              "value": 5.2731,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10ewy",
+              "time": 5,
+              "value": 5.3893,
+              "mode": "free",
+              "inSlope": 0.6613,
+              "outSlope": 0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10fde",
+              "time": 5.333333333333333,
+              "value": 5.67,
+              "mode": "free",
+              "inSlope": 0.9352,
+              "outSlope": 0.9352,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10g5s",
+              "time": 5.666666666666667,
+              "value": 5.9507,
+              "mode": "free",
+              "inSlope": 0.6613,
+              "outSlope": 0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10hzc",
+              "time": 6,
+              "value": 6.0669,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10i8w",
+              "time": 6.333333333333333,
+              "value": 5.9507,
+              "mode": "free",
+              "inSlope": -0.6613,
+              "outSlope": -0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10j1t",
+              "time": 6.666666666666667,
+              "value": 5.67,
+              "mode": "free",
+              "inSlope": -0.9352,
+              "outSlope": -0.9352,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10k4b",
+              "time": 7,
+              "value": 5.3893,
+              "mode": "free",
+              "inSlope": -0.6613,
+              "outSlope": -0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10l5l",
+              "time": 7.333333333333333,
+              "value": 5.2731,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10mx9",
+              "time": 7.666666666666667,
+              "value": 5.3893,
+              "mode": "free",
+              "inSlope": 0.6613,
+              "outSlope": 0.6613,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10n63",
+              "time": 8,
+              "value": 5.67,
+              "mode": "free",
+              "inSlope": 0.9352,
+              "outSlope": 0.9352,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.14
+      }
+    },
+    {
+      "id": "c4b043c8-4601-4a3e-bff6-d57da38e29fb",
+      "name": "Crown | Imperial Zenith Star | Prism X Shimmer",
+      "assetId": "shimmer",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        4.41,
+        4.41
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.72,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "e0a95b77-026b-4251-b961-dbc99028eb26",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpkq10omx",
+              "time": 0,
+              "value": 4.6631,
+              "mode": "free",
+              "inSlope": 0.5791,
+              "outSlope": 0.5791,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10pzb",
+              "time": 0.3333333333333333,
+              "value": 4.7628,
+              "mode": "free",
+              "inSlope": -0.0121,
+              "outSlope": -0.0121,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10qjm",
+              "time": 0.6666666666666666,
+              "value": 4.6558,
+              "mode": "free",
+              "inSlope": -0.5963,
+              "outSlope": -0.5963,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10rec",
+              "time": 1,
+              "value": 4.4048,
+              "mode": "free",
+              "inSlope": -0.8312,
+              "outSlope": -0.8312,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10srz",
+              "time": 1.3333333333333333,
+              "value": 4.1569,
+              "mode": "free",
+              "inSlope": -0.5791,
+              "outSlope": -0.5791,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10t3h",
+              "time": 1.6666666666666667,
+              "value": 4.0572,
+              "mode": "free",
+              "inSlope": 0.0121,
+              "outSlope": 0.0121,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10u1n",
+              "time": 2,
+              "value": 4.1642,
+              "mode": "free",
+              "inSlope": 0.5963,
+              "outSlope": 0.5963,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10vlo",
+              "time": 2.3333333333333335,
+              "value": 4.4152,
+              "mode": "free",
+              "inSlope": 0.8312,
+              "outSlope": 0.8312,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10wv1",
+              "time": 2.6666666666666665,
+              "value": 4.6631,
+              "mode": "free",
+              "inSlope": 0.5791,
+              "outSlope": 0.5791,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10xqd",
+              "time": 3,
+              "value": 4.7628,
+              "mode": "free",
+              "inSlope": -0.0121,
+              "outSlope": -0.0121,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10yxx",
+              "time": 3.3333333333333335,
+              "value": 4.6558,
+              "mode": "free",
+              "inSlope": -0.5963,
+              "outSlope": -0.5963,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq10z2h",
+              "time": 3.6666666666666665,
+              "value": 4.4048,
+              "mode": "free",
+              "inSlope": -0.8312,
+              "outSlope": -0.8312,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq110ph",
+              "time": 4,
+              "value": 4.1569,
+              "mode": "free",
+              "inSlope": -0.5791,
+              "outSlope": -0.5791,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq111d",
+              "time": 4.333333333333333,
+              "value": 4.0572,
+              "mode": "free",
+              "inSlope": 0.0121,
+              "outSlope": 0.0121,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq112uy",
+              "time": 4.666666666666667,
+              "value": 4.1642,
+              "mode": "free",
+              "inSlope": 0.5963,
+              "outSlope": 0.5963,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq113m9",
+              "time": 5,
+              "value": 4.4152,
+              "mode": "free",
+              "inSlope": 0.8312,
+              "outSlope": 0.8312,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq114jh",
+              "time": 5.333333333333333,
+              "value": 4.6631,
+              "mode": "free",
+              "inSlope": 0.5791,
+              "outSlope": 0.5791,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq115vv",
+              "time": 5.666666666666667,
+              "value": 4.7628,
+              "mode": "free",
+              "inSlope": -0.0121,
+              "outSlope": -0.0121,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq116ot",
+              "time": 6,
+              "value": 4.6558,
+              "mode": "free",
+              "inSlope": -0.5963,
+              "outSlope": -0.5963,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq117ek",
+              "time": 6.333333333333333,
+              "value": 4.4048,
+              "mode": "free",
+              "inSlope": -0.8312,
+              "outSlope": -0.8312,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq118r6",
+              "time": 6.666666666666667,
+              "value": 4.1569,
+              "mode": "free",
+              "inSlope": -0.5791,
+              "outSlope": -0.5791,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq119ty",
+              "time": 7,
+              "value": 4.0572,
+              "mode": "free",
+              "inSlope": 0.0121,
+              "outSlope": 0.0121,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11a21",
+              "time": 7.333333333333333,
+              "value": 4.1642,
+              "mode": "free",
+              "inSlope": 0.5963,
+              "outSlope": 0.5963,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11b1n",
+              "time": 7.666666666666667,
+              "value": 4.4152,
+              "mode": "free",
+              "inSlope": 0.8312,
+              "outSlope": 0.8312,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11cgf",
+              "time": 8,
+              "value": 4.6631,
+              "mode": "free",
+              "inSlope": 0.5791,
+              "outSlope": 0.5791,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpkq11dth",
+              "time": 0,
+              "value": 4.6631,
+              "mode": "free",
+              "inSlope": 0.5791,
+              "outSlope": 0.5791,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11exx",
+              "time": 0.3333333333333333,
+              "value": 4.7628,
+              "mode": "free",
+              "inSlope": -0.0121,
+              "outSlope": -0.0121,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11fhp",
+              "time": 0.6666666666666666,
+              "value": 4.6558,
+              "mode": "free",
+              "inSlope": -0.5963,
+              "outSlope": -0.5963,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11g2b",
+              "time": 1,
+              "value": 4.4048,
+              "mode": "free",
+              "inSlope": -0.8312,
+              "outSlope": -0.8312,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11htd",
+              "time": 1.3333333333333333,
+              "value": 4.1569,
+              "mode": "free",
+              "inSlope": -0.5791,
+              "outSlope": -0.5791,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11iee",
+              "time": 1.6666666666666667,
+              "value": 4.0572,
+              "mode": "free",
+              "inSlope": 0.0121,
+              "outSlope": 0.0121,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11j4q",
+              "time": 2,
+              "value": 4.1642,
+              "mode": "free",
+              "inSlope": 0.5963,
+              "outSlope": 0.5963,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11kzq",
+              "time": 2.3333333333333335,
+              "value": 4.4152,
+              "mode": "free",
+              "inSlope": 0.8312,
+              "outSlope": 0.8312,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11lan",
+              "time": 2.6666666666666665,
+              "value": 4.6631,
+              "mode": "free",
+              "inSlope": 0.5791,
+              "outSlope": 0.5791,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11mhr",
+              "time": 3,
+              "value": 4.7628,
+              "mode": "free",
+              "inSlope": -0.0121,
+              "outSlope": -0.0121,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11n7",
+              "time": 3.3333333333333335,
+              "value": 4.6558,
+              "mode": "free",
+              "inSlope": -0.5963,
+              "outSlope": -0.5963,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11oiy",
+              "time": 3.6666666666666665,
+              "value": 4.4048,
+              "mode": "free",
+              "inSlope": -0.8312,
+              "outSlope": -0.8312,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11pc5",
+              "time": 4,
+              "value": 4.1569,
+              "mode": "free",
+              "inSlope": -0.5791,
+              "outSlope": -0.5791,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11qln",
+              "time": 4.333333333333333,
+              "value": 4.0572,
+              "mode": "free",
+              "inSlope": 0.0121,
+              "outSlope": 0.0121,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11r3m",
+              "time": 4.666666666666667,
+              "value": 4.1642,
+              "mode": "free",
+              "inSlope": 0.5963,
+              "outSlope": 0.5963,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11s33",
+              "time": 5,
+              "value": 4.4152,
+              "mode": "free",
+              "inSlope": 0.8312,
+              "outSlope": 0.8312,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11ttc",
+              "time": 5.333333333333333,
+              "value": 4.6631,
+              "mode": "free",
+              "inSlope": 0.5791,
+              "outSlope": 0.5791,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11uuj",
+              "time": 5.666666666666667,
+              "value": 4.7628,
+              "mode": "free",
+              "inSlope": -0.0121,
+              "outSlope": -0.0121,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11vfe",
+              "time": 6,
+              "value": 4.6558,
+              "mode": "free",
+              "inSlope": -0.5963,
+              "outSlope": -0.5963,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11wpm",
+              "time": 6.333333333333333,
+              "value": 4.4048,
+              "mode": "free",
+              "inSlope": -0.8312,
+              "outSlope": -0.8312,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11xe",
+              "time": 6.666666666666667,
+              "value": 4.1569,
+              "mode": "free",
+              "inSlope": -0.5791,
+              "outSlope": -0.5791,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11yud",
+              "time": 7,
+              "value": 4.0572,
+              "mode": "free",
+              "inSlope": 0.0121,
+              "outSlope": 0.0121,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq11zor",
+              "time": 7.333333333333333,
+              "value": 4.1642,
+              "mode": "free",
+              "inSlope": 0.5963,
+              "outSlope": 0.5963,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq120ho",
+              "time": 7.666666666666667,
+              "value": 4.4152,
+              "mode": "free",
+              "inSlope": 0.8312,
+              "outSlope": 0.8312,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq121f1",
+              "time": 8,
+              "value": 4.6631,
+              "mode": "free",
+              "inSlope": 0.5791,
+              "outSlope": 0.5791,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpkq12215",
+              "time": 0,
+              "value": 0,
+              "mode": "free",
+              "inSlope": 9.4248,
+              "outSlope": 9.4248,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq1233d",
+              "time": 1,
+              "value": 8.4853,
+              "mode": "free",
+              "inSlope": 6.6643,
+              "outSlope": 6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq124l5",
+              "time": 2,
+              "value": 12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq125rz",
+              "time": 3,
+              "value": 8.4853,
+              "mode": "free",
+              "inSlope": -6.6643,
+              "outSlope": -6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq1264o",
+              "time": 4,
+              "value": 0,
+              "mode": "free",
+              "inSlope": -9.4248,
+              "outSlope": -9.4248,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq127gg",
+              "time": 5,
+              "value": -8.4853,
+              "mode": "free",
+              "inSlope": -6.6643,
+              "outSlope": -6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq128l8",
+              "time": 6,
+              "value": -12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq129ow",
+              "time": 7,
+              "value": -8.4853,
+              "mode": "free",
+              "inSlope": 6.6643,
+              "outSlope": 6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq12amt",
+              "time": 8,
+              "value": 0,
+              "mode": "free",
+              "inSlope": 9.4248,
+              "outSlope": 9.4248,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.18
+      }
+    },
+    {
+      "id": "de9bd74a-0e13-4236-92d6-caa402d13e7c",
+      "name": "Crown | Left Sovereign Star",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        -4.6,
+        -0.3,
+        0.3
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "8c61cdd4-b741-4398-b486-0c087b0fdf9f",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "position.y",
+          "keys": [
+            {
+              "id": "mwxkkpkr15vrt",
+              "time": 0,
+              "value": -0.12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15w6f",
+              "time": 0.5,
+              "value": -0.1727,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15x3y",
+              "time": 1,
+              "value": -0.3,
+              "mode": "free",
+              "inSlope": -0.2827,
+              "outSlope": -0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15yt0",
+              "time": 1.5,
+              "value": -0.4273,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15zkz",
+              "time": 2,
+              "value": -0.48,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr160sw",
+              "time": 2.5,
+              "value": -0.4273,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr161i7",
+              "time": 3,
+              "value": -0.3,
+              "mode": "free",
+              "inSlope": 0.2827,
+              "outSlope": 0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr162xh",
+              "time": 3.5,
+              "value": -0.1727,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr163lg",
+              "time": 4,
+              "value": -0.12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr164us",
+              "time": 4.5,
+              "value": -0.1727,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr1658s",
+              "time": 5,
+              "value": -0.3,
+              "mode": "free",
+              "inSlope": -0.2827,
+              "outSlope": -0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16612",
+              "time": 5.5,
+              "value": -0.4273,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr1671v",
+              "time": 6,
+              "value": -0.48,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr168g3",
+              "time": 6.5,
+              "value": -0.4273,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr1695y",
+              "time": 7,
+              "value": -0.3,
+              "mode": "free",
+              "inSlope": 0.2827,
+              "outSlope": 0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16ap",
+              "time": 7.5,
+              "value": -0.1727,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16bph",
+              "time": 8,
+              "value": -0.12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "7eb10194-ae97-454c-b5fd-750b054c9c40",
+      "name": "Crown | Left Sovereign Star | Celestial Eye Ring",
+      "assetId": "ringS",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.7719999999999994,
+        3.7719999999999994
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 89.5353906273091,
+      "color": "#ffffff",
+      "opacity": 0.86,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "de9bd74a-0e13-4236-92d6-caa402d13e7c",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpkq12sq9",
+              "time": 0,
+              "value": 89.5353906273091,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq12t3d",
+              "time": 8,
+              "value": 449.5353906273091,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.08
+      }
+    },
+    {
+      "id": "f1cd447f-649e-495f-9110-a404f73bf642",
+      "name": "Crown | Left Sovereign Star | Celestial Star Cross",
+      "assetId": "cross",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        4.428,
+        4.428
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#fff2b2",
+      "opacity": 0.96,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "de9bd74a-0e13-4236-92d6-caa402d13e7c",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpkq12ugx",
+              "time": 0,
+              "value": 4.738,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq12vjm",
+              "time": 0.3333333333333333,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq12w1y",
+              "time": 0.6666666666666666,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": -0.7303,
+              "outSlope": -0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq12xi1",
+              "time": 1,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq12ywo",
+              "time": 1.3333333333333333,
+              "value": 4.118,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq12z98",
+              "time": 1.6666666666666667,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq130tm",
+              "time": 2,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": 0.7303,
+              "outSlope": 0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq131iw",
+              "time": 2.3333333333333335,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq1320",
+              "time": 2.6666666666666665,
+              "value": 4.738,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq1338a",
+              "time": 3,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq134o",
+              "time": 3.3333333333333335,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": -0.7303,
+              "outSlope": -0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq1358y",
+              "time": 3.6666666666666665,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq136v0",
+              "time": 4,
+              "value": 4.118,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13733",
+              "time": 4.333333333333333,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq138bf",
+              "time": 4.666666666666667,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": 0.7303,
+              "outSlope": 0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq139zy",
+              "time": 5,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13atc",
+              "time": 5.333333333333333,
+              "value": 4.738,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13bmb",
+              "time": 5.666666666666667,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13c96",
+              "time": 6,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": -0.7303,
+              "outSlope": -0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13djy",
+              "time": 6.333333333333333,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13e49",
+              "time": 6.666666666666667,
+              "value": 4.118,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13fwi",
+              "time": 7,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13gsd",
+              "time": 7.333333333333333,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": 0.7303,
+              "outSlope": 0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13h2r",
+              "time": 7.666666666666667,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13idi",
+              "time": 8,
+              "value": 4.738,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpkq13j4",
+              "time": 0,
+              "value": 4.738,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13kzg",
+              "time": 0.3333333333333333,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13l81",
+              "time": 0.6666666666666666,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": -0.7303,
+              "outSlope": -0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13mdp",
+              "time": 1,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13n5z",
+              "time": 1.3333333333333333,
+              "value": 4.118,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13oim",
+              "time": 1.6666666666666667,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13puu",
+              "time": 2,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": 0.7303,
+              "outSlope": 0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13qhx",
+              "time": 2.3333333333333335,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13rjw",
+              "time": 2.6666666666666665,
+              "value": 4.738,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13s1t",
+              "time": 3,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13t8",
+              "time": 3.3333333333333335,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": -0.7303,
+              "outSlope": -0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13usf",
+              "time": 3.6666666666666665,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13vpx",
+              "time": 4,
+              "value": 4.118,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13wdl",
+              "time": 4.333333333333333,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13xy4",
+              "time": 4.666666666666667,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": 0.7303,
+              "outSlope": 0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13yh2",
+              "time": 5,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq13znl",
+              "time": 5.333333333333333,
+              "value": 4.738,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq1401z",
+              "time": 5.666666666666667,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq141f2",
+              "time": 6,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": -0.7303,
+              "outSlope": -0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq1427u",
+              "time": 6.333333333333333,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq143sv",
+              "time": 6.666666666666667,
+              "value": 4.118,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq14440",
+              "time": 7,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq14583",
+              "time": 7.333333333333333,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": 0.7303,
+              "outSlope": 0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq146qy",
+              "time": 7.666666666666667,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq147rt",
+              "time": 8,
+              "value": 4.738,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.14
+      }
+    },
+    {
+      "id": "597e634a-53c2-40a7-b615-1b1056b36711",
+      "name": "Crown | Left Sovereign Star | Prism X Shimmer",
+      "assetId": "shimmer",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.444,
+        3.444
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.72,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "de9bd74a-0e13-4236-92d6-caa402d13e7c",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpkq148ze",
+              "time": 0,
+              "value": 3.636,
+              "mode": "free",
+              "inSlope": -0.4657,
+              "outSlope": -0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq149v",
+              "time": 0.3333333333333333,
+              "value": 3.44,
+              "mode": "free",
+              "inSlope": -0.6491,
+              "outSlope": -0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq14apn",
+              "time": 0.6666666666666666,
+              "value": 3.2464,
+              "mode": "free",
+              "inSlope": -0.4523,
+              "outSlope": -0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq14bke",
+              "time": 1,
+              "value": 3.1685,
+              "mode": "free",
+              "inSlope": 0.0095,
+              "outSlope": 0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq14cf7",
+              "time": 1.3333333333333333,
+              "value": 3.252,
+              "mode": "free",
+              "inSlope": 0.4657,
+              "outSlope": 0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq14d8d",
+              "time": 1.6666666666666667,
+              "value": 3.448,
+              "mode": "free",
+              "inSlope": 0.6491,
+              "outSlope": 0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq14eyz",
+              "time": 2,
+              "value": 3.6416,
+              "mode": "free",
+              "inSlope": 0.4523,
+              "outSlope": 0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq14f8d",
+              "time": 2.3333333333333335,
+              "value": 3.7195,
+              "mode": "free",
+              "inSlope": -0.0095,
+              "outSlope": -0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq14ggs",
+              "time": 2.6666666666666665,
+              "value": 3.636,
+              "mode": "free",
+              "inSlope": -0.4657,
+              "outSlope": -0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq14htf",
+              "time": 3,
+              "value": 3.44,
+              "mode": "free",
+              "inSlope": -0.6491,
+              "outSlope": -0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq14igg",
+              "time": 3.3333333333333335,
+              "value": 3.2464,
+              "mode": "free",
+              "inSlope": -0.4523,
+              "outSlope": -0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq14j3r",
+              "time": 3.6666666666666665,
+              "value": 3.1685,
+              "mode": "free",
+              "inSlope": 0.0095,
+              "outSlope": 0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq14kp6",
+              "time": 4,
+              "value": 3.252,
+              "mode": "free",
+              "inSlope": 0.4657,
+              "outSlope": 0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq14lg2",
+              "time": 4.333333333333333,
+              "value": 3.448,
+              "mode": "free",
+              "inSlope": 0.6491,
+              "outSlope": 0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq14mm4",
+              "time": 4.666666666666667,
+              "value": 3.6416,
+              "mode": "free",
+              "inSlope": 0.4523,
+              "outSlope": 0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq14nc8",
+              "time": 5,
+              "value": 3.7195,
+              "mode": "free",
+              "inSlope": -0.0095,
+              "outSlope": -0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq14o2m",
+              "time": 5.333333333333333,
+              "value": 3.636,
+              "mode": "free",
+              "inSlope": -0.4657,
+              "outSlope": -0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq14pq6",
+              "time": 5.666666666666667,
+              "value": 3.44,
+              "mode": "free",
+              "inSlope": -0.6491,
+              "outSlope": -0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq14qmp",
+              "time": 6,
+              "value": 3.2464,
+              "mode": "free",
+              "inSlope": -0.4523,
+              "outSlope": -0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkq14rs5",
+              "time": 6.333333333333333,
+              "value": 3.1685,
+              "mode": "free",
+              "inSlope": 0.0095,
+              "outSlope": 0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr14sjs",
+              "time": 6.666666666666667,
+              "value": 3.252,
+              "mode": "free",
+              "inSlope": 0.4657,
+              "outSlope": 0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr14tb",
+              "time": 7,
+              "value": 3.448,
+              "mode": "free",
+              "inSlope": 0.6491,
+              "outSlope": 0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr14uz5",
+              "time": 7.333333333333333,
+              "value": 3.6416,
+              "mode": "free",
+              "inSlope": 0.4523,
+              "outSlope": 0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr14vag",
+              "time": 7.666666666666667,
+              "value": 3.7195,
+              "mode": "free",
+              "inSlope": -0.0095,
+              "outSlope": -0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr14wcp",
+              "time": 8,
+              "value": 3.636,
+              "mode": "free",
+              "inSlope": -0.4657,
+              "outSlope": -0.4657,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpkr14xdv",
+              "time": 0,
+              "value": 3.636,
+              "mode": "free",
+              "inSlope": -0.4657,
+              "outSlope": -0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr14ygz",
+              "time": 0.3333333333333333,
+              "value": 3.44,
+              "mode": "free",
+              "inSlope": -0.6491,
+              "outSlope": -0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr14zn6",
+              "time": 0.6666666666666666,
+              "value": 3.2464,
+              "mode": "free",
+              "inSlope": -0.4523,
+              "outSlope": -0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr150p2",
+              "time": 1,
+              "value": 3.1685,
+              "mode": "free",
+              "inSlope": 0.0095,
+              "outSlope": 0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr151tv",
+              "time": 1.3333333333333333,
+              "value": 3.252,
+              "mode": "free",
+              "inSlope": 0.4657,
+              "outSlope": 0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr152ky",
+              "time": 1.6666666666666667,
+              "value": 3.448,
+              "mode": "free",
+              "inSlope": 0.6491,
+              "outSlope": 0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr1535u",
+              "time": 2,
+              "value": 3.6416,
+              "mode": "free",
+              "inSlope": 0.4523,
+              "outSlope": 0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr154l8",
+              "time": 2.3333333333333335,
+              "value": 3.7195,
+              "mode": "free",
+              "inSlope": -0.0095,
+              "outSlope": -0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr155gs",
+              "time": 2.6666666666666665,
+              "value": 3.636,
+              "mode": "free",
+              "inSlope": -0.4657,
+              "outSlope": -0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr1565r",
+              "time": 3,
+              "value": 3.44,
+              "mode": "free",
+              "inSlope": -0.6491,
+              "outSlope": -0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr157ho",
+              "time": 3.3333333333333335,
+              "value": 3.2464,
+              "mode": "free",
+              "inSlope": -0.4523,
+              "outSlope": -0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr158iw",
+              "time": 3.6666666666666665,
+              "value": 3.1685,
+              "mode": "free",
+              "inSlope": 0.0095,
+              "outSlope": 0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr159qm",
+              "time": 4,
+              "value": 3.252,
+              "mode": "free",
+              "inSlope": 0.4657,
+              "outSlope": 0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15a8z",
+              "time": 4.333333333333333,
+              "value": 3.448,
+              "mode": "free",
+              "inSlope": 0.6491,
+              "outSlope": 0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15bpp",
+              "time": 4.666666666666667,
+              "value": 3.6416,
+              "mode": "free",
+              "inSlope": 0.4523,
+              "outSlope": 0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15crg",
+              "time": 5,
+              "value": 3.7195,
+              "mode": "free",
+              "inSlope": -0.0095,
+              "outSlope": -0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15dao",
+              "time": 5.333333333333333,
+              "value": 3.636,
+              "mode": "free",
+              "inSlope": -0.4657,
+              "outSlope": -0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15eqf",
+              "time": 5.666666666666667,
+              "value": 3.44,
+              "mode": "free",
+              "inSlope": -0.6491,
+              "outSlope": -0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15fey",
+              "time": 6,
+              "value": 3.2464,
+              "mode": "free",
+              "inSlope": -0.4523,
+              "outSlope": -0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15gkc",
+              "time": 6.333333333333333,
+              "value": 3.1685,
+              "mode": "free",
+              "inSlope": 0.0095,
+              "outSlope": 0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15h2q",
+              "time": 6.666666666666667,
+              "value": 3.252,
+              "mode": "free",
+              "inSlope": 0.4657,
+              "outSlope": 0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15ifn",
+              "time": 7,
+              "value": 3.448,
+              "mode": "free",
+              "inSlope": 0.6491,
+              "outSlope": 0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15j14",
+              "time": 7.333333333333333,
+              "value": 3.6416,
+              "mode": "free",
+              "inSlope": 0.4523,
+              "outSlope": 0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15krs",
+              "time": 7.666666666666667,
+              "value": 3.7195,
+              "mode": "free",
+              "inSlope": -0.0095,
+              "outSlope": -0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15lhw",
+              "time": 8,
+              "value": 3.636,
+              "mode": "free",
+              "inSlope": -0.4657,
+              "outSlope": -0.4657,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpkr15m25",
+              "time": 0,
+              "value": 12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15nb1",
+              "time": 1,
+              "value": 8.4853,
+              "mode": "free",
+              "inSlope": -6.6643,
+              "outSlope": -6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15o87",
+              "time": 2,
+              "value": 0,
+              "mode": "free",
+              "inSlope": -9.4248,
+              "outSlope": -9.4248,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15pc4",
+              "time": 3,
+              "value": -8.4853,
+              "mode": "free",
+              "inSlope": -6.6643,
+              "outSlope": -6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15qfw",
+              "time": 4,
+              "value": -12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15r4v",
+              "time": 5,
+              "value": -8.4853,
+              "mode": "free",
+              "inSlope": 6.6643,
+              "outSlope": 6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15scp",
+              "time": 6,
+              "value": 0,
+              "mode": "free",
+              "inSlope": 9.4248,
+              "outSlope": 9.4248,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15tph",
+              "time": 7,
+              "value": 8.4853,
+              "mode": "free",
+              "inSlope": 6.6643,
+              "outSlope": 6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr15u6w",
+              "time": 8,
+              "value": 12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.18
+      }
+    },
+    {
+      "id": "8cecb0e5-25e4-41ff-83b9-f904931cd10b",
+      "name": "Crown | Right Sovereign Star",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        4.6,
+        -0.3,
+        0.3
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "8c61cdd4-b741-4398-b486-0c087b0fdf9f",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "position.y",
+          "keys": [
+            {
+              "id": "mwxkkpkr19fd1",
+              "time": 0,
+              "value": -0.3,
+              "mode": "free",
+              "inSlope": -0.2827,
+              "outSlope": -0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr19gao",
+              "time": 0.5,
+              "value": -0.4273,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr19hzj",
+              "time": 1,
+              "value": -0.48,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr19ito",
+              "time": 1.5,
+              "value": -0.4273,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr19jip",
+              "time": 2,
+              "value": -0.3,
+              "mode": "free",
+              "inSlope": 0.2827,
+              "outSlope": 0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr19k6a",
+              "time": 2.5,
+              "value": -0.1727,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr19lo6",
+              "time": 3,
+              "value": -0.12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpks19mm7",
+              "time": 3.5,
+              "value": -0.1727,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpks19nos",
+              "time": 4,
+              "value": -0.3,
+              "mode": "free",
+              "inSlope": -0.2827,
+              "outSlope": -0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpks19ovc",
+              "time": 4.5,
+              "value": -0.4273,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpks19pit",
+              "time": 5,
+              "value": -0.48,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpks19qc3",
+              "time": 5.5,
+              "value": -0.4273,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpks19rnm",
+              "time": 6,
+              "value": -0.3,
+              "mode": "free",
+              "inSlope": 0.2827,
+              "outSlope": 0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpks19sfw",
+              "time": 6.5,
+              "value": -0.1727,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpks19ti7",
+              "time": 7,
+              "value": -0.12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpks19ur3",
+              "time": 7.5,
+              "value": -0.1727,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpks19vq5",
+              "time": 8,
+              "value": -0.3,
+              "mode": "free",
+              "inSlope": -0.2827,
+              "outSlope": -0.2827,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "5ca46ec6-31f2-4b2c-bb22-bc02214818d0",
+      "name": "Crown | Right Sovereign Star | Celestial Eye Ring",
+      "assetId": "ringS",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.7719999999999994,
+        3.7719999999999994
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 179.0707812546182,
+      "color": "#ffffff",
+      "opacity": 0.86,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "8cecb0e5-25e4-41ff-83b9-f904931cd10b",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpkr16cee",
+              "time": 0,
+              "value": 179.0707812546182,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16d2n",
+              "time": 8,
+              "value": -180.9292187453818,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.08
+      }
+    },
+    {
+      "id": "6615dc50-417a-4993-8d2a-5159153dcbec",
+      "name": "Crown | Right Sovereign Star | Celestial Star Cross",
+      "assetId": "cross",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        4.428,
+        4.428
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#fff2b2",
+      "opacity": 0.96,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "8cecb0e5-25e4-41ff-83b9-f904931cd10b",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpkr16e7t",
+              "time": 0,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": -0.7303,
+              "outSlope": -0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16fgu",
+              "time": 0.3333333333333333,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16g6b",
+              "time": 0.6666666666666666,
+              "value": 4.118,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16hh4",
+              "time": 1,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16ij6",
+              "time": 1.3333333333333333,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": 0.7303,
+              "outSlope": 0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16jkk",
+              "time": 1.6666666666666667,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16kmn",
+              "time": 2,
+              "value": 4.738,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16ltz",
+              "time": 2.3333333333333335,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16mpg",
+              "time": 2.6666666666666665,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": -0.7303,
+              "outSlope": -0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16nwu",
+              "time": 3,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16ov7",
+              "time": 3.3333333333333335,
+              "value": 4.118,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16plr",
+              "time": 3.6666666666666665,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16qxp",
+              "time": 4,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": 0.7303,
+              "outSlope": 0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16rdg",
+              "time": 4.333333333333333,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16svz",
+              "time": 4.666666666666667,
+              "value": 4.738,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16tl3",
+              "time": 5,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16u6j",
+              "time": 5.333333333333333,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": -0.7303,
+              "outSlope": -0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16vay",
+              "time": 5.666666666666667,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16wkh",
+              "time": 6,
+              "value": 4.118,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16xav",
+              "time": 6.333333333333333,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16yc2",
+              "time": 6.666666666666667,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": 0.7303,
+              "outSlope": 0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr16z55",
+              "time": 7,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17099",
+              "time": 7.333333333333333,
+              "value": 4.738,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr171nl",
+              "time": 7.666666666666667,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr172ym",
+              "time": 8,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": -0.7303,
+              "outSlope": -0.7303,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpkr173if",
+              "time": 0,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": -0.7303,
+              "outSlope": -0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr174cm",
+              "time": 0.3333333333333333,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr175y6",
+              "time": 0.6666666666666666,
+              "value": 4.118,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr176q",
+              "time": 1,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr177rn",
+              "time": 1.3333333333333333,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": 0.7303,
+              "outSlope": 0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr178gk",
+              "time": 1.6666666666666667,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr179xq",
+              "time": 2,
+              "value": 4.738,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17aqj",
+              "time": 2.3333333333333335,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17b61",
+              "time": 2.6666666666666665,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": -0.7303,
+              "outSlope": -0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17cxy",
+              "time": 3,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17dyp",
+              "time": 3.3333333333333335,
+              "value": 4.118,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17e11",
+              "time": 3.6666666666666665,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17f87",
+              "time": 4,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": 0.7303,
+              "outSlope": 0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17ggh",
+              "time": 4.333333333333333,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17h6v",
+              "time": 4.666666666666667,
+              "value": 4.738,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17ioe",
+              "time": 5,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17jc0",
+              "time": 5.333333333333333,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": -0.7303,
+              "outSlope": -0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17k9r",
+              "time": 5.666666666666667,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17lds",
+              "time": 6,
+              "value": 4.118,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17mdq",
+              "time": 6.333333333333333,
+              "value": 4.2088,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17nbg",
+              "time": 6.666666666666667,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": 0.7303,
+              "outSlope": 0.7303,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17o93",
+              "time": 7,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": 0.5164,
+              "outSlope": 0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17pdq",
+              "time": 7.333333333333333,
+              "value": 4.738,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17qyg",
+              "time": 7.666666666666667,
+              "value": 4.6472,
+              "mode": "free",
+              "inSlope": -0.5164,
+              "outSlope": -0.5164,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17rp",
+              "time": 8,
+              "value": 4.428,
+              "mode": "free",
+              "inSlope": -0.7303,
+              "outSlope": -0.7303,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.14
+      }
+    },
+    {
+      "id": "8fcdc16f-cb63-4c16-9910-8284272bf942",
+      "name": "Crown | Right Sovereign Star | Prism X Shimmer",
+      "assetId": "shimmer",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.444,
+        3.444
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.72,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "8cecb0e5-25e4-41ff-83b9-f904931cd10b",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpkr17slm",
+              "time": 0,
+              "value": 3.2464,
+              "mode": "free",
+              "inSlope": -0.4523,
+              "outSlope": -0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17tx6",
+              "time": 0.3333333333333333,
+              "value": 3.1685,
+              "mode": "free",
+              "inSlope": 0.0095,
+              "outSlope": 0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17u8i",
+              "time": 0.6666666666666666,
+              "value": 3.252,
+              "mode": "free",
+              "inSlope": 0.4657,
+              "outSlope": 0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17v39",
+              "time": 1,
+              "value": 3.448,
+              "mode": "free",
+              "inSlope": 0.6491,
+              "outSlope": 0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17wxu",
+              "time": 1.3333333333333333,
+              "value": 3.6416,
+              "mode": "free",
+              "inSlope": 0.4523,
+              "outSlope": 0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17x8t",
+              "time": 1.6666666666666667,
+              "value": 3.7195,
+              "mode": "free",
+              "inSlope": -0.0095,
+              "outSlope": -0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17yb5",
+              "time": 2,
+              "value": 3.636,
+              "mode": "free",
+              "inSlope": -0.4657,
+              "outSlope": -0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr17zr6",
+              "time": 2.3333333333333335,
+              "value": 3.44,
+              "mode": "free",
+              "inSlope": -0.6491,
+              "outSlope": -0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr180zx",
+              "time": 2.6666666666666665,
+              "value": 3.2464,
+              "mode": "free",
+              "inSlope": -0.4523,
+              "outSlope": -0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr181zd",
+              "time": 3,
+              "value": 3.1685,
+              "mode": "free",
+              "inSlope": 0.0095,
+              "outSlope": 0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr1825y",
+              "time": 3.3333333333333335,
+              "value": 3.252,
+              "mode": "free",
+              "inSlope": 0.4657,
+              "outSlope": 0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr183iu",
+              "time": 3.6666666666666665,
+              "value": 3.448,
+              "mode": "free",
+              "inSlope": 0.6491,
+              "outSlope": 0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr1844e",
+              "time": 4,
+              "value": 3.6416,
+              "mode": "free",
+              "inSlope": 0.4523,
+              "outSlope": 0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr185se",
+              "time": 4.333333333333333,
+              "value": 3.7195,
+              "mode": "free",
+              "inSlope": -0.0095,
+              "outSlope": -0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr186jn",
+              "time": 4.666666666666667,
+              "value": 3.636,
+              "mode": "free",
+              "inSlope": -0.4657,
+              "outSlope": -0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr1872g",
+              "time": 5,
+              "value": 3.44,
+              "mode": "free",
+              "inSlope": -0.6491,
+              "outSlope": -0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr1885o",
+              "time": 5.333333333333333,
+              "value": 3.2464,
+              "mode": "free",
+              "inSlope": -0.4523,
+              "outSlope": -0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr189vr",
+              "time": 5.666666666666667,
+              "value": 3.1685,
+              "mode": "free",
+              "inSlope": 0.0095,
+              "outSlope": 0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18a9d",
+              "time": 6,
+              "value": 3.252,
+              "mode": "free",
+              "inSlope": 0.4657,
+              "outSlope": 0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18b9y",
+              "time": 6.333333333333333,
+              "value": 3.448,
+              "mode": "free",
+              "inSlope": 0.6491,
+              "outSlope": 0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18crb",
+              "time": 6.666666666666667,
+              "value": 3.6416,
+              "mode": "free",
+              "inSlope": 0.4523,
+              "outSlope": 0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18djd",
+              "time": 7,
+              "value": 3.7195,
+              "mode": "free",
+              "inSlope": -0.0095,
+              "outSlope": -0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18e6",
+              "time": 7.333333333333333,
+              "value": 3.636,
+              "mode": "free",
+              "inSlope": -0.4657,
+              "outSlope": -0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18faf",
+              "time": 7.666666666666667,
+              "value": 3.44,
+              "mode": "free",
+              "inSlope": -0.6491,
+              "outSlope": -0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18gq9",
+              "time": 8,
+              "value": 3.2464,
+              "mode": "free",
+              "inSlope": -0.4523,
+              "outSlope": -0.4523,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpkr18hcb",
+              "time": 0,
+              "value": 3.2464,
+              "mode": "free",
+              "inSlope": -0.4523,
+              "outSlope": -0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18i76",
+              "time": 0.3333333333333333,
+              "value": 3.1685,
+              "mode": "free",
+              "inSlope": 0.0095,
+              "outSlope": 0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18j2c",
+              "time": 0.6666666666666666,
+              "value": 3.252,
+              "mode": "free",
+              "inSlope": 0.4657,
+              "outSlope": 0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18kgp",
+              "time": 1,
+              "value": 3.448,
+              "mode": "free",
+              "inSlope": 0.6491,
+              "outSlope": 0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18l11",
+              "time": 1.3333333333333333,
+              "value": 3.6416,
+              "mode": "free",
+              "inSlope": 0.4523,
+              "outSlope": 0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18m7o",
+              "time": 1.6666666666666667,
+              "value": 3.7195,
+              "mode": "free",
+              "inSlope": -0.0095,
+              "outSlope": -0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18n94",
+              "time": 2,
+              "value": 3.636,
+              "mode": "free",
+              "inSlope": -0.4657,
+              "outSlope": -0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18ow6",
+              "time": 2.3333333333333335,
+              "value": 3.44,
+              "mode": "free",
+              "inSlope": -0.6491,
+              "outSlope": -0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18p4i",
+              "time": 2.6666666666666665,
+              "value": 3.2464,
+              "mode": "free",
+              "inSlope": -0.4523,
+              "outSlope": -0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18qeb",
+              "time": 3,
+              "value": 3.1685,
+              "mode": "free",
+              "inSlope": 0.0095,
+              "outSlope": 0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18rgj",
+              "time": 3.3333333333333335,
+              "value": 3.252,
+              "mode": "free",
+              "inSlope": 0.4657,
+              "outSlope": 0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18saj",
+              "time": 3.6666666666666665,
+              "value": 3.448,
+              "mode": "free",
+              "inSlope": 0.6491,
+              "outSlope": 0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18tte",
+              "time": 4,
+              "value": 3.6416,
+              "mode": "free",
+              "inSlope": 0.4523,
+              "outSlope": 0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18uwp",
+              "time": 4.333333333333333,
+              "value": 3.7195,
+              "mode": "free",
+              "inSlope": -0.0095,
+              "outSlope": -0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18vtj",
+              "time": 4.666666666666667,
+              "value": 3.636,
+              "mode": "free",
+              "inSlope": -0.4657,
+              "outSlope": -0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18w1v",
+              "time": 5,
+              "value": 3.44,
+              "mode": "free",
+              "inSlope": -0.6491,
+              "outSlope": -0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18x1e",
+              "time": 5.333333333333333,
+              "value": 3.2464,
+              "mode": "free",
+              "inSlope": -0.4523,
+              "outSlope": -0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18yn",
+              "time": 5.666666666666667,
+              "value": 3.1685,
+              "mode": "free",
+              "inSlope": 0.0095,
+              "outSlope": 0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr18zcg",
+              "time": 6,
+              "value": 3.252,
+              "mode": "free",
+              "inSlope": 0.4657,
+              "outSlope": 0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr1904j",
+              "time": 6.333333333333333,
+              "value": 3.448,
+              "mode": "free",
+              "inSlope": 0.6491,
+              "outSlope": 0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr191nh",
+              "time": 6.666666666666667,
+              "value": 3.6416,
+              "mode": "free",
+              "inSlope": 0.4523,
+              "outSlope": 0.4523,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr192m8",
+              "time": 7,
+              "value": 3.7195,
+              "mode": "free",
+              "inSlope": -0.0095,
+              "outSlope": -0.0095,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr1932j",
+              "time": 7.333333333333333,
+              "value": 3.636,
+              "mode": "free",
+              "inSlope": -0.4657,
+              "outSlope": -0.4657,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr194zz",
+              "time": 7.666666666666667,
+              "value": 3.44,
+              "mode": "free",
+              "inSlope": -0.6491,
+              "outSlope": -0.6491,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr195h6",
+              "time": 8,
+              "value": 3.2464,
+              "mode": "free",
+              "inSlope": -0.4523,
+              "outSlope": -0.4523,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpkr196lh",
+              "time": 0,
+              "value": 0,
+              "mode": "free",
+              "inSlope": -9.4248,
+              "outSlope": -9.4248,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr1976o",
+              "time": 1,
+              "value": -8.4853,
+              "mode": "free",
+              "inSlope": -6.6643,
+              "outSlope": -6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr198bs",
+              "time": 2,
+              "value": -12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr1994p",
+              "time": 3,
+              "value": -8.4853,
+              "mode": "free",
+              "inSlope": 6.6643,
+              "outSlope": 6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr19at2",
+              "time": 4,
+              "value": 0,
+              "mode": "free",
+              "inSlope": 9.4248,
+              "outSlope": 9.4248,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr19b9t",
+              "time": 5,
+              "value": 8.4853,
+              "mode": "free",
+              "inSlope": 6.6643,
+              "outSlope": 6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr19cgy",
+              "time": 6,
+              "value": 12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr19deu",
+              "time": 7,
+              "value": 8.4853,
+              "mode": "free",
+              "inSlope": -6.6643,
+              "outSlope": -6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkr19e35",
+              "time": 8,
+              "value": 0,
+              "mode": "free",
+              "inSlope": -9.4248,
+              "outSlope": -9.4248,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.18
+      }
+    },
+    {
+      "id": "cb10458c-9514-4c22-8eb6-6fa287e9a3f2",
+      "name": "Emperor Gold Body Shroud",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3.1,
+        0
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "character",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "aff60949-6125-4b28-afe6-b67d55b62294",
+      "name": "Core | 24-Ray Imperial Starburst",
+      "assetId": "rays",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        9.2,
+        9.2
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.62,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "cb10458c-9514-4c22-8eb6-6fa287e9a3f2",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpkt19wfx",
+              "time": 0,
+              "value": 0,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpkt19xij",
+              "time": 8,
+              "value": 360,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.04
+      }
+    },
+    {
+      "id": "8a783df8-cac4-4825-a4e6-e2c4f767ebf6",
+      "name": "Shroud | Volumetric Cloud A",
+      "assetId": "mA",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        4.1,
+        4.1
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.58,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "cb10458c-9514-4c22-8eb6-6fa287e9a3f2",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 2.3,
+        "lifetime": 1.95,
+        "speed": 0.9,
+        "spread": 130,
+        "radius": 1.52,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": 18,
+        "sizeEnd": 1.54,
+        "seed": 1401,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "7bc5ccbf-8ada-4722-9769-6d159aa67f14",
+      "name": "Shroud | Volumetric Cloud B",
+      "assetId": "mB",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.95,
+        3.95
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.52,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "cb10458c-9514-4c22-8eb6-6fa287e9a3f2",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 2.116,
+        "lifetime": 2.0475,
+        "speed": 0.9,
+        "spread": 135,
+        "radius": 1.6416000000000002,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": -16,
+        "sizeEnd": 1.6016000000000001,
+        "seed": 1418,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "d70382b7-7877-406d-ab12-65fa55907855",
+      "name": "Shroud | Molten Honey Cloud",
+      "assetId": "mC",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.85,
+        3.85
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.4,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "cb10458c-9514-4c22-8eb6-6fa287e9a3f2",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 1.7,
+        "lifetime": 2.1,
+        "speed": 0.82,
+        "spread": 140,
+        "radius": 1.58,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": -16,
+        "sizeEnd": 1.5,
+        "seed": 1411,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "39ee935e-6679-4e39-a626-8d9e8763f8cc",
+      "name": "Shroud | Imperial White-Gold Fog",
+      "assetId": "mWhite",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.75,
+        3.75
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#fff4cc",
+      "opacity": 0.3,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "cb10458c-9514-4c22-8eb6-6fa287e9a3f2",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 1.5,
+        "lifetime": 2,
+        "speed": 0.8,
+        "spread": 145,
+        "radius": 1.56,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": 14,
+        "sizeEnd": 1.48,
+        "seed": 1421,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "9cc104ab-0326-407f-b922-393e22f5c1e4",
+      "name": "Emperor Orbital Ribbons",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "world",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "2c3e9c79-1c71-402b-9c34-d694b1462954",
+      "name": "Orbit | Dragon Silk Energy Trail",
+      "assetId": "bSilk",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3.3,
+        0
+      ],
+      "size": [
+        1,
+        1.65
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.84,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "9cc104ab-0326-407f-b922-393e22f5c1e4",
+      "follow": "world",
+      "tracks": [],
+      "kind": "ribbon",
+      "ribbon": {
+        "plane": "upright",
+        "radius": 4.8,
+        "tilt": 14,
+        "arc": 320,
+        "speed": 45,
+        "phase": 0,
+        "scroll": 1.5,
+        "taper": true
+      }
+    },
+    {
+      "id": "03889953-8506-442f-87cd-c3f6fed04cd6",
+      "name": "Orbit | Sovereign Flame Current",
+      "assetId": "bFlame",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3.8,
+        0
+      ],
+      "size": [
+        1,
+        1.45
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.76,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "9cc104ab-0326-407f-b922-393e22f5c1e4",
+      "follow": "world",
+      "tracks": [],
+      "kind": "ribbon",
+      "ribbon": {
+        "plane": "upright",
+        "radius": 5.6,
+        "tilt": -18,
+        "arc": 295,
+        "speed": -45,
+        "phase": 120,
+        "scroll": -1.5,
+        "taper": true
+      }
+    },
+    {
+      "id": "d0de9692-b26c-4433-b462-d99cc8878204",
+      "name": "Orbit | Imperial Stardust Current",
+      "assetId": "bDust",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        4.3,
+        0
+      ],
+      "size": [
+        1,
+        1.3
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.72,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "9cc104ab-0326-407f-b922-393e22f5c1e4",
+      "follow": "world",
+      "tracks": [],
+      "kind": "ribbon",
+      "ribbon": {
+        "plane": "upright",
+        "radius": 6.3,
+        "tilt": 26,
+        "arc": 260,
+        "speed": 45,
+        "phase": 240,
+        "scroll": 1.5,
+        "taper": true
+      }
+    }
+  ]
+}

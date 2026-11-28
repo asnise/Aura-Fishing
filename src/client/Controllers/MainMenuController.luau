@@ -6,7 +6,6 @@
 -- the tile shows that feature's Notice; flip Enabled when the system exists and add its action here.
 -- Red dots: Auras = enough gems to roll, Bag = new items or full. Badge: Rebirth "Lv.N" until unlocked.
 
-local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
@@ -17,6 +16,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Registry = require(Shared.Registry)
 local Inventory = require(Shared.Inventory)
 local Rebirth = require(Shared.Rebirth)
+local GameClock = require(Shared.GameClock)
 local DailyLogin = require(Shared.DailyLogin)
 local Remotes = require(Shared.Remotes)
 
@@ -138,24 +138,12 @@ local function featureNotice(id: string)
 	HUD.Notify(text, T.SubText)
 end
 
-local function phaseFor(clock: number): string
-	if clock >= 5 and clock < 7.5 then
-		return "Dawn"
-	elseif clock >= 7.5 and clock < 17.5 then
-		return "Day"
-	elseif clock >= 17.5 and clock < 20 then
-		return "Dusk"
-	end
-	return "Night"
-end
-
 local function refreshClock()
 	if not gui then
 		return
 	end
-	local c = Lighting.ClockTime
-	refs.Clock.Text = string.format("%02d:%02d", math.floor(c) % 24, math.floor((c % 1) * 60))
-	local now = phaseFor(c)
+	refs.Clock.Text = GameClock.Format()
+	local now = GameClock.Phase()
 	for _, holder in refs.DayPhase:GetChildren() do
 		if holder:IsA("Frame") then
 			local current = holder.Name == now
@@ -290,7 +278,7 @@ local function ensure()
 			end
 		end
 	end)
-	Lighting:GetPropertyChangedSignal("ClockTime"):Connect(refreshClock)
+	GameClock.MinuteChanged:Connect(refreshClock)
 end
 
 function MainMenuController.IsOpen(): boolean

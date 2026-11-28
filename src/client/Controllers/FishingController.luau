@@ -445,6 +445,9 @@ local function releaseCast()
 end
 
 local function startCharge(input: InputObject)
+	if HUD.CatchLocked() then
+		return -- the catch card was just shown: this tap must not skip it (or cast) yet
+	end
 	HUD.HideCatch()
 	charging = true
 	chargeStart = os.clock()
@@ -616,6 +619,7 @@ function FishingController.Init()
 			HUD.SetStatus(nil)
 			HUD.SetCastButton("CAST")
 			HUD.SetAuto(false)
+			HUD.SetAutoCycle(nil)
 		elseif newPhase == "Waiting" then
 			HUD.SetStatus(`Waiting... ({info and info.Depth or 0}m)`, T.SubText)
 			HUD.SetCastButton("REEL IN", T.PanelLight)
@@ -631,6 +635,7 @@ function FishingController.Init()
 			HUD.SetStatus("Auto fishing...", T.Good)
 			HUD.SetCastButton("AUTO", T.PanelLight)
 			HUD.SetAuto(true)
+			HUD.SetAutoCycle(info) -- { Cycle, StartedAt } each cycle (nil on the first message)
 		end
 	end)
 

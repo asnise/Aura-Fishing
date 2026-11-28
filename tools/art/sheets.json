@@ -837,6 +837,50 @@
           "a big gold-trimmed wooden treasure chest with a lavender gem on the lid, slightly open with a warm glow and two sparkles"
         ]
       ]
+    },
+    {
+      "id": "20_shop_packs_big",
+      "title": "[P2] Big-spender store art (gem tiers XL/Mega/Ultra, daily boost, Whale Pack; cells 6-9 spare for coin packs)",
+      "folder": "ui/shop",
+      "note": "Store product pictures, richer than sheet 12 and 19. Bigger tiers look visibly bigger, shinier and glow more, same camera angle. Gems are always faceted lavender, coins are gold fish coins.",
+      "items": [
+        [
+          "gems_xl",
+          "a big heap of faceted lavender gems on a small cream velvet cushion with a soft glow"
+        ],
+        [
+          "gems_mega",
+          "an open wooden treasure chest with gold trim overflowing with faceted lavender gems, gems spilling over the front, strong soft glow and two sparkles"
+        ],
+        [
+          "gems_ultra",
+          "a towering mountain of faceted lavender gems with a small gold crown on the top, radiant soft glow rays and several sparkles"
+        ],
+        [
+          "boost_daily",
+          "a shiny gold fish coin and a lustrous pink-lavender pearl side by side with a warm gold lightning bolt and a mint lightning bolt in front, a small cream hourglass behind them"
+        ],
+        [
+          "pack_whale",
+          "a chubby friendly gold and sky-blue whale carrying a gold-trimmed treasure chest on its back, lavender gems and pearls floating around it, glowing slightly"
+        ],
+        [
+          "coins_xl",
+          "a big wooden crate overflowing with shiny gold fish coins on a cream cushion, soft glow"
+        ],
+        [
+          "coins_mega",
+          "a gold-trimmed treasure chest overflowing with shiny gold fish coins, coins spilling over the front, strong soft glow"
+        ],
+        [
+          "coins_ultra",
+          "a towering mountain of shiny gold fish coins with a small gold crown on top, radiant soft glow rays and sparkles"
+        ],
+        [
+          "boost_weekly",
+          "a cream calendar page with a gold star and a warm gold lightning bolt, with a shiny gold fish coin and a lustrous pink-lavender pearl in front"
+        ]
+      ]
     }
   ]
 }

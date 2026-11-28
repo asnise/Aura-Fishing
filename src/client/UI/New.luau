@@ -1141,7 +1141,10 @@ function New.FitToScreen(obj: GuiObject, margin: number?): UIScale
 		end
 		busy = true
 		target = t
-		scale.Scale = target
+		-- no write for sub-0.3% changes: rounding of AbsoluteSize at two scales would otherwise ping-pong forever
+		if math.abs(scale.Scale - t) > 0.003 then
+			scale.Scale = t
+		end
 		busy = false
 	end
 	local popTween: Tween? = nil

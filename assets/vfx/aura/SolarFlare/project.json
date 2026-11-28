@@ -1,0 +1,1333 @@
+{
+  "version": 1,
+  "name": "Solar Flare",
+  "duration": 6,
+  "loop": true,
+  "scene": {
+    "background": "#0b1422",
+    "glow": "#522a09",
+    "grid": true,
+    "mannequin": true,
+    "characterYaw": 0,
+    "camera": {
+      "yaw": 0.35,
+      "pitch": 0.25,
+      "zoom": 0.54
+    },
+    "light": {
+      "enabled": true,
+      "color": "#ffbd3d",
+      "brightness": 2.2,
+      "range": 18
+    }
+  },
+  "assets": [
+    {
+      "id": "mA",
+      "name": "v2_05_R1C1.png",
+      "path": "textures/v2_05_R1C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "mB",
+      "name": "v2_05_R1C2.png",
+      "path": "textures/v2_05_R1C2.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "mC",
+      "name": "v2_05_R2C1.png",
+      "path": "textures/v2_05_R2C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "rays",
+      "name": "v2_05_R2C2.png",
+      "path": "textures/v2_05_R2C2.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "ring",
+      "name": "v2_05_R2C3.png",
+      "path": "textures/v2_05_R2C3.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "feather",
+      "name": "v2_00_R2C1.png",
+      "path": "textures/v2_00_R2C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "halo",
+      "name": "17_solar_gothic_halo.png",
+      "path": "textures/17_solar_gothic_halo.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "beamIn",
+      "name": "20_solar_beam_inner.png",
+      "path": "textures/20_solar_beam_inner.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "beamOut",
+      "name": "21_solar_beam_outer.png",
+      "path": "textures/21_solar_beam_outer.png",
+      "matte": "rgba"
+    }
+  ],
+  "layers": [
+    {
+      "id": "6be627e5-6ae3-4a04-b29c-728d4706ab74",
+      "name": "Solar Sun Back Halo",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3.9,
+        -1.6
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "character",
+      "tracks": [
+        {
+          "property": "position.y",
+          "keys": [
+            {
+              "id": "mwxkkpi32fan",
+              "time": 0,
+              "value": 3.9,
+              "mode": "free",
+              "inSlope": 0.2513,
+              "outSlope": 0.2513,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi32g5t",
+              "time": 0.375,
+              "value": 3.9849,
+              "mode": "free",
+              "inSlope": 0.1777,
+              "outSlope": 0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi32h3a",
+              "time": 0.75,
+              "value": 4.02,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi42i3o",
+              "time": 1.125,
+              "value": 3.9849,
+              "mode": "free",
+              "inSlope": -0.1777,
+              "outSlope": -0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi42jza",
+              "time": 1.5,
+              "value": 3.9,
+              "mode": "free",
+              "inSlope": -0.2513,
+              "outSlope": -0.2513,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi42k8q",
+              "time": 1.875,
+              "value": 3.8151,
+              "mode": "free",
+              "inSlope": -0.1777,
+              "outSlope": -0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi42lmw",
+              "time": 2.25,
+              "value": 3.78,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi42mhh",
+              "time": 2.625,
+              "value": 3.8151,
+              "mode": "free",
+              "inSlope": 0.1777,
+              "outSlope": 0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi42nux",
+              "time": 3,
+              "value": 3.9,
+              "mode": "free",
+              "inSlope": 0.2513,
+              "outSlope": 0.2513,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi42oi5",
+              "time": 3.375,
+              "value": 3.9849,
+              "mode": "free",
+              "inSlope": 0.1777,
+              "outSlope": 0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi42pps",
+              "time": 3.75,
+              "value": 4.02,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi42qlc",
+              "time": 4.125,
+              "value": 3.9849,
+              "mode": "free",
+              "inSlope": -0.1777,
+              "outSlope": -0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi42rm4",
+              "time": 4.5,
+              "value": 3.9,
+              "mode": "free",
+              "inSlope": -0.2513,
+              "outSlope": -0.2513,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi42s2z",
+              "time": 4.875,
+              "value": 3.8151,
+              "mode": "free",
+              "inSlope": -0.1777,
+              "outSlope": -0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi42th6",
+              "time": 5.25,
+              "value": 3.78,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi42u2c",
+              "time": 5.625,
+              "value": 3.8151,
+              "mode": "free",
+              "inSlope": 0.1777,
+              "outSlope": 0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi42vv7",
+              "time": 6,
+              "value": 3.9,
+              "mode": "free",
+              "inSlope": 0.2513,
+              "outSlope": 0.2513,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "0ef29e09-d0f8-44c0-8389-cdc1098bbdf0",
+      "name": "Back | Solar Outer Feather",
+      "assetId": "feather",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        9.6,
+        9.6
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffbe40",
+      "opacity": 0.3,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "6be627e5-6ae3-4a04-b29c-728d4706ab74",
+      "follow": "world",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": -0.2
+      }
+    },
+    {
+      "id": "916bf3cc-9e59-45a9-bf00-a78fc880c417",
+      "name": "Back | Solar Ring Backing",
+      "assetId": "ring",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        8.4,
+        8.4
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.42,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "6be627e5-6ae3-4a04-b29c-728d4706ab74",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpi31f3m",
+              "time": 0,
+              "value": 0,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi31gfk",
+              "time": 6,
+              "value": -360,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": -0.1
+      }
+    },
+    {
+      "id": "29b26e70-7722-46dc-8ea5-8e35a19ec977",
+      "name": "Back | Imperial Sunburst Halo",
+      "assetId": "halo",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        7.8,
+        7.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.88,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "6be627e5-6ae3-4a04-b29c-728d4706ab74",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpi31hm2",
+              "time": 0,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": 0.6535,
+              "outSlope": 0.6535,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi31iqz",
+              "time": 0.375,
+              "value": 8.0206,
+              "mode": "free",
+              "inSlope": 0.4621,
+              "outSlope": 0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi31jkm",
+              "time": 0.75,
+              "value": 8.112,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi31k3o",
+              "time": 1.125,
+              "value": 8.0206,
+              "mode": "free",
+              "inSlope": -0.4621,
+              "outSlope": -0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi31l5i",
+              "time": 1.5,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": -0.6535,
+              "outSlope": -0.6535,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi31mph",
+              "time": 1.875,
+              "value": 7.5794,
+              "mode": "free",
+              "inSlope": -0.4621,
+              "outSlope": -0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi31n9z",
+              "time": 2.25,
+              "value": 7.488,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi31o16",
+              "time": 2.625,
+              "value": 7.5794,
+              "mode": "free",
+              "inSlope": 0.4621,
+              "outSlope": 0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi31pj7",
+              "time": 3,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": 0.6535,
+              "outSlope": 0.6535,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi31q4e",
+              "time": 3.375,
+              "value": 8.0206,
+              "mode": "free",
+              "inSlope": 0.4621,
+              "outSlope": 0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi31r6n",
+              "time": 3.75,
+              "value": 8.112,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi31sil",
+              "time": 4.125,
+              "value": 8.0206,
+              "mode": "free",
+              "inSlope": -0.4621,
+              "outSlope": -0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi31t6d",
+              "time": 4.5,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": -0.6535,
+              "outSlope": -0.6535,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi31uf5",
+              "time": 4.875,
+              "value": 7.5794,
+              "mode": "free",
+              "inSlope": -0.4621,
+              "outSlope": -0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi31v1u",
+              "time": 5.25,
+              "value": 7.488,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi31wp9",
+              "time": 5.625,
+              "value": 7.5794,
+              "mode": "free",
+              "inSlope": 0.4621,
+              "outSlope": 0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi31xh7",
+              "time": 6,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": 0.6535,
+              "outSlope": 0.6535,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpi31y39",
+              "time": 0,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": 0.6535,
+              "outSlope": 0.6535,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi31zwg",
+              "time": 0.375,
+              "value": 8.0206,
+              "mode": "free",
+              "inSlope": 0.4621,
+              "outSlope": 0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi320sx",
+              "time": 0.75,
+              "value": 8.112,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi321aw",
+              "time": 1.125,
+              "value": 8.0206,
+              "mode": "free",
+              "inSlope": -0.4621,
+              "outSlope": -0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi322ks",
+              "time": 1.5,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": -0.6535,
+              "outSlope": -0.6535,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi323g",
+              "time": 1.875,
+              "value": 7.5794,
+              "mode": "free",
+              "inSlope": -0.4621,
+              "outSlope": -0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi324ou",
+              "time": 2.25,
+              "value": 7.488,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi325zb",
+              "time": 2.625,
+              "value": 7.5794,
+              "mode": "free",
+              "inSlope": 0.4621,
+              "outSlope": 0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi326r0",
+              "time": 3,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": 0.6535,
+              "outSlope": 0.6535,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi327ul",
+              "time": 3.375,
+              "value": 8.0206,
+              "mode": "free",
+              "inSlope": 0.4621,
+              "outSlope": 0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi328yx",
+              "time": 3.75,
+              "value": 8.112,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi329i0",
+              "time": 4.125,
+              "value": 8.0206,
+              "mode": "free",
+              "inSlope": -0.4621,
+              "outSlope": -0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi32aes",
+              "time": 4.5,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": -0.6535,
+              "outSlope": -0.6535,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi32b4s",
+              "time": 4.875,
+              "value": 7.5794,
+              "mode": "free",
+              "inSlope": -0.4621,
+              "outSlope": -0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi32cs6",
+              "time": 5.25,
+              "value": 7.488,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi32d34",
+              "time": 5.625,
+              "value": 7.5794,
+              "mode": "free",
+              "inSlope": 0.4621,
+              "outSlope": 0.4621,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi32en1",
+              "time": 6,
+              "value": 7.8,
+              "mode": "free",
+              "inSlope": 0.6535,
+              "outSlope": 0.6535,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "character",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "a443685e-70c7-45d7-8182-137361991763",
+      "name": "Solar Body Shroud",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3,
+        0
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "character",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "a37e6a69-ebf8-4582-ac48-959be139cc2a",
+      "name": "Core | 16-Ray Golden Sunbeams",
+      "assetId": "rays",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        8,
+        8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.56,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "a443685e-70c7-45d7-8182-137361991763",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpi42wd2",
+              "time": 0,
+              "value": 0,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpi42x12",
+              "time": 6,
+              "value": 360,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.04
+      }
+    },
+    {
+      "id": "b84c6513-1520-4a33-9c6d-e9b594b4327f",
+      "name": "Shroud | Volumetric Cloud A",
+      "assetId": "mA",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.75,
+        3.75
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.55,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "a443685e-70c7-45d7-8182-137361991763",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 2.5,
+        "lifetime": 1.85,
+        "speed": 0.85,
+        "spread": 130,
+        "radius": 1.44,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": 18,
+        "sizeEnd": 1.44,
+        "seed": 801,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "c3bdc769-8788-4831-a0b7-56ac7e4a6062",
+      "name": "Shroud | Volumetric Cloud B",
+      "assetId": "mB",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.6,
+        3.6
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.48,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "a443685e-70c7-45d7-8182-137361991763",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 2.3000000000000003,
+        "lifetime": 1.9425000000000001,
+        "speed": 0.85,
+        "spread": 135,
+        "radius": 1.5552000000000001,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": -16,
+        "sizeEnd": 1.4976,
+        "seed": 818,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "80a1deca-2aff-4ab8-9d34-22195c72c052",
+      "name": "Shroud | Outer Solar Haze",
+      "assetId": "mC",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.9,
+        3.9
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.38,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "a443685e-70c7-45d7-8182-137361991763",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 1.8,
+        "lifetime": 2,
+        "speed": 0.78,
+        "spread": 140,
+        "radius": 1.56,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": 12,
+        "sizeEnd": 1.46,
+        "seed": 811,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "e81e80c4-d677-4dc5-9ced-ed9228b6a8f9",
+      "name": "Solar Orbital Ribbons",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "world",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "d04ec4cc-6854-447b-9047-010a2372e985",
+      "name": "Orbit | Inner Solar Flame Silk",
+      "assetId": "beamIn",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3.3,
+        0
+      ],
+      "size": [
+        1,
+        1.45
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.8,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "e81e80c4-d677-4dc5-9ced-ed9228b6a8f9",
+      "follow": "world",
+      "tracks": [],
+      "kind": "ribbon",
+      "ribbon": {
+        "plane": "upright",
+        "radius": 4.2,
+        "tilt": 16,
+        "arc": 300,
+        "speed": 60,
+        "phase": 0,
+        "scroll": 2,
+        "taper": true
+      }
+    },
+    {
+      "id": "76ff1726-caf5-4f3c-915b-b8800fac25bf",
+      "name": "Orbit | Outer Corona Stream",
+      "assetId": "beamOut",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3.6,
+        0
+      ],
+      "size": [
+        1,
+        1.25
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.7,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "e81e80c4-d677-4dc5-9ced-ed9228b6a8f9",
+      "follow": "world",
+      "tracks": [],
+      "kind": "ribbon",
+      "ribbon": {
+        "plane": "upright",
+        "radius": 4.9,
+        "tilt": -18,
+        "arc": 270,
+        "speed": -60,
+        "phase": 160,
+        "scroll": -1.5,
+        "taper": true
+      }
+    }
+  ]
+}

@@ -317,7 +317,6 @@ function Screen.Build(): ScreenGui
 			Parent = holder,
 		})
 	end
-	New.Image({ Name = "Weather", Key = "icon_sun", Fallback = T.Gold, Position = UDim2.fromOffset(278, 26), Size = UDim2.fromOffset(66, 66), ZIndex = 3, Parent = header })
 	local wave = New.Image({
 		Name = "Wave",
 		Key = "shape_wave_edge",

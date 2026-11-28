@@ -28,6 +28,8 @@ local EVENTS = {
 	"ReelResult", -- (token, success, perfect)
 	"CancelFishing", -- ()
 	"SetAuto", -- (enabled)
+	"ShowOff", -- (kind, key) show / stop showing an item to nearby players; kind = Rod|Line|Fish|Treasure (key = UUID) or Bait|Bag|Aura|Species (key = id)
+	"MenuOpen", -- (isOpen) this client has a menu open -> server sets Player attribute MenuOpen (MenuPresenceService)
 	"BagSeen", -- ({newToken}) acknowledges the displayed or clicked bag items
 	"PromptPass", -- (passKey) open the Roblox buy dialog for a Game Pass (Config/Products.Passes)
 	"PromptProduct", -- (productKey) open the Roblox buy dialog for a Developer Product

@@ -32,3 +32,20 @@ test('layer defaults round-trip across all supported layer kinds', () => {
   assert.equal(new Set(project.layers.map(layer => layer.id)).size, 3);
   assert.deepEqual(parseProject(JSON.parse(JSON.stringify(project))), project);
 });
+
+test('sprite supports character plane and 3D plane tilt', () => {
+  const project = parseProject({
+    version: 1,
+    name: 'Character Plane',
+    assets: [{ id: 'sigil', name: 'Sigil', path: 'sigil.png', matte: 'rgba' }],
+    layers: [{
+      id: 'sky-seal',
+      name: 'Sky Seal',
+      kind: 'sprite',
+      assetId: 'sigil',
+      sprite: { plane: 'character', tilt: 18, spin: 45, scaleStart: 1, scaleEnd: 1, depthBias: 0 },
+    }],
+  });
+  assert.equal(project.layers[0].sprite.plane, 'character');
+  assert.equal(project.layers[0].sprite.tilt, 18);
+});

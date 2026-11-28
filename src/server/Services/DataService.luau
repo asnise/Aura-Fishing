@@ -69,7 +69,7 @@ local function buildTemplate()
 		NextUid = 1,
 		Pearls = 0, -- Aquarium currency (float; UI floors it)
 		Boosts = {}, -- [boostId] = os.time() it ends (GameConfig.Boosts, Shared/Boosts)
-		Quests = { Day = -1, List = {}, Unclaimed = false }, -- daily quests (QuestService, Shared/Quests)
+		Quests = { Day = -1, List = {}, Milestones = {}, Unclaimed = false }, -- daily quests (QuestService, Shared/Quests)
 		DailyLogin = { Streak = 0, LastClaimDay = -1, Day = 1 }, -- 7-day daily login calendar
 		Mastery = {}, -- [trackId] = level (Config/Mastery); kept through Rebirth
 		Aquarium = { Slots = GameConfig.Aquarium.StartSlots, Fish = {} }, -- Fish = bag fish items (same record, UUID kept)

@@ -9,6 +9,7 @@ export type FileState = {
 };
 
 export type Sample = { id: string; name: string };
+export type RecentEntry = { path: string; name: string; modified: number | null; exists: boolean };
 
 export class ApiError extends Error {
   constructor(readonly status: number, message: string) {

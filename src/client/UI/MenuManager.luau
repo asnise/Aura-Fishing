@@ -52,6 +52,30 @@ local blockThisTurn = false
 local openedAt: { [string]: number } = {} -- WillOpen time: a screen enables its gui just AFTER WillOpen
 local GUI_GRACE = 0.6 -- seconds a freshly opened screen keeps the backdrop even while its gui is still hidden
 
+-- Debug log (find out why the black backdrop vanishes): every open / close / prune / backdrop change is kept in a ring
+-- buffer and printed live in Studio or when Player attribute MenuDebug = true. MenuManager.DumpLog() returns the buffer.
+local LOG_MAX = 300
+local logLines: { string } = {}
+local startClock = os.clock()
+local function debugOn(): boolean
+	local player = game:GetService("Players").LocalPlayer
+	return game:GetService("RunService"):IsStudio() or (player ~= nil and player:GetAttribute("MenuDebug") == true)
+end
+local function dlog(message: string)
+	local line = string.format("[%7.2f] %s", os.clock() - startClock, message)
+	table.insert(logLines, line)
+	if #logLines > LOG_MAX then
+		table.remove(logLines, 1)
+	end
+	if debugOn() then
+		print("[MenuDebug] " .. line)
+	end
+end
+function MenuManager.DumpLog(count: number?): string
+	local from = math.max(1, #logLines - (count or LOG_MAX) + 1)
+	return table.concat(logLines, "\n", from, #logLines)
+end
+
 local function coverInputTurn()
 	if blockThisTurn then
 		return
@@ -74,8 +98,11 @@ end
 local function prune()
 	for i = #opened, 1, -1 do
 		local d = defs[opened[i]]
-		if d and d.IsOpen and not d.IsOpen() then
+		-- a screen enables its gui just AFTER WillOpen, so a fresh one is not "closed" yet
+		local age = os.clock() - (openedAt[opened[i]] or 0)
+		if d and d.IsOpen and not d.IsOpen() and age >= GUI_GRACE then
 			local name = table.remove(opened, i) :: string
+			dlog(`prune removed "{name}" (IsOpen=false, age {string.format("%.2f", age)}s)\n{debug.traceback("", 2)}`)
 			coverInputTurn()
 			MenuManager.Changed:Fire(name, false)
 		end
@@ -85,9 +112,42 @@ end
 -- Full-screen black backdrop behind every full menu (Main / Hub layers). It ignores the top bar and the device
 -- safe area, so it always covers the whole screen. Sits just under the lowest open menu.
 local backdrop: ScreenGui? = nil
+local settingBackdrop = false -- true while updateBackdrop itself flips Enabled, so other writers can be spotted
 local recheckRunning = false
+
+-- Blurs the 3D world behind full menus (BlurEffect never touches GUI, so menus and the HUD stay sharp).
+local BLUR_SIZE = 16
+local blur: BlurEffect? = nil
+local function setBlur(on: boolean)
+	if not blur then
+		if not on then
+			return
+		end
+		local effect = Instance.new("BlurEffect")
+		effect.Name = "MenuBackdropBlur"
+		effect.Size = 0
+		effect.Parent = game:GetService("Lighting")
+		blur = effect
+	end
+	game:GetService("TweenService"):Create(blur :: BlurEffect, TweenInfo.new(0.2), { Size = if on then BLUR_SIZE else 0 }):Play()
+end
+
+-- Is this open screen really hidden? An unknown gui (Gui() gave nil, or is not a ScreenGui) must not count as hidden
+-- while the screen says it is open, or the backdrop vanishes under a menu that is still on screen.
+local function screenHidden(d: Def, gui: Instance?): boolean
+	if gui and gui:IsA("ScreenGui") then
+		return not gui.Enabled
+	elseif gui and gui:IsA("GuiObject") then
+		return not gui.Visible
+	elseif d.IsOpen then
+		return not d.IsOpen()
+	end
+	return false
+end
+local lastBackdropState = ""
 local function updateBackdrop()
 	local low: number? = nil
+	local notes = {}
 	for _, name in opened do
 		local d = defs[name]
 		if d and (d.Layer == "Main" or d.Layer == "Hub") then
@@ -95,7 +155,8 @@ local function updateBackdrop()
 			-- a menu whose gui is already hidden must not keep the backdrop up (but one that is just opening may
 			-- not have enabled its gui yet: without the grace the backdrop flashed off and on, or never showed)
 			local fresh = os.clock() - (openedAt[name] or 0) < GUI_GRACE
-			local hidden = if gui then gui:IsA("ScreenGui") and not gui.Enabled else d.Gui ~= nil -- Gui() gave nil: nothing on screen
+			local hidden = screenHidden(d, gui)
+			table.insert(notes, `{name}:{if fresh then "fresh" elseif hidden then "hidden" else "shown"}`)
 			if fresh or not hidden then
 				local order = if gui and gui:IsA("ScreenGui") then gui.DisplayOrder else (if d.Layer == "Hub" then 20 else 10)
 				low = if low then math.min(low, order) else order
@@ -104,7 +165,15 @@ local function updateBackdrop()
 	end
 	if not low then
 		if backdrop then
+			settingBackdrop = true
 			backdrop.Enabled = false
+			settingBackdrop = false
+		end
+		setBlur(false)
+		local state = "off opened=[" .. table.concat(opened, ",") .. "] " .. table.concat(notes, " ")
+		if state ~= lastBackdropState then
+			lastBackdropState = state
+			dlog("backdrop " .. state)
 		end
 		return
 	end
@@ -131,10 +200,32 @@ local function updateBackdrop()
 		f.Parent = g
 		g.Parent = pg
 		backdrop = g
+		dlog("backdrop created")
+		-- anyone but updateBackdrop turning it off / moving / destroying it is the bug we are hunting
+		g:GetPropertyChangedSignal("Enabled"):Connect(function()
+			if not settingBackdrop then
+				warn("[MenuManager] backdrop Enabled changed outside updateBackdrop -> " .. tostring(g.Enabled) .. "\n" .. debug.traceback())
+				dlog("backdrop Enabled changed EXTERNALLY -> " .. tostring(g.Enabled))
+			end
+		end)
+		g.AncestryChanged:Connect(function(_, parent)
+			dlog("backdrop ancestry changed, parent = " .. tostring(parent))
+			if parent == nil then
+				backdrop = nil
+			end
+		end)
 	end
 	local bd = backdrop :: ScreenGui
 	bd.DisplayOrder = math.max(1, low - 1)
+	settingBackdrop = true
 	bd.Enabled = true
+	settingBackdrop = false
+	local state = `on order={bd.DisplayOrder} opened=[{table.concat(opened, ",")}] {table.concat(notes, " ")}`
+	if state ~= lastBackdropState then
+		lastBackdropState = state
+		dlog("backdrop " .. state)
+	end
+	setBlur(true)
 	-- Self-heal: events alone left the backdrop stuck on when a menu failed to show or hid itself silently,
 	-- so re-check twice a second until the backdrop turns itself off.
 	if not recheckRunning then
@@ -219,6 +310,7 @@ function MenuManager.WillOpen(name: string)
 	end
 	coverInputTurn()
 	prune()
+	dlog(`WillOpen "{name}" ({d.Layer}) opened=[{table.concat(opened, ",")}]`)
 	if indexOf(name) then
 		if d.Layer == "Main" then
 			-- already open: bring it to the top of the stack
@@ -265,6 +357,7 @@ function MenuManager.Closed(name: string)
 	if not i then
 		return
 	end
+	dlog(`Closed "{name}"\n{debug.traceback("", 2)}`)
 	coverInputTurn()
 	table.remove(opened, i)
 	if layerOf(name) == "Main" then

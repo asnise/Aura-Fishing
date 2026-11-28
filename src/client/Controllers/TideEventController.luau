@@ -22,6 +22,7 @@ local Baked = require(script.Parent.Parent.UI.Baked)
 local MenuManager = require(script.Parent.Parent.UI.MenuManager)
 local TideScreen = require(script.Parent.Parent.UI.Screens.TideEvent)
 local HUD = require(script.Parent.HUDController)
+local NagaTideVFX = require(script.Parent.NagaTideVFX)
 
 local T = New.Theme
 
@@ -140,6 +141,7 @@ function TideEventController.Init()
 	bind()
 	Remotes.Event("TideEvent").OnClientEvent:Connect(function(s)
 		state = s
+		NagaTideVFX.SetState(s)
 		tick()
 	end)
 	MenuManager.Changed:Connect(tick)

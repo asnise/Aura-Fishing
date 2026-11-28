@@ -1,0 +1,598 @@
+{
+  "version": 1,
+  "name": "Storm Current",
+  "duration": 6,
+  "loop": true,
+  "scene": {
+    "background": "#0b1422",
+    "glow": "#1a3652",
+    "grid": true,
+    "mannequin": true,
+    "characterYaw": 0,
+    "camera": {
+      "yaw": 0.35,
+      "pitch": 0.25,
+      "zoom": 0.54
+    },
+    "light": {
+      "enabled": true,
+      "color": "#649ed8",
+      "brightness": 2.2,
+      "range": 18
+    }
+  },
+  "assets": [
+    {
+      "id": "mA",
+      "name": "v2_03_R2C1.png",
+      "path": "textures/v2_03_R2C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "mB",
+      "name": "v2_03_R2C2.png",
+      "path": "textures/v2_03_R2C2.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "rays",
+      "name": "v2_03_R3C2.png",
+      "path": "textures/v2_03_R3C2.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "ring",
+      "name": "v2_03_R3C3.png",
+      "path": "textures/v2_03_R3C3.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "beamIn",
+      "name": "16_storm_beam_inner.png",
+      "path": "textures/16_storm_beam_inner.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "beamOut",
+      "name": "17_storm_beam_outer.png",
+      "path": "textures/17_storm_beam_outer.png",
+      "matte": "rgba"
+    }
+  ],
+  "layers": [
+    {
+      "id": "256b6f37-f697-4205-a1f7-8cebbe2cba46",
+      "name": "Storm Body Shroud",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3,
+        0
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "character",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "0731f88f-f3d3-4dff-9a4b-ff304bf09a80",
+      "name": "Core | Gold & Cyan Starburst",
+      "assetId": "rays",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        7.4,
+        7.4
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.54,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "256b6f37-f697-4205-a1f7-8cebbe2cba46",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkphw1bxe",
+              "time": 0,
+              "value": 0,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkphw1ci0",
+              "time": 6,
+              "value": 360,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.04
+      }
+    },
+    {
+      "id": "c7bd2705-9872-4a71-8ee7-d0d762aa3609",
+      "name": "Core | Tempest Vapor Ring",
+      "assetId": "ring",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        6.2,
+        6.2
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.48,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "256b6f37-f697-4205-a1f7-8cebbe2cba46",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkphw1dt5",
+              "time": 0,
+              "value": 0,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkphw1ex1",
+              "time": 6,
+              "value": -360,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.06
+      }
+    },
+    {
+      "id": "176f2c58-da92-44f2-b2ba-215cc4f064b6",
+      "name": "Shroud | Volumetric Cloud A",
+      "assetId": "mA",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.65,
+        3.65
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.54,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "256b6f37-f697-4205-a1f7-8cebbe2cba46",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 2.5,
+        "lifetime": 1.85,
+        "speed": 0.95,
+        "spread": 130,
+        "radius": 1.42,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": 18,
+        "sizeEnd": 1.44,
+        "seed": 701,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "c3d824ba-cf4a-4cd1-a978-ea9386ce2785",
+      "name": "Shroud | Volumetric Cloud B",
+      "assetId": "mB",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.5,
+        3.5
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.48,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "256b6f37-f697-4205-a1f7-8cebbe2cba46",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 2.3000000000000003,
+        "lifetime": 1.9425000000000001,
+        "speed": 0.95,
+        "spread": 135,
+        "radius": 1.5336,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": -16,
+        "sizeEnd": 1.4976,
+        "seed": 718,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "d09a807e-f769-4c10-aeb1-e07a7a5e0859",
+      "name": "Storm Orbital Ribbons",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "world",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "e1230a85-a00a-40d2-ba4a-8d8d81e2b1f6",
+      "name": "Orbit | Inner Tempest Flow",
+      "assetId": "beamIn",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3.2,
+        0
+      ],
+      "size": [
+        1,
+        1.4
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.8,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "d09a807e-f769-4c10-aeb1-e07a7a5e0859",
+      "follow": "world",
+      "tracks": [],
+      "kind": "ribbon",
+      "ribbon": {
+        "plane": "upright",
+        "radius": 4,
+        "tilt": 20,
+        "arc": 295,
+        "speed": 60,
+        "phase": 0,
+        "scroll": 2,
+        "taper": true
+      }
+    },
+    {
+      "id": "61235e3b-07c7-478f-b36d-560a84deb6bc",
+      "name": "Orbit | Outer Gold Gale",
+      "assetId": "beamOut",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3.6,
+        0
+      ],
+      "size": [
+        1,
+        1.2
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.7,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 6,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "d09a807e-f769-4c10-aeb1-e07a7a5e0859",
+      "follow": "world",
+      "tracks": [],
+      "kind": "ribbon",
+      "ribbon": {
+        "plane": "upright",
+        "radius": 4.7,
+        "tilt": -22,
+        "arc": 265,
+        "speed": -60,
+        "phase": 160,
+        "scroll": -2,
+        "taper": true
+      }
+    }
+  ]
+}

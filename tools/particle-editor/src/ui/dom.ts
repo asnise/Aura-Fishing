@@ -29,3 +29,11 @@ export function pressed(control: HTMLElement, value: boolean): void {
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
+
+/** Layout-independent key name: letters come from the physical key, so shortcuts work on Thai and other layouts. */
+export function keyName(event: KeyboardEvent): string {
+  const code = event.code ?? "";
+  if (/^Key[A-Z]$/.test(code)) return code.slice(3).toLowerCase();
+  const symbols: Record<string, string> = { Comma: ",", Period: ".", BracketLeft: "[", BracketRight: "]", Space: " " };
+  return symbols[code] ?? event.key.toLowerCase();
+}

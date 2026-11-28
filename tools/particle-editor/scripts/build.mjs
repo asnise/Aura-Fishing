@@ -38,5 +38,9 @@ function copyStatic(origin, target) {
 
 copyStatic(join(tool, 'src', 'ui'), join(output, 'ui'));
 copyFileSync(join(tool, 'project.schema.json'), join(output, 'project.schema.json'));
+// Video muxers (ES modules) for the export; served as .js by the local editor server.
+mkdirSync(join(output, 'ui', 'vendor'), { recursive: true });
+copyFileSync(join(tool, 'node_modules', 'mp4-muxer', 'build', 'mp4-muxer.mjs'), join(output, 'ui', 'vendor', 'mp4-muxer.js'));
+copyFileSync(join(tool, 'node_modules', 'webm-muxer', 'build', 'webm-muxer.mjs'), join(output, 'ui', 'vendor', 'webm-muxer.js'));
 writeFileSync(join(output, 'package.json'), '{"type":"module"}\n');
 console.log('Aura Particle Editor built at ' + output);

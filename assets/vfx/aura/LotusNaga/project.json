@@ -1,0 +1,1398 @@
+{
+  "version": 1,
+  "name": "Lotus Naga",
+  "duration": 8,
+  "loop": true,
+  "scene": {
+    "background": "#0b1422",
+    "glow": "#14382c",
+    "grid": true,
+    "mannequin": true,
+    "characterYaw": 0,
+    "camera": {
+      "yaw": 0.35,
+      "pitch": 0.25,
+      "zoom": 0.54
+    },
+    "light": {
+      "enabled": true,
+      "color": "#ff3d99",
+      "brightness": 2.2,
+      "range": 18
+    }
+  },
+  "assets": [
+    {
+      "id": "mA",
+      "name": "v2_08_R1C1.png",
+      "path": "textures/v2_08_R1C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "mB",
+      "name": "v2_08_R1C2.png",
+      "path": "textures/v2_08_R1C2.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "mC",
+      "name": "v2_08_R2C1.png",
+      "path": "textures/v2_08_R2C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "rays",
+      "name": "v2_08_R2C2.png",
+      "path": "textures/v2_08_R2C2.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "ring",
+      "name": "v2_08_R2C3.png",
+      "path": "textures/v2_08_R2C3.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "feather",
+      "name": "v2_00_R2C1.png",
+      "path": "textures/v2_00_R2C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "halo",
+      "name": "29_naga_modern_halo.png",
+      "path": "textures/29_naga_modern_halo.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "bJade",
+      "name": "beam_jade.png",
+      "path": "textures/beam_jade.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "bLotus",
+      "name": "beam_lotus.png",
+      "path": "textures/beam_lotus.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "rim",
+      "name": "RimCurrent.png",
+      "path": "textures/RimCurrent.png",
+      "matte": "luma"
+    }
+  ],
+  "layers": [
+    {
+      "id": "cc3f574c-33f5-4c86-85e4-f02d94847486",
+      "name": "Naga Modern Halo",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        4.2,
+        -1.8
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "character",
+      "tracks": [
+        {
+          "property": "position.y",
+          "keys": [
+            {
+              "id": "mwxkkpjmhkib",
+              "time": 0,
+              "value": 4.2,
+              "mode": "free",
+              "inSlope": 0.2199,
+              "outSlope": 0.2199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmhl9s",
+              "time": 0.5,
+              "value": 4.299,
+              "mode": "free",
+              "inSlope": 0.1555,
+              "outSlope": 0.1555,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmhmtz",
+              "time": 1,
+              "value": 4.34,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmhn2x",
+              "time": 1.5,
+              "value": 4.299,
+              "mode": "free",
+              "inSlope": -0.1555,
+              "outSlope": -0.1555,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmho9n",
+              "time": 2,
+              "value": 4.2,
+              "mode": "free",
+              "inSlope": -0.2199,
+              "outSlope": -0.2199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmhp76",
+              "time": 2.5,
+              "value": 4.101,
+              "mode": "free",
+              "inSlope": -0.1555,
+              "outSlope": -0.1555,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmhqnz",
+              "time": 3,
+              "value": 4.06,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmhr7s",
+              "time": 3.5,
+              "value": 4.101,
+              "mode": "free",
+              "inSlope": 0.1555,
+              "outSlope": 0.1555,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmhs1b",
+              "time": 4,
+              "value": 4.2,
+              "mode": "free",
+              "inSlope": 0.2199,
+              "outSlope": 0.2199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmhtuj",
+              "time": 4.5,
+              "value": 4.299,
+              "mode": "free",
+              "inSlope": 0.1555,
+              "outSlope": 0.1555,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmhu2l",
+              "time": 5,
+              "value": 4.34,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmhvks",
+              "time": 5.5,
+              "value": 4.299,
+              "mode": "free",
+              "inSlope": -0.1555,
+              "outSlope": -0.1555,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmhwyx",
+              "time": 6,
+              "value": 4.2,
+              "mode": "free",
+              "inSlope": -0.2199,
+              "outSlope": -0.2199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmhx2i",
+              "time": 6.5,
+              "value": 4.101,
+              "mode": "free",
+              "inSlope": -0.1555,
+              "outSlope": -0.1555,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmhyoh",
+              "time": 7,
+              "value": 4.06,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmhzlo",
+              "time": 7.5,
+              "value": 4.101,
+              "mode": "free",
+              "inSlope": 0.1555,
+              "outSlope": 0.1555,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmi0kx",
+              "time": 8,
+              "value": 4.2,
+              "mode": "free",
+              "inSlope": 0.2199,
+              "outSlope": 0.2199,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "7fc2bf9f-1fc7-4855-a481-798d3d1837a3",
+      "name": "Back | Jade-Rose Soft Feather",
+      "assetId": "feather",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        10.4,
+        10.4
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#88f0be",
+      "opacity": 0.3,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "cc3f574c-33f5-4c86-85e4-f02d94847486",
+      "follow": "world",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": -0.2
+      }
+    },
+    {
+      "id": "9b57a05c-1e7f-4e37-b0a5-4018de6f604f",
+      "name": "Back | Lotus Silk Vapor Backing",
+      "assetId": "ring",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        9.4,
+        9.4
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.44,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "cc3f574c-33f5-4c86-85e4-f02d94847486",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpjlgku1",
+              "time": 0,
+              "value": 0,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjlglv9",
+              "time": 8,
+              "value": -360,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": -0.1
+      }
+    },
+    {
+      "id": "6f5e35e1-279c-4c62-a743-025637f6d2e8",
+      "name": "Back | Minimalist Floral Halo",
+      "assetId": "halo",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        8.8,
+        8.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.92,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "cc3f574c-33f5-4c86-85e4-f02d94847486",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpjlgmex",
+              "time": 0,
+              "value": 8.8,
+              "mode": "free",
+              "inSlope": 0.5529,
+              "outSlope": 0.5529,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjlgnwz",
+              "time": 0.5,
+              "value": 9.0489,
+              "mode": "free",
+              "inSlope": 0.391,
+              "outSlope": 0.391,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmgo1t",
+              "time": 1,
+              "value": 9.152,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmgptg",
+              "time": 1.5,
+              "value": 9.0489,
+              "mode": "free",
+              "inSlope": -0.391,
+              "outSlope": -0.391,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmgqca",
+              "time": 2,
+              "value": 8.8,
+              "mode": "free",
+              "inSlope": -0.5529,
+              "outSlope": -0.5529,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmgrg5",
+              "time": 2.5,
+              "value": 8.5511,
+              "mode": "free",
+              "inSlope": -0.391,
+              "outSlope": -0.391,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmgs2",
+              "time": 3,
+              "value": 8.448,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmgtl5",
+              "time": 3.5,
+              "value": 8.5511,
+              "mode": "free",
+              "inSlope": 0.391,
+              "outSlope": 0.391,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmgue0",
+              "time": 4,
+              "value": 8.8,
+              "mode": "free",
+              "inSlope": 0.5529,
+              "outSlope": 0.5529,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmgvvi",
+              "time": 4.5,
+              "value": 9.0489,
+              "mode": "free",
+              "inSlope": 0.391,
+              "outSlope": 0.391,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmgw3a",
+              "time": 5,
+              "value": 9.152,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmgx6c",
+              "time": 5.5,
+              "value": 9.0489,
+              "mode": "free",
+              "inSlope": -0.391,
+              "outSlope": -0.391,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmgyob",
+              "time": 6,
+              "value": 8.8,
+              "mode": "free",
+              "inSlope": -0.5529,
+              "outSlope": -0.5529,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmgz8g",
+              "time": 6.5,
+              "value": 8.5511,
+              "mode": "free",
+              "inSlope": -0.391,
+              "outSlope": -0.391,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmh0yv",
+              "time": 7,
+              "value": 8.448,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmh1r3",
+              "time": 7.5,
+              "value": 8.5511,
+              "mode": "free",
+              "inSlope": 0.391,
+              "outSlope": 0.391,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmh2g4",
+              "time": 8,
+              "value": 8.8,
+              "mode": "free",
+              "inSlope": 0.5529,
+              "outSlope": 0.5529,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpjmh3z3",
+              "time": 0,
+              "value": 8.8,
+              "mode": "free",
+              "inSlope": 0.5529,
+              "outSlope": 0.5529,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmh4d",
+              "time": 0.5,
+              "value": 9.0489,
+              "mode": "free",
+              "inSlope": 0.391,
+              "outSlope": 0.391,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmh5my",
+              "time": 1,
+              "value": 9.152,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmh6b2",
+              "time": 1.5,
+              "value": 9.0489,
+              "mode": "free",
+              "inSlope": -0.391,
+              "outSlope": -0.391,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmh713",
+              "time": 2,
+              "value": 8.8,
+              "mode": "free",
+              "inSlope": -0.5529,
+              "outSlope": -0.5529,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmh8jj",
+              "time": 2.5,
+              "value": 8.5511,
+              "mode": "free",
+              "inSlope": -0.391,
+              "outSlope": -0.391,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmh9vc",
+              "time": 3,
+              "value": 8.448,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmhais",
+              "time": 3.5,
+              "value": 8.5511,
+              "mode": "free",
+              "inSlope": 0.391,
+              "outSlope": 0.391,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmhbjc",
+              "time": 4,
+              "value": 8.8,
+              "mode": "free",
+              "inSlope": 0.5529,
+              "outSlope": 0.5529,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmhcrp",
+              "time": 4.5,
+              "value": 9.0489,
+              "mode": "free",
+              "inSlope": 0.391,
+              "outSlope": 0.391,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmhdmj",
+              "time": 5,
+              "value": 9.152,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmheef",
+              "time": 5.5,
+              "value": 9.0489,
+              "mode": "free",
+              "inSlope": -0.391,
+              "outSlope": -0.391,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmhf8g",
+              "time": 6,
+              "value": 8.8,
+              "mode": "free",
+              "inSlope": -0.5529,
+              "outSlope": -0.5529,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmhgu9",
+              "time": 6.5,
+              "value": 8.5511,
+              "mode": "free",
+              "inSlope": -0.391,
+              "outSlope": -0.391,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmhhh6",
+              "time": 7,
+              "value": 8.448,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmhibh",
+              "time": 7.5,
+              "value": 8.5511,
+              "mode": "free",
+              "inSlope": 0.391,
+              "outSlope": 0.391,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmhjtj",
+              "time": 8,
+              "value": 8.8,
+              "mode": "free",
+              "inSlope": 0.5529,
+              "outSlope": 0.5529,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "character",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "3a299a94-2b7d-42b7-b622-aa3f207d232b",
+      "name": "Lotus Naga Shroud",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3,
+        0
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "character",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "01de34ce-4403-4620-9ec0-e6db926d3c27",
+      "name": "Core | Jade-Gold Starburst",
+      "assetId": "rays",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        8.4,
+        8.4
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.56,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "3a299a94-2b7d-42b7-b622-aa3f207d232b",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpjmi1dt",
+              "time": 0,
+              "value": 0,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpjmi2ay",
+              "time": 8,
+              "value": 360,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.04
+      }
+    },
+    {
+      "id": "2aff0df7-dfe8-40dc-801d-f361cc1175f1",
+      "name": "Shroud | Volumetric Cloud A",
+      "assetId": "mA",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.9,
+        3.9
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.58,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "3a299a94-2b7d-42b7-b622-aa3f207d232b",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 2.3,
+        "lifetime": 1.95,
+        "speed": 0.85,
+        "spread": 130,
+        "radius": 1.46,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": 18,
+        "sizeEnd": 1.48,
+        "seed": 1201,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "eba968b9-ff6b-4057-86e0-0a13c891c768",
+      "name": "Shroud | Volumetric Cloud B",
+      "assetId": "mB",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.75,
+        3.75
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.5,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "3a299a94-2b7d-42b7-b622-aa3f207d232b",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 2.116,
+        "lifetime": 2.0475,
+        "speed": 0.85,
+        "spread": 135,
+        "radius": 1.5768,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": -16,
+        "sizeEnd": 1.5392000000000001,
+        "seed": 1218,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "18252e8d-9d06-4f0d-802a-591cbe822c68",
+      "name": "Shroud | Emerald Orchid Mist",
+      "assetId": "mC",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.85,
+        3.85
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.42,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "3a299a94-2b7d-42b7-b622-aa3f207d232b",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 1.9,
+        "lifetime": 2.1,
+        "speed": 0.78,
+        "spread": 140,
+        "radius": 1.56,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": -15,
+        "sizeEnd": 1.5,
+        "seed": 1211,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "cb1ae460-85c5-44fa-ba37-0124b637e853",
+      "name": "Lotus Orbital Ribbons",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "world",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "3ce2bacb-5902-4d11-bcea-94318fbaf2fb",
+      "name": "Orbit | Jade Spirit Stream",
+      "assetId": "bJade",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3.2,
+        0
+      ],
+      "size": [
+        1,
+        1.5
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.82,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "cb1ae460-85c5-44fa-ba37-0124b637e853",
+      "follow": "world",
+      "tracks": [],
+      "kind": "ribbon",
+      "ribbon": {
+        "plane": "upright",
+        "radius": 4.5,
+        "tilt": 15,
+        "arc": 310,
+        "speed": 45,
+        "phase": 0,
+        "scroll": 1.5,
+        "taper": true
+      }
+    },
+    {
+      "id": "5f0e04ce-2643-43ee-b382-c59423b27bce",
+      "name": "Orbit | Lotus Blossom Current",
+      "assetId": "bLotus",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3.6,
+        0
+      ],
+      "size": [
+        1,
+        1.3
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.74,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "cb1ae460-85c5-44fa-ba37-0124b637e853",
+      "follow": "world",
+      "tracks": [],
+      "kind": "ribbon",
+      "ribbon": {
+        "plane": "upright",
+        "radius": 5.2,
+        "tilt": -19,
+        "arc": 280,
+        "speed": -45,
+        "phase": 160,
+        "scroll": -1.5,
+        "taper": true
+      }
+    },
+    {
+      "id": "6a558bf6-ecdb-45b1-8161-d211f7d7871d",
+      "name": "Orbit | Rose Silk Outer Rim",
+      "assetId": "rim",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        4,
+        0
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ff96c8",
+      "opacity": 0.65,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "cb1ae460-85c5-44fa-ba37-0124b637e853",
+      "follow": "world",
+      "tracks": [],
+      "kind": "ribbon",
+      "ribbon": {
+        "plane": "upright",
+        "radius": 5.7,
+        "tilt": 26,
+        "arc": 235,
+        "speed": 45,
+        "phase": 250,
+        "scroll": 2,
+        "taper": true
+      }
+    }
+  ]
+}

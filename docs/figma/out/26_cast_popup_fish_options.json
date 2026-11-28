@@ -1,0 +1,2374 @@
+{
+ "pageId": "3465:14993",
+ "replaceName": "Cast Popup - Fish At Depth Options",
+ "tree": {
+  "type": "SECTION",
+  "name": "Cast Popup - Fish At Depth Options",
+  "fill": "F3E9D8",
+  "x": 5400,
+  "y": 0,
+  "children": [
+   {
+    "type": "TEXT",
+    "text": "Cast Popup + fish at this depth - 3 options",
+    "textStyle": "Aura Fishing/Display",
+    "color": {
+     "var": "cozy/text"
+    },
+    "name": "Title",
+    "x": 60,
+    "y": 40
+   },
+   {
+    "type": "TEXT",
+    "text": "7 fish live at 80 m (real Config/Fish): 4 discovered, 3 mystery. Pick one (or mix); the < > arrows are already in the game.",
+    "textStyle": "Aura Fishing/Body",
+    "color": {
+     "var": "cozy/subtext"
+    },
+    "name": "Sub",
+    "x": 60,
+    "y": 96,
+    "w": 1800
+   },
+   {
+    "name": "Option A - Compact Strip",
+    "layout": "V",
+    "gap": 14,
+    "pad": 24,
+    "radius": 24,
+    "fill": {
+     "var": "cozy/sand"
+    },
+    "stroke": {
+     "var": "cozy/track"
+    },
+    "strokeW": 2,
+    "x": 60,
+    "y": 150,
+    "children": [
+     {
+      "type": "TEXT",
+      "text": "A. Compact Strip",
+      "textStyle": "Aura Fishing/Title",
+      "color": {
+       "var": "cozy/text"
+      },
+      "name": "Title"
+     },
+     {
+      "type": "TEXT",
+      "text": "Slot grid under the presets. Smallest change from today: 5 small Item Slot cards per row, grey Mystery cards for fish you have not caught (rarity corner only). Popup grows ~160px taller.",
+      "textStyle": "Aura Fishing/Small",
+      "color": {
+       "var": "cozy/subtext"
+      },
+      "name": "Desc",
+      "w": 474
+     },
+     {
+      "name": "Cast Popup A",
+      "layout": "V",
+      "gap": 14,
+      "pad": 16,
+      "w": 474,
+      "radius": 28,
+      "fill": {
+       "var": "cozy/panel"
+      },
+      "stroke": {
+       "var": "cozy/track"
+      },
+      "strokeW": 2,
+      "effects": [
+       {
+        "color": "3D4B5C",
+        "a": 0.1,
+        "y": 6,
+        "blur": 18
+       }
+      ],
+      "children": [
+       {
+        "name": "Header",
+        "layout": "H",
+        "w": 442,
+        "main": "SPACE_BETWEEN",
+        "cross": "CENTER",
+        "children": [
+         {
+          "name": "Title",
+          "layout": "H",
+          "gap": 8,
+          "cross": "CENTER",
+          "children": [
+           {
+            "type": "RECT",
+            "name": "Img ui/status/bobber",
+            "w": 34,
+            "h": 34
+           },
+           {
+            "type": "TEXT",
+            "text": "Cast",
+            "font": {
+             "family": "Fredoka One",
+             "style": "Regular"
+            },
+            "size": 26,
+            "color": "3D4B5C",
+            "name": "Title"
+           }
+          ]
+         },
+         {
+          "type": "INSTANCE",
+          "ref": "3487:4298",
+          "variant": "Style=Danger",
+          "texts": {
+           "Label": "X"
+          },
+          "name": "Btn Close"
+         }
+        ]
+       },
+       {
+        "name": "Manual Depth",
+        "layout": "V",
+        "gap": 10,
+        "w": 442,
+        "cross": "CENTER",
+        "children": [
+         {
+          "name": "Readout",
+          "layout": "H",
+          "gap": 14,
+          "w": 442,
+          "main": "CENTER",
+          "cross": "CENTER",
+          "children": [
+           {
+            "name": "Btn Less",
+            "w": 44,
+            "h": 44,
+            "radius": 14,
+            "fill": {
+             "var": "cozy/sand"
+            },
+            "stroke": {
+             "var": "cozy/track"
+            },
+            "strokeW": 2,
+            "strokeSides": {
+             "b": 4
+            },
+            "layout": "H",
+            "main": "CENTER",
+            "cross": "CENTER",
+            "children": [
+             {
+              "type": "TEXT",
+              "text": "<",
+              "font": {
+               "family": "Fredoka One",
+               "style": "Regular"
+              },
+              "size": 26,
+              "color": "3D4B5C",
+              "name": "Label"
+             }
+            ]
+           },
+           {
+            "type": "TEXT",
+            "text": "80m",
+            "font": {
+             "family": "Fredoka One",
+             "style": "Regular"
+            },
+            "size": 44,
+            "color": "3D4B5C",
+            "name": "Depth"
+           },
+           {
+            "name": "Zone",
+            "layout": "H",
+            "pad": [
+             3,
+             10,
+             3,
+             10
+            ],
+            "radius": 999,
+            "fill": {
+             "var": "cozy/sky"
+            },
+            "children": [
+             {
+              "type": "TEXT",
+              "text": "MID WATER",
+              "textStyle": "Aura Fishing/Caption",
+              "color": {
+               "var": "cozy/on-accent"
+              },
+              "name": "Label"
+             }
+            ]
+           },
+           {
+            "name": "Btn More",
+            "w": 44,
+            "h": 44,
+            "radius": 14,
+            "fill": {
+             "var": "cozy/sand"
+            },
+            "stroke": {
+             "var": "cozy/track"
+            },
+            "strokeW": 2,
+            "strokeSides": {
+             "b": 4
+            },
+            "layout": "H",
+            "main": "CENTER",
+            "cross": "CENTER",
+            "children": [
+             {
+              "type": "TEXT",
+              "text": ">",
+              "font": {
+               "family": "Fredoka One",
+               "style": "Regular"
+              },
+              "size": 26,
+              "color": "3D4B5C",
+              "name": "Label"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "name": "Slider Holder",
+          "w": 442,
+          "h": 34,
+          "children": [
+           {
+            "name": "Slider",
+            "x": 0,
+            "y": 8,
+            "w": 442,
+            "h": 18,
+            "radius": 999,
+            "fill": {
+             "var": "cozy/track"
+            },
+            "clip": true,
+            "children": [
+             {
+              "type": "RECT",
+              "name": "Band",
+              "x": 0,
+              "y": 0,
+              "w": 148,
+              "h": 18,
+              "fill": "D3ECFA"
+             },
+             {
+              "type": "RECT",
+              "name": "Band",
+              "x": 147,
+              "y": 0,
+              "w": 148,
+              "h": 18,
+              "fill": "9AD4F5"
+             },
+             {
+              "type": "RECT",
+              "name": "Band",
+              "x": 294,
+              "y": 0,
+              "w": 148,
+              "h": 18,
+              "fill": "6FB0E6"
+             }
+            ]
+           },
+           {
+            "name": "Knob",
+            "x": 221,
+            "y": 2,
+            "w": 30,
+            "h": 30,
+            "radius": 999,
+            "fill": "FFFFFF",
+            "stroke": "6BB3DE",
+            "strokeW": 3
+           }
+          ]
+         },
+         {
+          "name": "Scale",
+          "layout": "H",
+          "w": 442,
+          "main": "SPACE_BETWEEN",
+          "children": [
+           {
+            "type": "TEXT",
+            "text": "0m",
+            "textStyle": "Aura Fishing/Caption",
+            "color": {
+             "var": "cozy/subtext"
+            },
+            "name": "Min"
+           },
+           {
+            "type": "TEXT",
+            "text": "Shallow  |  Mid Water",
+            "textStyle": "Aura Fishing/Caption",
+            "color": {
+             "var": "cozy/subtext"
+            },
+            "name": "Zones"
+           },
+           {
+            "type": "TEXT",
+            "text": "150m (line)",
+            "textStyle": "Aura Fishing/Caption",
+            "color": {
+             "var": "cozy/subtext"
+            },
+            "name": "Max"
+           }
+          ]
+         },
+         {
+          "name": "Presets",
+          "layout": "H",
+          "gap": 8,
+          "w": 442,
+          "children": [
+           {
+            "type": "INSTANCE",
+            "ref": "3487:4298",
+            "variant": "Style=Ghost",
+            "texts": {
+             "Label": "Shallow 20m"
+            },
+            "name": "Btn Preset Shallow",
+            "fillW": true
+           },
+           {
+            "type": "INSTANCE",
+            "ref": "3487:4298",
+            "variant": "Style=Primary",
+            "texts": {
+             "Label": "Mid 80m"
+            },
+            "name": "Btn Preset Mid",
+            "fillW": true
+           },
+           {
+            "type": "INSTANCE",
+            "ref": "3487:4298",
+            "variant": "Style=Ghost",
+            "texts": {
+             "Label": "Max 150m"
+            },
+            "name": "Btn Preset Max",
+            "fillW": true
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Fish At Depth",
+        "layout": "V",
+        "gap": 10,
+        "w": 442,
+        "children": [
+         {
+          "type": "RECT",
+          "name": "Divider",
+          "w": 442,
+          "h": 2,
+          "fill": {
+           "var": "cozy/track"
+          }
+         },
+         {
+          "name": "Fish Header",
+          "layout": "H",
+          "w": 442,
+          "main": "SPACE_BETWEEN",
+          "cross": "CENTER",
+          "children": [
+           {
+            "type": "TEXT",
+            "text": "Fish at this depth",
+            "textStyle": "Aura Fishing/Heading",
+            "color": {
+             "var": "cozy/text"
+            },
+            "name": "Title"
+           },
+           {
+            "name": "Found Chip",
+            "layout": "H",
+            "pad": [
+             2,
+             10,
+             3,
+             10
+            ],
+            "radius": 999,
+            "fill": {
+             "var": "cozy/sky"
+            },
+            "children": [
+             {
+              "type": "TEXT",
+              "text": "4 / 7 found",
+              "textStyle": "Aura Fishing/Caption",
+              "color": {
+               "var": "cozy/on-accent"
+              },
+              "name": "Label"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "name": "Fish Grid",
+          "layout": "H",
+          "wrap": true,
+          "gap": 10,
+          "rowGap": 10,
+          "w": 442,
+          "children": [
+           {
+            "name": "Slot Stripe Bass",
+            "w": 80,
+            "h": 80,
+            "radius": 18,
+            "clip": true,
+            "fill": "FFFFFF",
+            "stroke": {
+             "var": "cozy/track"
+            },
+            "strokeW": 2,
+            "effects": [
+             {
+              "color": "3D4B5C",
+              "a": 0.08,
+              "y": 4,
+              "blur": 10
+             }
+            ],
+            "children": [
+             {
+              "type": "RECT",
+              "name": "Img fish/StripeBass",
+              "w": 62,
+              "h": 62,
+              "x": 9,
+              "y": 7
+             },
+             {
+              "type": "SVG",
+              "name": "Rarity Corner",
+              "w": 30,
+              "h": 30,
+              "x": 0,
+              "y": 0,
+              "svg": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 34 34\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0H34L0 34Z\" fill=\"#9AA5B1\"/></svg>"
+             }
+            ]
+           },
+           {
+            "name": "Slot Tide Snapper",
+            "w": 80,
+            "h": 80,
+            "radius": 18,
+            "clip": true,
+            "fill": "FFFFFF",
+            "stroke": {
+             "var": "cozy/track"
+            },
+            "strokeW": 2,
+            "effects": [
+             {
+              "color": "3D4B5C",
+              "a": 0.08,
+              "y": 4,
+              "blur": 10
+             }
+            ],
+            "children": [
+             {
+              "type": "RECT",
+              "name": "Img fish/TideSnapper",
+              "w": 62,
+              "h": 62,
+              "x": 9,
+              "y": 7
+             },
+             {
+              "type": "SVG",
+              "name": "Rarity Corner",
+              "w": 30,
+              "h": 30,
+              "x": 0,
+              "y": 0,
+              "svg": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 34 34\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0H34L0 34Z\" fill=\"#9AA5B1\"/></svg>"
+             }
+            ]
+           },
+           {
+            "name": "Slot Armored Crab",
+            "w": 80,
+            "h": 80,
+            "radius": 18,
+            "clip": true,
+            "fill": "FFFFFF",
+            "stroke": {
+             "var": "cozy/track"
+            },
+            "strokeW": 2,
+            "effects": [
+             {
+              "color": "3D4B5C",
+              "a": 0.08,
+              "y": 4,
+              "blur": 10
+             }
+            ],
+            "children": [
+             {
+              "type": "RECT",
+              "name": "Img fish/ArmoredCrab",
+              "w": 62,
+              "h": 62,
+              "x": 9,
+              "y": 7
+             },
+             {
+              "type": "SVG",
+              "name": "Rarity Corner",
+              "w": 30,
+              "h": 30,
+              "x": 0,
+              "y": 0,
+              "svg": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 34 34\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0H34L0 34Z\" fill=\"#5CC98A\"/></svg>"
+             }
+            ]
+           },
+           {
+            "name": "Slot Mystery Uncommon",
+            "w": 80,
+            "h": 80,
+            "radius": 18,
+            "clip": true,
+            "fill": "F3E9D8",
+            "stroke": {
+             "var": "cozy/track"
+            },
+            "strokeW": 2,
+            "effects": [],
+            "children": [
+             {
+              "type": "RECT",
+              "name": "Img fish/MysteryFish",
+              "w": 62,
+              "h": 62,
+              "x": 9,
+              "y": 7
+             },
+             {
+              "type": "SVG",
+              "name": "Rarity Corner",
+              "w": 30,
+              "h": 30,
+              "x": 0,
+              "y": 0,
+              "svg": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 34 34\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0H34L0 34Z\" fill=\"#5CC98A\"/></svg>"
+             }
+            ]
+           },
+           {
+            "name": "Slot Moon Jelly",
+            "w": 80,
+            "h": 80,
+            "radius": 18,
+            "clip": true,
+            "fill": "FFFFFF",
+            "stroke": {
+             "var": "cozy/track"
+            },
+            "strokeW": 2,
+            "effects": [
+             {
+              "color": "3D4B5C",
+              "a": 0.08,
+              "y": 4,
+              "blur": 10
+             }
+            ],
+            "children": [
+             {
+              "type": "RECT",
+              "name": "Img fish/MoonJelly",
+              "w": 62,
+              "h": 62,
+              "x": 9,
+              "y": 7
+             },
+             {
+              "type": "SVG",
+              "name": "Rarity Corner",
+              "w": 30,
+              "h": 30,
+              "x": 0,
+              "y": 0,
+              "svg": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 34 34\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0H34L0 34Z\" fill=\"#5AA9F0\"/></svg>"
+             }
+            ]
+           },
+           {
+            "name": "Slot Mystery Rare",
+            "w": 80,
+            "h": 80,
+            "radius": 18,
+            "clip": true,
+            "fill": "F3E9D8",
+            "stroke": {
+             "var": "cozy/track"
+            },
+            "strokeW": 2,
+            "effects": [],
+            "children": [
+             {
+              "type": "RECT",
+              "name": "Img fish/MysteryFish",
+              "w": 62,
+              "h": 62,
+              "x": 9,
+              "y": 7
+             },
+             {
+              "type": "SVG",
+              "name": "Rarity Corner",
+              "w": 30,
+              "h": 30,
+              "x": 0,
+              "y": 0,
+              "svg": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 34 34\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0H34L0 34Z\" fill=\"#5AA9F0\"/></svg>"
+             }
+            ]
+           },
+           {
+            "name": "Slot Mystery Legendary",
+            "w": 80,
+            "h": 80,
+            "radius": 18,
+            "clip": true,
+            "fill": "F3E9D8",
+            "stroke": {
+             "var": "cozy/track"
+            },
+            "strokeW": 2,
+            "effects": [],
+            "children": [
+             {
+              "type": "RECT",
+              "name": "Img fish/MysteryFish",
+              "w": 62,
+              "h": 62,
+              "x": 9,
+              "y": 7
+             },
+             {
+              "type": "SVG",
+              "name": "Rarity Corner",
+              "w": 30,
+              "h": 30,
+              "x": 0,
+              "y": 0,
+              "svg": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 34 34\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0H34L0 34Z\" fill=\"#F2A93B\"/></svg>"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "TEXT",
+          "text": "Grey cards are fish you have not caught yet. Only the rarity is shown.",
+          "textStyle": "Aura Fishing/Caption",
+          "color": {
+           "var": "cozy/subtext"
+          },
+          "name": "Hint"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Option B - Named List",
+    "layout": "V",
+    "gap": 14,
+    "pad": 24,
+    "radius": 24,
+    "fill": {
+     "var": "cozy/sand"
+    },
+    "stroke": {
+     "var": "cozy/track"
+    },
+    "strokeW": 2,
+    "x": 642,
+    "y": 150,
+    "children": [
+     {
+      "type": "TEXT",
+      "text": "B. Named List",
+      "textStyle": "Aura Fishing/Title",
+      "color": {
+       "var": "cozy/text"
+      },
+      "name": "Title"
+     },
+     {
+      "type": "TEXT",
+      "text": "Scrollable list: Item Slot + name + rarity tag per row. Undiscovered rows read '???' with only the rarity tag. Most informative, longest.",
+      "textStyle": "Aura Fishing/Small",
+      "color": {
+       "var": "cozy/subtext"
+      },
+      "name": "Desc",
+      "w": 474
+     },
+     {
+      "name": "Cast Popup B",
+      "layout": "V",
+      "gap": 14,
+      "pad": 16,
+      "w": 474,
+      "radius": 28,
+      "fill": {
+       "var": "cozy/panel"
+      },
+      "stroke": {
+       "var": "cozy/track"
+      },
+      "strokeW": 2,
+      "effects": [
+       {
+        "color": "3D4B5C",
+        "a": 0.1,
+        "y": 6,
+        "blur": 18
+       }
+      ],
+      "children": [
+       {
+        "name": "Header",
+        "layout": "H",
+        "w": 442,
+        "main": "SPACE_BETWEEN",
+        "cross": "CENTER",
+        "children": [
+         {
+          "name": "Title",
+          "layout": "H",
+          "gap": 8,
+          "cross": "CENTER",
+          "children": [
+           {
+            "type": "RECT",
+            "name": "Img ui/status/bobber",
+            "w": 34,
+            "h": 34
+           },
+           {
+            "type": "TEXT",
+            "text": "Cast",
+            "font": {
+             "family": "Fredoka One",
+             "style": "Regular"
+            },
+            "size": 26,
+            "color": "3D4B5C",
+            "name": "Title"
+           }
+          ]
+         },
+         {
+          "type": "INSTANCE",
+          "ref": "3487:4298",
+          "variant": "Style=Danger",
+          "texts": {
+           "Label": "X"
+          },
+          "name": "Btn Close"
+         }
+        ]
+       },
+       {
+        "name": "Manual Depth",
+        "layout": "V",
+        "gap": 10,
+        "w": 442,
+        "cross": "CENTER",
+        "children": [
+         {
+          "name": "Readout",
+          "layout": "H",
+          "gap": 14,
+          "w": 442,
+          "main": "CENTER",
+          "cross": "CENTER",
+          "children": [
+           {
+            "name": "Btn Less",
+            "w": 44,
+            "h": 44,
+            "radius": 14,
+            "fill": {
+             "var": "cozy/sand"
+            },
+            "stroke": {
+             "var": "cozy/track"
+            },
+            "strokeW": 2,
+            "strokeSides": {
+             "b": 4
+            },
+            "layout": "H",
+            "main": "CENTER",
+            "cross": "CENTER",
+            "children": [
+             {
+              "type": "TEXT",
+              "text": "<",
+              "font": {
+               "family": "Fredoka One",
+               "style": "Regular"
+              },
+              "size": 26,
+              "color": "3D4B5C",
+              "name": "Label"
+             }
+            ]
+           },
+           {
+            "type": "TEXT",
+            "text": "80m",
+            "font": {
+             "family": "Fredoka One",
+             "style": "Regular"
+            },
+            "size": 44,
+            "color": "3D4B5C",
+            "name": "Depth"
+           },
+           {
+            "name": "Zone",
+            "layout": "H",
+            "pad": [
+             3,
+             10,
+             3,
+             10
+            ],
+            "radius": 999,
+            "fill": {
+             "var": "cozy/sky"
+            },
+            "children": [
+             {
+              "type": "TEXT",
+              "text": "MID WATER",
+              "textStyle": "Aura Fishing/Caption",
+              "color": {
+               "var": "cozy/on-accent"
+              },
+              "name": "Label"
+             }
+            ]
+           },
+           {
+            "name": "Btn More",
+            "w": 44,
+            "h": 44,
+            "radius": 14,
+            "fill": {
+             "var": "cozy/sand"
+            },
+            "stroke": {
+             "var": "cozy/track"
+            },
+            "strokeW": 2,
+            "strokeSides": {
+             "b": 4
+            },
+            "layout": "H",
+            "main": "CENTER",
+            "cross": "CENTER",
+            "children": [
+             {
+              "type": "TEXT",
+              "text": ">",
+              "font": {
+               "family": "Fredoka One",
+               "style": "Regular"
+              },
+              "size": 26,
+              "color": "3D4B5C",
+              "name": "Label"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "name": "Slider Holder",
+          "w": 442,
+          "h": 34,
+          "children": [
+           {
+            "name": "Slider",
+            "x": 0,
+            "y": 8,
+            "w": 442,
+            "h": 18,
+            "radius": 999,
+            "fill": {
+             "var": "cozy/track"
+            },
+            "clip": true,
+            "children": [
+             {
+              "type": "RECT",
+              "name": "Band",
+              "x": 0,
+              "y": 0,
+              "w": 148,
+              "h": 18,
+              "fill": "D3ECFA"
+             },
+             {
+              "type": "RECT",
+              "name": "Band",
+              "x": 147,
+              "y": 0,
+              "w": 148,
+              "h": 18,
+              "fill": "9AD4F5"
+             },
+             {
+              "type": "RECT",
+              "name": "Band",
+              "x": 294,
+              "y": 0,
+              "w": 148,
+              "h": 18,
+              "fill": "6FB0E6"
+             }
+            ]
+           },
+           {
+            "name": "Knob",
+            "x": 221,
+            "y": 2,
+            "w": 30,
+            "h": 30,
+            "radius": 999,
+            "fill": "FFFFFF",
+            "stroke": "6BB3DE",
+            "strokeW": 3
+           }
+          ]
+         },
+         {
+          "name": "Scale",
+          "layout": "H",
+          "w": 442,
+          "main": "SPACE_BETWEEN",
+          "children": [
+           {
+            "type": "TEXT",
+            "text": "0m",
+            "textStyle": "Aura Fishing/Caption",
+            "color": {
+             "var": "cozy/subtext"
+            },
+            "name": "Min"
+           },
+           {
+            "type": "TEXT",
+            "text": "Shallow  |  Mid Water",
+            "textStyle": "Aura Fishing/Caption",
+            "color": {
+             "var": "cozy/subtext"
+            },
+            "name": "Zones"
+           },
+           {
+            "type": "TEXT",
+            "text": "150m (line)",
+            "textStyle": "Aura Fishing/Caption",
+            "color": {
+             "var": "cozy/subtext"
+            },
+            "name": "Max"
+           }
+          ]
+         },
+         {
+          "name": "Presets",
+          "layout": "H",
+          "gap": 8,
+          "w": 442,
+          "children": [
+           {
+            "type": "INSTANCE",
+            "ref": "3487:4298",
+            "variant": "Style=Ghost",
+            "texts": {
+             "Label": "Shallow 20m"
+            },
+            "name": "Btn Preset Shallow",
+            "fillW": true
+           },
+           {
+            "type": "INSTANCE",
+            "ref": "3487:4298",
+            "variant": "Style=Primary",
+            "texts": {
+             "Label": "Mid 80m"
+            },
+            "name": "Btn Preset Mid",
+            "fillW": true
+           },
+           {
+            "type": "INSTANCE",
+            "ref": "3487:4298",
+            "variant": "Style=Ghost",
+            "texts": {
+             "Label": "Max 150m"
+            },
+            "name": "Btn Preset Max",
+            "fillW": true
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Fish At Depth",
+        "layout": "V",
+        "gap": 10,
+        "w": 442,
+        "children": [
+         {
+          "type": "RECT",
+          "name": "Divider",
+          "w": 442,
+          "h": 2,
+          "fill": {
+           "var": "cozy/track"
+          }
+         },
+         {
+          "name": "Fish Header",
+          "layout": "H",
+          "w": 442,
+          "main": "SPACE_BETWEEN",
+          "cross": "CENTER",
+          "children": [
+           {
+            "type": "TEXT",
+            "text": "Fish at this depth",
+            "textStyle": "Aura Fishing/Heading",
+            "color": {
+             "var": "cozy/text"
+            },
+            "name": "Title"
+           },
+           {
+            "name": "Found Chip",
+            "layout": "H",
+            "pad": [
+             2,
+             10,
+             3,
+             10
+            ],
+            "radius": 999,
+            "fill": {
+             "var": "cozy/sky"
+            },
+            "children": [
+             {
+              "type": "TEXT",
+              "text": "4 / 7 found",
+              "textStyle": "Aura Fishing/Caption",
+              "color": {
+               "var": "cozy/on-accent"
+              },
+              "name": "Label"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "name": "Fish List [scroll]",
+          "layout": "V",
+          "gap": 8,
+          "w": 442,
+          "h": 292,
+          "clip": true,
+          "children": [
+           {
+            "name": "Row Stripe Bass",
+            "layout": "H",
+            "gap": 12,
+            "pad": 8,
+            "cross": "CENTER",
+            "radius": 16,
+            "w": 424,
+            "h": 66,
+            "fill": "FFFFFF",
+            "stroke": {
+             "var": "cozy/track"
+            },
+            "strokeW": 2,
+            "children": [
+             {
+              "name": "Slot",
+              "w": 50,
+              "h": 50,
+              "radius": 18,
+              "clip": true,
+              "fill": "FFFFFF",
+              "stroke": {
+               "var": "cozy/track"
+              },
+              "strokeW": 2,
+              "effects": [
+               {
+                "color": "3D4B5C",
+                "a": 0.08,
+                "y": 4,
+                "blur": 10
+               }
+              ],
+              "children": [
+               {
+                "type": "RECT",
+                "name": "Img fish/StripeBass",
+                "w": 39,
+                "h": 39,
+                "x": 6,
+                "y": 4
+               },
+               {
+                "type": "SVG",
+                "name": "Rarity Corner",
+                "w": 19,
+                "h": 19,
+                "x": 0,
+                "y": 0,
+                "svg": "<svg width=\"19\" height=\"19\" viewBox=\"0 0 34 34\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0H34L0 34Z\" fill=\"#9AA5B1\"/></svg>"
+               }
+              ]
+             },
+             {
+              "name": "Text",
+              "layout": "V",
+              "gap": 2,
+              "fillW": true,
+              "children": [
+               {
+                "type": "TEXT",
+                "text": "Stripe Bass",
+                "textStyle": "Aura Fishing/Heading",
+                "color": {
+                 "var": "cozy/text"
+                },
+                "name": "Name"
+               },
+               {
+                "type": "TEXT",
+                "text": "Caught",
+                "textStyle": "Aura Fishing/Caption",
+                "color": {
+                 "var": "cozy/subtext"
+                },
+                "name": "Sub"
+               }
+              ]
+             },
+             {
+              "type": "INSTANCE",
+              "ref": "3487:4328",
+              "variant": "Rarity=Common",
+              "name": "Tag Common"
+             }
+            ]
+           },
+           {
+            "name": "Row Tide Snapper",
+            "layout": "H",
+            "gap": 12,
+            "pad": 8,
+            "cross": "CENTER",
+            "radius": 16,
+            "w": 424,
+            "h": 66,
+            "fill": "FFFFFF",
+            "stroke": {
+             "var": "cozy/track"
+            },
+            "strokeW": 2,
+            "children": [
+             {
+              "name": "Slot",
+              "w": 50,
+              "h": 50,
+              "radius": 18,
+              "clip": true,
+              "fill": "FFFFFF",
+              "stroke": {
+               "var": "cozy/track"
+              },
+              "strokeW": 2,
+              "effects": [
+               {
+                "color": "3D4B5C",
+                "a": 0.08,
+                "y": 4,
+                "blur": 10
+               }
+              ],
+              "children": [
+               {
+                "type": "RECT",
+                "name": "Img fish/TideSnapper",
+                "w": 39,
+                "h": 39,
+                "x": 6,
+                "y": 4
+               },
+               {
+                "type": "SVG",
+                "name": "Rarity Corner",
+                "w": 19,
+                "h": 19,
+                "x": 0,
+                "y": 0,
+                "svg": "<svg width=\"19\" height=\"19\" viewBox=\"0 0 34 34\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0H34L0 34Z\" fill=\"#9AA5B1\"/></svg>"
+               }
+              ]
+             },
+             {
+              "name": "Text",
+              "layout": "V",
+              "gap": 2,
+              "fillW": true,
+              "children": [
+               {
+                "type": "TEXT",
+                "text": "Tide Snapper",
+                "textStyle": "Aura Fishing/Heading",
+                "color": {
+                 "var": "cozy/text"
+                },
+                "name": "Name"
+               },
+               {
+                "type": "TEXT",
+                "text": "Caught",
+                "textStyle": "Aura Fishing/Caption",
+                "color": {
+                 "var": "cozy/subtext"
+                },
+                "name": "Sub"
+               }
+              ]
+             },
+             {
+              "type": "INSTANCE",
+              "ref": "3487:4328",
+              "variant": "Rarity=Common",
+              "name": "Tag Common"
+             }
+            ]
+           },
+           {
+            "name": "Row Armored Crab",
+            "layout": "H",
+            "gap": 12,
+            "pad": 8,
+            "cross": "CENTER",
+            "radius": 16,
+            "w": 424,
+            "h": 66,
+            "fill": "FFFFFF",
+            "stroke": {
+             "var": "cozy/track"
+            },
+            "strokeW": 2,
+            "children": [
+             {
+              "name": "Slot",
+              "w": 50,
+              "h": 50,
+              "radius": 18,
+              "clip": true,
+              "fill": "FFFFFF",
+              "stroke": {
+               "var": "cozy/track"
+              },
+              "strokeW": 2,
+              "effects": [
+               {
+                "color": "3D4B5C",
+                "a": 0.08,
+                "y": 4,
+                "blur": 10
+               }
+              ],
+              "children": [
+               {
+                "type": "RECT",
+                "name": "Img fish/ArmoredCrab",
+                "w": 39,
+                "h": 39,
+                "x": 6,
+                "y": 4
+               },
+               {
+                "type": "SVG",
+                "name": "Rarity Corner",
+                "w": 19,
+                "h": 19,
+                "x": 0,
+                "y": 0,
+                "svg": "<svg width=\"19\" height=\"19\" viewBox=\"0 0 34 34\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0H34L0 34Z\" fill=\"#5CC98A\"/></svg>"
+               }
+              ]
+             },
+             {
+              "name": "Text",
+              "layout": "V",
+              "gap": 2,
+              "fillW": true,
+              "children": [
+               {
+                "type": "TEXT",
+                "text": "Armored Crab",
+                "textStyle": "Aura Fishing/Heading",
+                "color": {
+                 "var": "cozy/text"
+                },
+                "name": "Name"
+               },
+               {
+                "type": "TEXT",
+                "text": "Caught",
+                "textStyle": "Aura Fishing/Caption",
+                "color": {
+                 "var": "cozy/subtext"
+                },
+                "name": "Sub"
+               }
+              ]
+             },
+             {
+              "type": "INSTANCE",
+              "ref": "3487:4328",
+              "variant": "Rarity=Uncommon",
+              "name": "Tag Uncommon"
+             }
+            ]
+           },
+           {
+            "name": "Row Mystery Uncommon",
+            "layout": "H",
+            "gap": 12,
+            "pad": 8,
+            "cross": "CENTER",
+            "radius": 16,
+            "w": 424,
+            "h": 66,
+            "fill": {
+             "var": "cozy/sand"
+            },
+            "stroke": {
+             "var": "cozy/track"
+            },
+            "strokeW": 2,
+            "children": [
+             {
+              "name": "Slot",
+              "w": 50,
+              "h": 50,
+              "radius": 18,
+              "clip": true,
+              "fill": "F3E9D8",
+              "stroke": {
+               "var": "cozy/track"
+              },
+              "strokeW": 2,
+              "effects": [],
+              "children": [
+               {
+                "type": "RECT",
+                "name": "Img fish/MysteryFish",
+                "w": 39,
+                "h": 39,
+                "x": 6,
+                "y": 4
+               },
+               {
+                "type": "SVG",
+                "name": "Rarity Corner",
+                "w": 19,
+                "h": 19,
+                "x": 0,
+                "y": 0,
+                "svg": "<svg width=\"19\" height=\"19\" viewBox=\"0 0 34 34\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0H34L0 34Z\" fill=\"#5CC98A\"/></svg>"
+               }
+              ]
+             },
+             {
+              "name": "Text",
+              "layout": "V",
+              "gap": 2,
+              "fillW": true,
+              "children": [
+               {
+                "type": "TEXT",
+                "text": "???",
+                "textStyle": "Aura Fishing/Heading",
+                "color": {
+                 "var": "cozy/subtext"
+                },
+                "name": "Name"
+               },
+               {
+                "type": "TEXT",
+                "text": "Not caught yet",
+                "textStyle": "Aura Fishing/Caption",
+                "color": {
+                 "var": "cozy/subtext"
+                },
+                "name": "Sub"
+               }
+              ]
+             },
+             {
+              "type": "INSTANCE",
+              "ref": "3487:4328",
+              "variant": "Rarity=Uncommon",
+              "name": "Tag Uncommon"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "TEXT",
+          "text": "Scroll for more  |  7 species live here",
+          "textStyle": "Aura Fishing/Caption",
+          "color": {
+           "var": "cozy/subtext"
+          },
+          "name": "Hint",
+          "align": "CENTER",
+          "w": 442
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Option C - Wide Two-Pane",
+    "layout": "V",
+    "gap": 14,
+    "pad": 24,
+    "radius": 24,
+    "fill": {
+     "var": "cozy/sand"
+    },
+    "stroke": {
+     "var": "cozy/track"
+    },
+    "strokeW": 2,
+    "x": 1224,
+    "y": 150,
+    "children": [
+     {
+      "type": "TEXT",
+      "text": "C. Wide Two-Pane",
+      "textStyle": "Aura Fishing/Title",
+      "color": {
+       "var": "cozy/text"
+      },
+      "name": "Title"
+     },
+     {
+      "type": "TEXT",
+      "text": "Landscape popup: controls on the left, fish cards (slot + name + rarity tag) on the right. Best on PC/tablet; on phones it scales down with the popup.",
+      "textStyle": "Aura Fishing/Small",
+      "color": {
+       "var": "cozy/subtext"
+      },
+      "name": "Desc",
+      "w": 760
+     },
+     {
+      "name": "Cast Popup C",
+      "layout": "V",
+      "gap": 14,
+      "pad": 16,
+      "w": 760,
+      "radius": 28,
+      "fill": {
+       "var": "cozy/panel"
+      },
+      "stroke": {
+       "var": "cozy/track"
+      },
+      "strokeW": 2,
+      "effects": [
+       {
+        "color": "3D4B5C",
+        "a": 0.1,
+        "y": 6,
+        "blur": 18
+       }
+      ],
+      "children": [
+       {
+        "name": "Header",
+        "layout": "H",
+        "w": 728,
+        "main": "SPACE_BETWEEN",
+        "cross": "CENTER",
+        "children": [
+         {
+          "name": "Title",
+          "layout": "H",
+          "gap": 8,
+          "cross": "CENTER",
+          "children": [
+           {
+            "type": "RECT",
+            "name": "Img ui/status/bobber",
+            "w": 34,
+            "h": 34
+           },
+           {
+            "type": "TEXT",
+            "text": "Cast",
+            "font": {
+             "family": "Fredoka One",
+             "style": "Regular"
+            },
+            "size": 26,
+            "color": "3D4B5C",
+            "name": "Title"
+           }
+          ]
+         },
+         {
+          "type": "INSTANCE",
+          "ref": "3487:4298",
+          "variant": "Style=Danger",
+          "texts": {
+           "Label": "X"
+          },
+          "name": "Btn Close"
+         }
+        ]
+       },
+       {
+        "name": "Body",
+        "layout": "H",
+        "gap": 18,
+        "cross": "MIN",
+        "children": [
+         {
+          "name": "Controls",
+          "layout": "V",
+          "gap": 12,
+          "w": 330,
+          "children": [
+           {
+            "name": "Readout",
+            "layout": "H",
+            "gap": 14,
+            "w": 330,
+            "main": "CENTER",
+            "cross": "CENTER",
+            "children": [
+             {
+              "name": "Btn Less",
+              "w": 44,
+              "h": 44,
+              "radius": 14,
+              "fill": {
+               "var": "cozy/sand"
+              },
+              "stroke": {
+               "var": "cozy/track"
+              },
+              "strokeW": 2,
+              "strokeSides": {
+               "b": 4
+              },
+              "layout": "H",
+              "main": "CENTER",
+              "cross": "CENTER",
+              "children": [
+               {
+                "type": "TEXT",
+                "text": "<",
+                "font": {
+                 "family": "Fredoka One",
+                 "style": "Regular"
+                },
+                "size": 26,
+                "color": "3D4B5C",
+                "name": "Label"
+               }
+              ]
+             },
+             {
+              "type": "TEXT",
+              "text": "80m",
+              "font": {
+               "family": "Fredoka One",
+               "style": "Regular"
+              },
+              "size": 44,
+              "color": "3D4B5C",
+              "name": "Depth"
+             },
+             {
+              "name": "Zone",
+              "layout": "H",
+              "pad": [
+               3,
+               10,
+               3,
+               10
+              ],
+              "radius": 999,
+              "fill": {
+               "var": "cozy/sky"
+              },
+              "children": [
+               {
+                "type": "TEXT",
+                "text": "MID WATER",
+                "textStyle": "Aura Fishing/Caption",
+                "color": {
+                 "var": "cozy/on-accent"
+                },
+                "name": "Label"
+               }
+              ]
+             },
+             {
+              "name": "Btn More",
+              "w": 44,
+              "h": 44,
+              "radius": 14,
+              "fill": {
+               "var": "cozy/sand"
+              },
+              "stroke": {
+               "var": "cozy/track"
+              },
+              "strokeW": 2,
+              "strokeSides": {
+               "b": 4
+              },
+              "layout": "H",
+              "main": "CENTER",
+              "cross": "CENTER",
+              "children": [
+               {
+                "type": "TEXT",
+                "text": ">",
+                "font": {
+                 "family": "Fredoka One",
+                 "style": "Regular"
+                },
+                "size": 26,
+                "color": "3D4B5C",
+                "name": "Label"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "name": "Slider Holder",
+            "w": 330,
+            "h": 34,
+            "children": [
+             {
+              "name": "Slider",
+              "x": 0,
+              "y": 8,
+              "w": 330,
+              "h": 18,
+              "radius": 999,
+              "fill": {
+               "var": "cozy/track"
+              },
+              "clip": true,
+              "children": [
+               {
+                "type": "RECT",
+                "name": "Band",
+                "x": 0,
+                "y": 0,
+                "w": 111,
+                "h": 18,
+                "fill": "D3ECFA"
+               },
+               {
+                "type": "RECT",
+                "name": "Band",
+                "x": 110,
+                "y": 0,
+                "w": 111,
+                "h": 18,
+                "fill": "9AD4F5"
+               },
+               {
+                "type": "RECT",
+                "name": "Band",
+                "x": 220,
+                "y": 0,
+                "w": 111,
+                "h": 18,
+                "fill": "6FB0E6"
+               }
+              ]
+             },
+             {
+              "name": "Knob",
+              "x": 161,
+              "y": 2,
+              "w": 30,
+              "h": 30,
+              "radius": 999,
+              "fill": "FFFFFF",
+              "stroke": "6BB3DE",
+              "strokeW": 3
+             }
+            ]
+           },
+           {
+            "name": "Scale",
+            "layout": "H",
+            "w": 330,
+            "main": "SPACE_BETWEEN",
+            "children": [
+             {
+              "type": "TEXT",
+              "text": "0m",
+              "textStyle": "Aura Fishing/Caption",
+              "color": {
+               "var": "cozy/subtext"
+              },
+              "name": "Min"
+             },
+             {
+              "type": "TEXT",
+              "text": "Shallow  |  Mid Water",
+              "textStyle": "Aura Fishing/Caption",
+              "color": {
+               "var": "cozy/subtext"
+              },
+              "name": "Zones"
+             },
+             {
+              "type": "TEXT",
+              "text": "150m (line)",
+              "textStyle": "Aura Fishing/Caption",
+              "color": {
+               "var": "cozy/subtext"
+              },
+              "name": "Max"
+             }
+            ]
+           },
+           {
+            "name": "Presets",
+            "layout": "H",
+            "gap": 8,
+            "w": 330,
+            "children": [
+             {
+              "type": "INSTANCE",
+              "ref": "3487:4298",
+              "variant": "Style=Ghost",
+              "texts": {
+               "Label": "Shallow"
+              },
+              "name": "Btn Preset Shallow",
+              "fillW": true
+             },
+             {
+              "type": "INSTANCE",
+              "ref": "3487:4298",
+              "variant": "Style=Primary",
+              "texts": {
+               "Label": "Mid"
+              },
+              "name": "Btn Preset Mid",
+              "fillW": true
+             },
+             {
+              "type": "INSTANCE",
+              "ref": "3487:4298",
+              "variant": "Style=Ghost",
+              "texts": {
+               "Label": "Max"
+              },
+              "name": "Btn Preset Max",
+              "fillW": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "name": "Fish At Depth",
+          "layout": "V",
+          "gap": 12,
+          "w": 360,
+          "pad": 14,
+          "radius": 20,
+          "fill": {
+           "var": "cozy/sand"
+          },
+          "stroke": {
+           "var": "cozy/track"
+          },
+          "strokeW": 2,
+          "children": [
+           {
+            "name": "Fish Header",
+            "layout": "H",
+            "w": 332,
+            "main": "SPACE_BETWEEN",
+            "cross": "CENTER",
+            "children": [
+             {
+              "type": "TEXT",
+              "text": "Fish at this depth",
+              "textStyle": "Aura Fishing/Heading",
+              "color": {
+               "var": "cozy/text"
+              },
+              "name": "Title"
+             },
+             {
+              "name": "Found Chip",
+              "layout": "H",
+              "pad": [
+               2,
+               10,
+               3,
+               10
+              ],
+              "radius": 999,
+              "fill": {
+               "var": "cozy/sky"
+              },
+              "children": [
+               {
+                "type": "TEXT",
+                "text": "4 / 7 found",
+                "textStyle": "Aura Fishing/Caption",
+                "color": {
+                 "var": "cozy/on-accent"
+                },
+                "name": "Label"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "name": "Fish Grid",
+            "layout": "H",
+            "wrap": true,
+            "gap": 10,
+            "rowGap": 12,
+            "w": 332,
+            "children": [
+             {
+              "name": "Card Stripe Bass",
+              "layout": "V",
+              "gap": 4,
+              "cross": "CENTER",
+              "w": 100,
+              "children": [
+               {
+                "name": "Slot Stripe Bass",
+                "w": 88,
+                "h": 88,
+                "radius": 18,
+                "clip": true,
+                "fill": "FFFFFF",
+                "stroke": {
+                 "var": "cozy/track"
+                },
+                "strokeW": 2,
+                "effects": [
+                 {
+                  "color": "3D4B5C",
+                  "a": 0.08,
+                  "y": 4,
+                  "blur": 10
+                 }
+                ],
+                "children": [
+                 {
+                  "type": "RECT",
+                  "name": "Img fish/StripeBass",
+                  "w": 69,
+                  "h": 69,
+                  "x": 10,
+                  "y": 8
+                 },
+                 {
+                  "type": "SVG",
+                  "name": "Rarity Corner",
+                  "w": 33,
+                  "h": 33,
+                  "x": 0,
+                  "y": 0,
+                  "svg": "<svg width=\"33\" height=\"33\" viewBox=\"0 0 34 34\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0H34L0 34Z\" fill=\"#9AA5B1\"/></svg>"
+                 }
+                ]
+               },
+               {
+                "type": "TEXT",
+                "text": "Stripe Bass",
+                "textStyle": "Aura Fishing/Caption",
+                "color": {
+                 "var": "cozy/text"
+                },
+                "name": "Name",
+                "align": "CENTER",
+                "w": 100
+               },
+               {
+                "type": "INSTANCE",
+                "ref": "3487:4328",
+                "variant": "Rarity=Common",
+                "name": "Tag Common"
+               }
+              ]
+             },
+             {
+              "name": "Card Tide Snapper",
+              "layout": "V",
+              "gap": 4,
+              "cross": "CENTER",
+              "w": 100,
+              "children": [
+               {
+                "name": "Slot Tide Snapper",
+                "w": 88,
+                "h": 88,
+                "radius": 18,
+                "clip": true,
+                "fill": "FFFFFF",
+                "stroke": {
+                 "var": "cozy/track"
+                },
+                "strokeW": 2,
+                "effects": [
+                 {
+                  "color": "3D4B5C",
+                  "a": 0.08,
+                  "y": 4,
+                  "blur": 10
+                 }
+                ],
+                "children": [
+                 {
+                  "type": "RECT",
+                  "name": "Img fish/TideSnapper",
+                  "w": 69,
+                  "h": 69,
+                  "x": 10,
+                  "y": 8
+                 },
+                 {
+                  "type": "SVG",
+                  "name": "Rarity Corner",
+                  "w": 33,
+                  "h": 33,
+                  "x": 0,
+                  "y": 0,
+                  "svg": "<svg width=\"33\" height=\"33\" viewBox=\"0 0 34 34\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0H34L0 34Z\" fill=\"#9AA5B1\"/></svg>"
+                 }
+                ]
+               },
+               {
+                "type": "TEXT",
+                "text": "Tide Snapper",
+                "textStyle": "Aura Fishing/Caption",
+                "color": {
+                 "var": "cozy/text"
+                },
+                "name": "Name",
+                "align": "CENTER",
+                "w": 100
+               },
+               {
+                "type": "INSTANCE",
+                "ref": "3487:4328",
+                "variant": "Rarity=Common",
+                "name": "Tag Common"
+               }
+              ]
+             },
+             {
+              "name": "Card Armored Crab",
+              "layout": "V",
+              "gap": 4,
+              "cross": "CENTER",
+              "w": 100,
+              "children": [
+               {
+                "name": "Slot Armored Crab",
+                "w": 88,
+                "h": 88,
+                "radius": 18,
+                "clip": true,
+                "fill": "FFFFFF",
+                "stroke": {
+                 "var": "cozy/track"
+                },
+                "strokeW": 2,
+                "effects": [
+                 {
+                  "color": "3D4B5C",
+                  "a": 0.08,
+                  "y": 4,
+                  "blur": 10
+                 }
+                ],
+                "children": [
+                 {
+                  "type": "RECT",
+                  "name": "Img fish/ArmoredCrab",
+                  "w": 69,
+                  "h": 69,
+                  "x": 10,
+                  "y": 8
+                 },
+                 {
+                  "type": "SVG",
+                  "name": "Rarity Corner",
+                  "w": 33,
+                  "h": 33,
+                  "x": 0,
+                  "y": 0,
+                  "svg": "<svg width=\"33\" height=\"33\" viewBox=\"0 0 34 34\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0H34L0 34Z\" fill=\"#5CC98A\"/></svg>"
+                 }
+                ]
+               },
+               {
+                "type": "TEXT",
+                "text": "Armored Crab",
+                "textStyle": "Aura Fishing/Caption",
+                "color": {
+                 "var": "cozy/text"
+                },
+                "name": "Name",
+                "align": "CENTER",
+                "w": 100
+               },
+               {
+                "type": "INSTANCE",
+                "ref": "3487:4328",
+                "variant": "Rarity=Uncommon",
+                "name": "Tag Uncommon"
+               }
+              ]
+             },
+             {
+              "name": "Card Mystery Uncommon",
+              "layout": "V",
+              "gap": 4,
+              "cross": "CENTER",
+              "w": 100,
+              "children": [
+               {
+                "name": "Slot Mystery Uncommon",
+                "w": 88,
+                "h": 88,
+                "radius": 18,
+                "clip": true,
+                "fill": "F3E9D8",
+                "stroke": {
+                 "var": "cozy/track"
+                },
+                "strokeW": 2,
+                "effects": [],
+                "children": [
+                 {
+                  "type": "RECT",
+                  "name": "Img fish/MysteryFish",
+                  "w": 69,
+                  "h": 69,
+                  "x": 10,
+                  "y": 8
+                 },
+                 {
+                  "type": "SVG",
+                  "name": "Rarity Corner",
+                  "w": 33,
+                  "h": 33,
+                  "x": 0,
+                  "y": 0,
+                  "svg": "<svg width=\"33\" height=\"33\" viewBox=\"0 0 34 34\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0H34L0 34Z\" fill=\"#5CC98A\"/></svg>"
+                 }
+                ]
+               },
+               {
+                "type": "TEXT",
+                "text": "???",
+                "textStyle": "Aura Fishing/Caption",
+                "color": {
+                 "var": "cozy/subtext"
+                },
+                "name": "Name",
+                "align": "CENTER",
+                "w": 100
+               },
+               {
+                "type": "INSTANCE",
+                "ref": "3487:4328",
+                "variant": "Rarity=Uncommon",
+                "name": "Tag Uncommon"
+               }
+              ]
+             },
+             {
+              "name": "Card Moon Jelly",
+              "layout": "V",
+              "gap": 4,
+              "cross": "CENTER",
+              "w": 100,
+              "children": [
+               {
+                "name": "Slot Moon Jelly",
+                "w": 88,
+                "h": 88,
+                "radius": 18,
+                "clip": true,
+                "fill": "FFFFFF",
+                "stroke": {
+                 "var": "cozy/track"
+                },
+                "strokeW": 2,
+                "effects": [
+                 {
+                  "color": "3D4B5C",
+                  "a": 0.08,
+                  "y": 4,
+                  "blur": 10
+                 }
+                ],
+                "children": [
+                 {
+                  "type": "RECT",
+                  "name": "Img fish/MoonJelly",
+                  "w": 69,
+                  "h": 69,
+                  "x": 10,
+                  "y": 8
+                 },
+                 {
+                  "type": "SVG",
+                  "name": "Rarity Corner",
+                  "w": 33,
+                  "h": 33,
+                  "x": 0,
+                  "y": 0,
+                  "svg": "<svg width=\"33\" height=\"33\" viewBox=\"0 0 34 34\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0H34L0 34Z\" fill=\"#5AA9F0\"/></svg>"
+                 }
+                ]
+               },
+               {
+                "type": "TEXT",
+                "text": "Moon Jelly",
+                "textStyle": "Aura Fishing/Caption",
+                "color": {
+                 "var": "cozy/text"
+                },
+                "name": "Name",
+                "align": "CENTER",
+                "w": 100
+               },
+               {
+                "type": "INSTANCE",
+                "ref": "3487:4328",
+                "variant": "Rarity=Rare",
+                "name": "Tag Rare"
+               }
+              ]
+             },
+             {
+              "name": "Card Mystery Rare",
+              "layout": "V",
+              "gap": 4,
+              "cross": "CENTER",
+              "w": 100,
+              "children": [
+               {
+                "name": "Slot Mystery Rare",
+                "w": 88,
+                "h": 88,
+                "radius": 18,
+                "clip": true,
+                "fill": "F3E9D8",
+                "stroke": {
+                 "var": "cozy/track"
+                },
+                "strokeW": 2,
+                "effects": [],
+                "children": [
+                 {
+                  "type": "RECT",
+                  "name": "Img fish/MysteryFish",
+                  "w": 69,
+                  "h": 69,
+                  "x": 10,
+                  "y": 8
+                 },
+                 {
+                  "type": "SVG",
+                  "name": "Rarity Corner",
+                  "w": 33,
+                  "h": 33,
+                  "x": 0,
+                  "y": 0,
+                  "svg": "<svg width=\"33\" height=\"33\" viewBox=\"0 0 34 34\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0H34L0 34Z\" fill=\"#5AA9F0\"/></svg>"
+                 }
+                ]
+               },
+               {
+                "type": "TEXT",
+                "text": "???",
+                "textStyle": "Aura Fishing/Caption",
+                "color": {
+                 "var": "cozy/subtext"
+                },
+                "name": "Name",
+                "align": "CENTER",
+                "w": 100
+               },
+               {
+                "type": "INSTANCE",
+                "ref": "3487:4328",
+                "variant": "Rarity=Rare",
+                "name": "Tag Rare"
+               }
+              ]
+             },
+             {
+              "name": "Card Mystery Legendary",
+              "layout": "V",
+              "gap": 4,
+              "cross": "CENTER",
+              "w": 100,
+              "children": [
+               {
+                "name": "Slot Mystery Legendary",
+                "w": 88,
+                "h": 88,
+                "radius": 18,
+                "clip": true,
+                "fill": "F3E9D8",
+                "stroke": {
+                 "var": "cozy/track"
+                },
+                "strokeW": 2,
+                "effects": [],
+                "children": [
+                 {
+                  "type": "RECT",
+                  "name": "Img fish/MysteryFish",
+                  "w": 69,
+                  "h": 69,
+                  "x": 10,
+                  "y": 8
+                 },
+                 {
+                  "type": "SVG",
+                  "name": "Rarity Corner",
+                  "w": 33,
+                  "h": 33,
+                  "x": 0,
+                  "y": 0,
+                  "svg": "<svg width=\"33\" height=\"33\" viewBox=\"0 0 34 34\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0H34L0 34Z\" fill=\"#F2A93B\"/></svg>"
+                 }
+                ]
+               },
+               {
+                "type": "TEXT",
+                "text": "???",
+                "textStyle": "Aura Fishing/Caption",
+                "color": {
+                 "var": "cozy/subtext"
+                },
+                "name": "Name",
+                "align": "CENTER",
+                "w": 100
+               },
+               {
+                "type": "INSTANCE",
+                "ref": "3487:4328",
+                "variant": "Rarity=Legendary",
+                "name": "Tag Legendary"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

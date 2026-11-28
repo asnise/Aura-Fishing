@@ -69,7 +69,6 @@ function Make.MenuTile(tileName: string?, iconKey: string?, tint: Color3?): Text
 		BackgroundTransparency = 1,
 		Text = "",
 		AutoButtonColor = false,
-		[New.Children] = { New("UIScale", { Name = "Pop" }) },
 	}) :: TextButton
 	b:SetAttribute("MenuTile", true)
 	local tile = New("Frame", {
@@ -118,80 +117,233 @@ function Make.NotifyPill(): TextLabel
 	}) :: TextLabel
 end
 
--- Catch result card (Figma 04 · Catch Result, node 3492:16817): 400x404, children at Figma positions
--- (no UIListLayout: the 9-slice Shadow child would be laid out as a list item).
---   Tags (Rarity badge, New pill, Mutation icon) / Picture (fish art 356x150) / FishName (Fredoka 40, rarity colour)
---   / Meta badges (kg, mode, PERFECT, HOTSPOT) / Divider / Rewards (Coins + Gems chips) / Breakdown badges (x multipliers)
+-- Catch result card (Figma 04G/04H Option D "Compact Identity Row + Bonus Strip"):
+--   Glass backdrop (424 wide, AutomaticSize Y, slice_shadow_glass) -> Card (CanvasGroup 400 wide, r34)
+--   -> SkyHeader (170h, sky gradient, bubbles, sparkles, New pill, MutationBadge orb, Picture, Wave)
+--   -> Body (IdentityRow [Rarity, Weight, Hotspot], FishName, Divider, Rewards [Coins, Gems], Bonuses [wrap])
 function Make.CatchCard(): Frame
-	local card = New("Frame", {
+	local WHITE = Color3.new(1, 1, 1)
+	local RARE = Color3.fromRGB(90, 169, 240) -- sample only (Rarities.Rare); HUD.ShowCatch sets the real rarity colour
+	local GLOWING = Color3.fromRGB(60, 196, 176)
+	local CARD_W, SKY_H, PAD_X = 400, 170, 22
+
+	local root = New("Frame", {
 		Name = "CatchCard",
-		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.new(0.5, 0, 0, 72), -- Figma y 130 minus the 58px top bar
-		Size = UDim2.fromOffset(400, 404), -- HUD.ShowCatch drops 29px when the Breakdown row is hidden
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromOffset(CARD_W + 24, 375), -- synced to Card.AbsoluteSize.Y + 24 by HUD.ShowCatch
+		BackgroundTransparency = 1,
+	})
+
+	local backdrop = New("Frame", {
+		Name = "Backdrop",
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = WHITE,
+		BackgroundTransparency = 0.42,
+		ZIndex = 1,
+		Parent = root,
+		[New.Children] = { New.Corner(46), New.Stroke(WHITE, 2) },
+	})
+	New.Shadow(backdrop, "slice_shadow_glass")
+
+	local card = New("CanvasGroup", {
+		Name = "Card",
+		Position = UDim2.fromOffset(12, 12),
+		Size = UDim2.fromOffset(CARD_W, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
 		BackgroundColor3 = T.Panel,
+		BorderSizePixel = 0,
+		ZIndex = 2,
+		Parent = root,
 		[New.Children] = {
-			New.Corner(T.RadiusWindow),
-			New.Stroke(),
+			New.Corner(34),
+			New("UIListLayout", { FillDirection = Enum.FillDirection.Vertical, SortOrder = Enum.SortOrder.LayoutOrder }),
 		},
 	})
-	local X, W = 24, 352 -- content inset (Figma pad 22 + 2px border) and width
-	New.Shadow(card, "slice_shadow_window") -- Figma drop shadow r18 y6 10% (same as the windows, radius 24)
 
-	local function row(name: string, y: number, h: number, gap: number): Frame
-		return New("Frame", {
-			Name = name,
-			Position = UDim2.fromOffset(X, y),
-			Size = UDim2.fromOffset(W, h),
-			BackgroundTransparency = 1,
-			Parent = card,
-			[New.Children] = {
-				New("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, gap), VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }),
-			},
-		}) :: Frame
-	end
-
-	local tags = row("Tags", 24, 30, 8)
-	local function pill(name: string, text: string, color: Color3, order: number)
-		New("TextLabel", {
-			Name = name,
-			Size = UDim2.fromOffset(0, 20),
-			AutomaticSize = Enum.AutomaticSize.X,
-			BackgroundColor3 = color,
-			Text = text,
-			TextColor3 = T.OnAccent,
-			FontFace = T.FontBadge,
-			TextSize = New.FigmaSize(T.FontBadge, 12),
-			LayoutOrder = order,
-			Parent = tags,
-			[New.Children] = { New.Pill(), New("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) }) },
+	-- Sky gradient header with bubbles, sparkles, floating fish art, and scalloped wave edge
+	local sky = New("Frame", {
+		Name = "SkyHeader",
+		Size = UDim2.fromOffset(CARD_W, SKY_H),
+		BackgroundColor3 = WHITE,
+		BorderSizePixel = 0,
+		LayoutOrder = 1,
+		Parent = card,
+		[New.Children] = {
+			New("UIGradient", { Rotation = 90, Color = ColorSequence.new(T.HubSkyTop, T.HubSkyBottom) }),
+		},
+	})
+	for _, b in { { 32, 22, 12 }, { 66, 98, 8 }, { 344, 118, 14 }, { 98, 128, 9 } } do
+		New("Frame", {
+			Name = "Bubble",
+			Position = UDim2.fromOffset(b[1], b[2]),
+			Size = UDim2.fromOffset(b[3], b[3]),
+			BackgroundColor3 = WHITE,
+			BackgroundTransparency = 0.58,
+			ZIndex = 2,
+			Parent = sky,
+			[New.Children] = { New.Pill() },
 		})
 	end
-	local RARE = Color3.fromRGB(90, 169, 240) -- sample only (Rarities.Rare); HUD.ShowCatch sets the real rarity colour
-	pill("Rarity", "RARE", RARE, 1)
-	pill("New", "NEW!", T.Accent, 2)
-	New.Image({ Name = "Mutation", Key = "fish/mut_glowing", Fallback = T.Good, Size = UDim2.fromOffset(30, 30), LayoutOrder = 3, Parent = tags })
+	for _, sp in {
+		{ "Sparkle1", 42, 64, 18, Color3.fromRGB(255, 229, 154) },
+		{ "Sparkle2", 304, 82, 14, WHITE },
+	} do
+		local sImg = New.Image({
+			Name = sp[1],
+			Key = "icon_sparkle",
+			Tint = sp[5],
+			Fallback = WHITE,
+			Position = UDim2.fromOffset(sp[2], sp[3]),
+			Size = UDim2.fromOffset(sp[4], sp[4]),
+			ZIndex = 2,
+			Parent = sky,
+		})
+		local sfb = sImg:FindFirstChild("Fallback") :: Frame?
+		if sfb then
+			sfb.BackgroundTransparency = 1
+		end
+	end
 
-	New.Image({ Name = "Picture", Key = "fish/GlowEel", Fallback = T.PanelLight, FallbackText = "?", Position = UDim2.fromOffset(X, 62), Size = UDim2.fromOffset(W, 150), Parent = card })
-	local fb = card.Picture:FindFirstChild("Fallback")
+	New("TextLabel", {
+		Name = "New",
+		Position = UDim2.fromOffset(PAD_X, 18),
+		Size = UDim2.fromOffset(0, 22),
+		AutomaticSize = Enum.AutomaticSize.X,
+		BackgroundColor3 = T.Accent,
+		Text = "NEW!",
+		TextColor3 = T.OnAccent,
+		FontFace = T.FontBadge,
+		TextSize = New.FigmaSize(T.FontBadge, 12),
+		ZIndex = 4,
+		Parent = sky,
+		[New.Children] = { New.Pill(), New("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) }) },
+	})
+
+	local mutBadge = New("Frame", {
+		Name = "MutationBadge",
+		Position = UDim2.fromOffset(CARD_W - PAD_X - 42, 14),
+		Size = UDim2.fromOffset(42, 42),
+		BackgroundColor3 = T.TintMint,
+		ZIndex = 4,
+		Parent = sky,
+		[New.Children] = { New.Pill(), New.Stroke(WHITE, 3) },
+	})
+	New.Image({
+		Name = "Icon",
+		Key = "fish/mut_glowing",
+		Fallback = GLOWING,
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromOffset(26, 26),
+		ZIndex = 4,
+		Parent = mutBadge,
+	})
+
+	New.Image({
+		Name = "Picture",
+		Key = "fish/GlowEel",
+		Fallback = T.PanelLight,
+		FallbackText = "?",
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.new(0.5, 0, 0, 18),
+		Size = UDim2.fromOffset(214, 134),
+		ZIndex = 3,
+		Parent = sky,
+	})
+	local fb = sky.Picture:FindFirstChild("Fallback")
 	if fb then
 		fb.Label.TextColor3 = T.SubText
 	end
 
+	local wave = New.Image({
+		Name = "Wave",
+		Key = "shape_wave_catch",
+		Tint = T.Panel,
+		Fallback = T.Panel,
+		Position = UDim2.fromOffset(0, SKY_H - 21),
+		Size = UDim2.fromOffset(CARD_W, 22),
+		ScaleType = Enum.ScaleType.Stretch,
+		ZIndex = 4,
+		Parent = sky,
+	})
+	local wfb = wave:FindFirstChild("Fallback")
+	if wfb then
+		wfb:FindFirstChildOfClass("UICorner"):Destroy()
+	end
+
+	-- Cream body (left-aligned, automatic height for wrapped titles / bonuses)
+	local body = New("Frame", {
+		Name = "Body",
+		Size = UDim2.fromOffset(CARD_W, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		BackgroundTransparency = 1,
+		LayoutOrder = 2,
+		Parent = card,
+		[New.Children] = {
+			New("UIPadding", { PaddingTop = UDim.new(0, 4), PaddingBottom = UDim.new(0, 20), PaddingLeft = UDim.new(0, PAD_X), PaddingRight = UDim.new(0, PAD_X) }),
+			New("UIListLayout", { FillDirection = Enum.FillDirection.Vertical, Padding = UDim.new(0, 9), HorizontalAlignment = Enum.HorizontalAlignment.Left, SortOrder = Enum.SortOrder.LayoutOrder }),
+		},
+	})
+
+	local function pill(parent: Instance, name: string, text: string, color: Color3, fg: Color3?, order: number): TextLabel
+		return New("TextLabel", {
+			Name = name,
+			Size = UDim2.fromOffset(0, 21),
+			AutomaticSize = Enum.AutomaticSize.X,
+			BackgroundColor3 = color,
+			Text = text,
+			TextColor3 = fg or T.OnAccent,
+			FontFace = T.FontBadge,
+			TextSize = New.FigmaSize(T.FontBadge, 11),
+			LayoutOrder = order,
+			Parent = parent,
+			[New.Children] = { New.Pill(), New("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) }) },
+		}) :: TextLabel
+	end
+
+	local idRow = New("Frame", {
+		Name = "IdentityRow",
+		Size = UDim2.new(1, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		BackgroundTransparency = 1,
+		LayoutOrder = 1,
+		Parent = body,
+		[New.Children] = {
+			New("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Wraps = true, Padding = UDim.new(0, 6), VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }),
+		},
+	})
+	pill(idRow, "Rarity", "RARE", RARE, T.OnAccent, 1)
+	pill(idRow, "Weight", "4.2 kg", T.PanelLight, T.Text, 2)
+	pill(idRow, "Hotspot", "HOTSPOT", T.Gold, T.OnAccent, 3)
+
 	New.Title({
 		Name = "FishName",
-		Position = UDim2.fromOffset(X, 220),
-		Size = UDim2.fromOffset(W, 44),
+		Size = UDim2.new(1, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
 		Text = "Glowing Glow Eel",
 		TextColor3 = RARE,
 		TextXAlignment = Enum.TextXAlignment.Left,
-		MaxTextSize = New.FigmaSize(T.Font, 40), -- scales down for long names
-		Parent = card,
+		TextWrapped = true,
+		TextScaled = false,
+		TextSize = New.FigmaSize(T.Font, 32),
+		MaxTextSize = New.FigmaSize(T.Font, 32),
+		LayoutOrder = 2,
+		Parent = body,
 	})
-	local meta = New.BadgeSlots(4, { Name = "Meta", Position = UDim2.fromOffset(X, 272), Size = UDim2.fromOffset(W, 21), Parent = card })
-	New.SetBadges(meta, { { Text = "4.2 kg" }, { Text = "Manual", Color = T.Sky }, { Text = "PERFECT", Color = T.Gold }, { Text = "HOTSPOT", Color = T.Gold } })
-	New("Frame", { Name = "Divider", Position = UDim2.fromOffset(X, 301), Size = UDim2.fromOffset(W, 2), BackgroundColor3 = T.Track, BorderSizePixel = 0, Parent = card })
 
-	local rewards = row("Rewards", 311, 40, 10)
+	New("Frame", { Name = "Divider", Size = UDim2.new(1, 0, 0, 2), BackgroundColor3 = T.Track, BorderSizePixel = 0, LayoutOrder = 3, Parent = body })
+
+	local rewards = New("Frame", {
+		Name = "Rewards",
+		Size = UDim2.new(1, 0, 0, 40),
+		BackgroundTransparency = 1,
+		LayoutOrder = 4,
+		Parent = body,
+		[New.Children] = {
+			New("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 10), VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }),
+		},
+	})
 	local coins = Make.CurrencyChip("ui/status/coin", T.Gold)
 	coins.Name = "Coins"
 	coins.LayoutOrder = 1
@@ -203,13 +355,24 @@ function Make.CatchCard(): Frame
 	gems.Value.Text = "+1"
 	gems.Parent = rewards
 
-	local breakdown = New.BadgeSlots(3, { Name = "Breakdown", Position = UDim2.fromOffset(X, 359), Size = UDim2.fromOffset(W, 21), Parent = card })
-	New.SetBadges(breakdown, {
-		{ Text = "Glowing x1.8", Color = Color3.fromRGB(60, 196, 176) },
+	local bonuses = New.BadgeSlots(5, {
+		Name = "Bonuses",
+		Size = UDim2.new(1, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		LayoutOrder = 5,
+		Parent = body,
+	})
+	local bLayout = bonuses:FindFirstChildOfClass("UIListLayout")
+	if bLayout then
+		bLayout.Wraps = true
+		bLayout.VerticalAlignment = Enum.VerticalAlignment.Top
+	end
+	New.SetBadges(bonuses, {
+		{ Text = "Glowing x1.8", Color = GLOWING },
 		{ Text = "Manual x1.5", Color = T.Sky },
 		{ Text = "Perfect +0.25", Color = T.Gold },
 	})
-	return card :: Frame
+	return root :: Frame
 end
 
 -- Depth zone band for the Cast popup slider: Frame (Position/Size/BackgroundColor3 set by script).

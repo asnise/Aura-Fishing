@@ -277,12 +277,6 @@ function QuestsScreen.Create(callbacks: QuestsScreenCallbacks)
 		end
 
 		local questsState = Quests.State(profile)
-		local completedCount = 0
-		for _, q in questsState do
-			if q.Claimed then
-				completedCount += 1
-			end
-		end
 
 		-- Render Cards
 		if cardsHolder then
@@ -316,25 +310,17 @@ function QuestsScreen.Create(callbacks: QuestsScreenCallbacks)
 				return
 			end
 
-			local goal = #questsState
-			table.insert(questsState, {
-				Index = 0,
-				Id = "DailyMilestone",
-				Text = "Daily Milestone",
-				Progress = completedCount,
-				Target = goal,
-				Done = completedCount >= goal,
-				Claimed = completedCount >= goal,
-				RewardGems = 0,
-				Icon = "ui/icons/quests",
-			})
+			-- the milestone is a real quest of the profile (Config/QuestMilestones), shown after the daily quests
+			for _, ms in Quests.Milestones(profile) do
+				table.insert(questsState, ms)
+			end
 			for idx, q in questsState do
-				local isMilestone = q.Id == "DailyMilestone"
+				local isMilestone = q.IsMilestone == true
 				local isClaimed = q.Claimed
 				local isDone = q.Done and not isClaimed
 
 				local cardFrame = New("Frame", {
-					Name = if isMilestone then "DailyMilestone" else `QuestCard_{idx}`,
+					Name = if isMilestone then q.Id else `QuestCard_{idx}`,
 					Size = UDim2.new(1, 0, 0, 88),
 					BackgroundColor3 = T.Panel,
 					LayoutOrder = idx,
@@ -401,7 +387,7 @@ function QuestsScreen.Create(callbacks: QuestsScreenCallbacks)
 					Parent = infoCol,
 				})
 
-				local descText = if isMilestone then "Claim all daily quests" elseif q.Done
+				local descText = if isMilestone then q.Sub elseif q.Done
 					then "Goal reached!"
 					else `Progress toward goal ({q.Progress}/{q.Target})`
 				New.Text({
@@ -445,7 +431,7 @@ function QuestsScreen.Create(callbacks: QuestsScreenCallbacks)
 				New("Frame", {
 					Name = "Fill",
 					Size = UDim2.new(ratio, 0, 1, 0),
-					BackgroundColor3 = if isDone then T.Gold elseif isClaimed and not isMilestone then T.Track else T.Good,
+					BackgroundColor3 = if isDone then T.Gold elseif isClaimed then T.Track else T.Good,
 					Parent = track,
 					[New.Children] = { New.Pill() },
 				})
@@ -467,7 +453,7 @@ function QuestsScreen.Create(callbacks: QuestsScreenCallbacks)
 					Parent = progRow,
 				}))
 
-				if not isMilestone then
+				do -- reward chip: daily quests and the milestone both pay Gems
 					-- 3. Reward Chip
 					local rewardChip = pill({
 						Name = "RewardChip",
@@ -530,7 +516,7 @@ function QuestsScreen.Create(callbacks: QuestsScreenCallbacks)
 						Name = "Tag",
 						Size = UDim2.new(0, 0, 1, 0),
 						AutomaticSize = Enum.AutomaticSize.X,
-						Text = if isMilestone then "COMPLETED" else "CLAIMED",
+						Text = "CLAIMED",
 						TextSize = 12,
 						FontFace = T.FontBadge,
 						TextColor3 = T.SubText,

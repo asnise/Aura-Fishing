@@ -1,0 +1,3965 @@
+{
+  "version": 1,
+  "name": "Abyssal Shadow",
+  "duration": 9,
+  "loop": true,
+  "scene": {
+    "background": "#0b1422",
+    "glow": "#1a0c2e",
+    "grid": true,
+    "mannequin": true,
+    "characterYaw": 0,
+    "camera": {
+      "yaw": 0.35,
+      "pitch": 0.25,
+      "zoom": 0.54
+    },
+    "light": {
+      "enabled": true,
+      "color": "#923dff",
+      "brightness": 2.2,
+      "range": 18
+    }
+  },
+  "assets": [
+    {
+      "id": "inkA",
+      "name": "v2_00_R1C1.png",
+      "path": "textures/v2_00_R1C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "inkB",
+      "name": "v2_00_R1C2.png",
+      "path": "textures/v2_00_R1C2.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "feather",
+      "name": "v2_00_R2C1.png",
+      "path": "textures/v2_00_R2C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "vA",
+      "name": "v2_07_R1C1.png",
+      "path": "textures/v2_07_R1C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "vB",
+      "name": "v2_07_R1C2.png",
+      "path": "textures/v2_07_R1C2.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "rays",
+      "name": "v2_07_R2C2.png",
+      "path": "textures/v2_07_R2C2.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "ring",
+      "name": "v2_07_R2C3.png",
+      "path": "textures/v2_07_R2C3.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "bh",
+      "name": "23_blackhole_singularity.png",
+      "path": "textures/23_blackhole_singularity.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "disk",
+      "name": "24_accretion_swirl_disk.png",
+      "path": "textures/24_accretion_swirl_disk.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "cross",
+      "name": "v2_04_R2C1.png",
+      "path": "textures/v2_04_R2C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "shimmer",
+      "name": "v2_04_R2C2.png",
+      "path": "textures/v2_04_R2C2.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "crescent",
+      "name": "v2_04_R3C2.png",
+      "path": "textures/v2_04_R3C2.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "flow",
+      "name": "PlasmaFlow.png",
+      "path": "textures/PlasmaFlow.png",
+      "matte": "luma"
+    },
+    {
+      "id": "rim",
+      "name": "RimCurrent.png",
+      "path": "textures/RimCurrent.png",
+      "matte": "luma"
+    }
+  ],
+  "layers": [
+    {
+      "id": "862897a1-3ced-4a60-babb-b6903a74dd0f",
+      "name": "Black Hole Singularity",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        5.2,
+        -3.1
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 9,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "character",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "89d340c9-22ca-49ff-9ddb-47919b58a946",
+      "name": "Singularity | Giant Violet Halo",
+      "assetId": "feather",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        9.6,
+        9.6
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#7832e6",
+      "opacity": 0.36,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 9,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "862897a1-3ced-4a60-babb-b6903a74dd0f",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpj591lk",
+              "time": 0,
+              "value": 9.6,
+              "mode": "free",
+              "inSlope": 0.8042,
+              "outSlope": 0.8042,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj592xv",
+              "time": 0.5625,
+              "value": 10.0073,
+              "mode": "free",
+              "inSlope": 0.5687,
+              "outSlope": 0.5687,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj593jm",
+              "time": 1.125,
+              "value": 10.176,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj594pc",
+              "time": 1.6875,
+              "value": 10.0073,
+              "mode": "free",
+              "inSlope": -0.5687,
+              "outSlope": -0.5687,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj595e7",
+              "time": 2.25,
+              "value": 9.6,
+              "mode": "free",
+              "inSlope": -0.8042,
+              "outSlope": -0.8042,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj596ye",
+              "time": 2.8125,
+              "value": 9.1927,
+              "mode": "free",
+              "inSlope": -0.5687,
+              "outSlope": -0.5687,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj597d1",
+              "time": 3.375,
+              "value": 9.024,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj5985e",
+              "time": 3.9375,
+              "value": 9.1927,
+              "mode": "free",
+              "inSlope": 0.5687,
+              "outSlope": 0.5687,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj599x5",
+              "time": 4.5,
+              "value": 9.6,
+              "mode": "free",
+              "inSlope": 0.8042,
+              "outSlope": 0.8042,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj59agp",
+              "time": 5.0625,
+              "value": 10.0073,
+              "mode": "free",
+              "inSlope": 0.5687,
+              "outSlope": 0.5687,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj59bag",
+              "time": 5.625,
+              "value": 10.176,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj59cyk",
+              "time": 6.1875,
+              "value": 10.0073,
+              "mode": "free",
+              "inSlope": -0.5687,
+              "outSlope": -0.5687,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj59drf",
+              "time": 6.75,
+              "value": 9.6,
+              "mode": "free",
+              "inSlope": -0.8042,
+              "outSlope": -0.8042,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj59e60",
+              "time": 7.3125,
+              "value": 9.1927,
+              "mode": "free",
+              "inSlope": -0.5687,
+              "outSlope": -0.5687,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj59f69",
+              "time": 7.875,
+              "value": 9.024,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj59gm8",
+              "time": 8.4375,
+              "value": 9.1927,
+              "mode": "free",
+              "inSlope": 0.5687,
+              "outSlope": 0.5687,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj59h6d",
+              "time": 9,
+              "value": 9.6,
+              "mode": "free",
+              "inSlope": 0.8042,
+              "outSlope": 0.8042,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpj59if8",
+              "time": 0,
+              "value": 9.6,
+              "mode": "free",
+              "inSlope": 0.8042,
+              "outSlope": 0.8042,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj59jgb",
+              "time": 0.5625,
+              "value": 10.0073,
+              "mode": "free",
+              "inSlope": 0.5687,
+              "outSlope": 0.5687,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj59k4b",
+              "time": 1.125,
+              "value": 10.176,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj59lrr",
+              "time": 1.6875,
+              "value": 10.0073,
+              "mode": "free",
+              "inSlope": -0.5687,
+              "outSlope": -0.5687,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj59muz",
+              "time": 2.25,
+              "value": 9.6,
+              "mode": "free",
+              "inSlope": -0.8042,
+              "outSlope": -0.8042,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj59nr3",
+              "time": 2.8125,
+              "value": 9.1927,
+              "mode": "free",
+              "inSlope": -0.5687,
+              "outSlope": -0.5687,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj59ox1",
+              "time": 3.375,
+              "value": 9.024,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj59p3n",
+              "time": 3.9375,
+              "value": 9.1927,
+              "mode": "free",
+              "inSlope": 0.5687,
+              "outSlope": 0.5687,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj59qf9",
+              "time": 4.5,
+              "value": 9.6,
+              "mode": "free",
+              "inSlope": 0.8042,
+              "outSlope": 0.8042,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj59r91",
+              "time": 5.0625,
+              "value": 10.0073,
+              "mode": "free",
+              "inSlope": 0.5687,
+              "outSlope": 0.5687,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj59sjx",
+              "time": 5.625,
+              "value": 10.176,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj59tna",
+              "time": 6.1875,
+              "value": 10.0073,
+              "mode": "free",
+              "inSlope": -0.5687,
+              "outSlope": -0.5687,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj59utt",
+              "time": 6.75,
+              "value": 9.6,
+              "mode": "free",
+              "inSlope": -0.8042,
+              "outSlope": -0.8042,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj59v6s",
+              "time": 7.3125,
+              "value": 9.1927,
+              "mode": "free",
+              "inSlope": -0.5687,
+              "outSlope": -0.5687,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj59wsq",
+              "time": 7.875,
+              "value": 9.024,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj59xc3",
+              "time": 8.4375,
+              "value": 9.1927,
+              "mode": "free",
+              "inSlope": 0.5687,
+              "outSlope": 0.5687,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj69yq",
+              "time": 9,
+              "value": 9.6,
+              "mode": "free",
+              "inSlope": 0.8042,
+              "outSlope": 0.8042,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": -0.2
+      }
+    },
+    {
+      "id": "cfe217c3-8370-478a-9088-99b52a8ebba0",
+      "name": "Singularity | Relativistic Disk A",
+      "assetId": "disk",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        7.4,
+        7.4
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.88,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 9,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "862897a1-3ced-4a60-babb-b6903a74dd0f",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpj69z6u",
+              "time": 0,
+              "value": 0,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6a0ef",
+              "time": 9,
+              "value": 360,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": -0.1
+      }
+    },
+    {
+      "id": "2f5bd8f6-c489-4c25-9c5a-648e0c5a4b8e",
+      "name": "Singularity | Relativistic Disk Cyan",
+      "assetId": "disk",
+      "visible": true,
+      "tier": 2,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        6.5,
+        6.5
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#3cf0ff",
+      "opacity": 0.56,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 9,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "862897a1-3ced-4a60-babb-b6903a74dd0f",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpj6a15p",
+              "time": 0,
+              "value": 0,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6a2i4",
+              "time": 9,
+              "value": -720,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": -0.05
+      }
+    },
+    {
+      "id": "633bf83a-2cd0-4167-a705-70798d5e0c20",
+      "name": "Singularity | Event Horizon Core",
+      "assetId": "bh",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        5.4,
+        5.4
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.98,
+      "blend": "normal",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 9,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "862897a1-3ced-4a60-babb-b6903a74dd0f",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpj6a3rq",
+              "time": 0,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": 0.4524,
+              "outSlope": 0.4524,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6a4wy",
+              "time": 0.375,
+              "value": 5.5527,
+              "mode": "free",
+              "inSlope": 0.3199,
+              "outSlope": 0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6a5kh",
+              "time": 0.75,
+              "value": 5.616,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6a6v6",
+              "time": 1.125,
+              "value": 5.5527,
+              "mode": "free",
+              "inSlope": -0.3199,
+              "outSlope": -0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6a7ru",
+              "time": 1.5,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": -0.4524,
+              "outSlope": -0.4524,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6a8mm",
+              "time": 1.875,
+              "value": 5.2473,
+              "mode": "free",
+              "inSlope": -0.3199,
+              "outSlope": -0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6a93s",
+              "time": 2.25,
+              "value": 5.184,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6aaij",
+              "time": 2.625,
+              "value": 5.2473,
+              "mode": "free",
+              "inSlope": 0.3199,
+              "outSlope": 0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6abeq",
+              "time": 3,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": 0.4524,
+              "outSlope": 0.4524,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6ac48",
+              "time": 3.375,
+              "value": 5.5527,
+              "mode": "free",
+              "inSlope": 0.3199,
+              "outSlope": 0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6adja",
+              "time": 3.75,
+              "value": 5.616,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6aetj",
+              "time": 4.125,
+              "value": 5.5527,
+              "mode": "free",
+              "inSlope": -0.3199,
+              "outSlope": -0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6afkh",
+              "time": 4.5,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": -0.4524,
+              "outSlope": -0.4524,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6agu1",
+              "time": 4.875,
+              "value": 5.2473,
+              "mode": "free",
+              "inSlope": -0.3199,
+              "outSlope": -0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6ah15",
+              "time": 5.25,
+              "value": 5.184,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6aip",
+              "time": 5.625,
+              "value": 5.2473,
+              "mode": "free",
+              "inSlope": 0.3199,
+              "outSlope": 0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6ajip",
+              "time": 6,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": 0.4524,
+              "outSlope": 0.4524,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6akz0",
+              "time": 6.375,
+              "value": 5.5527,
+              "mode": "free",
+              "inSlope": 0.3199,
+              "outSlope": 0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6alvz",
+              "time": 6.75,
+              "value": 5.616,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6amwa",
+              "time": 7.125,
+              "value": 5.5527,
+              "mode": "free",
+              "inSlope": -0.3199,
+              "outSlope": -0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6anqr",
+              "time": 7.5,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": -0.4524,
+              "outSlope": -0.4524,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6aosh",
+              "time": 7.875,
+              "value": 5.2473,
+              "mode": "free",
+              "inSlope": -0.3199,
+              "outSlope": -0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6apun",
+              "time": 8.25,
+              "value": 5.184,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6aqey",
+              "time": 8.625,
+              "value": 5.2473,
+              "mode": "free",
+              "inSlope": 0.3199,
+              "outSlope": 0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6ar8s",
+              "time": 9,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": 0.4524,
+              "outSlope": 0.4524,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpj6ason",
+              "time": 0,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": 0.4524,
+              "outSlope": 0.4524,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6atjw",
+              "time": 0.375,
+              "value": 5.5527,
+              "mode": "free",
+              "inSlope": 0.3199,
+              "outSlope": 0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6au1b",
+              "time": 0.75,
+              "value": 5.616,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6ava9",
+              "time": 1.125,
+              "value": 5.5527,
+              "mode": "free",
+              "inSlope": -0.3199,
+              "outSlope": -0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6awxp",
+              "time": 1.5,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": -0.4524,
+              "outSlope": -0.4524,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6axrw",
+              "time": 1.875,
+              "value": 5.2473,
+              "mode": "free",
+              "inSlope": -0.3199,
+              "outSlope": -0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6ayu7",
+              "time": 2.25,
+              "value": 5.184,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6azyi",
+              "time": 2.625,
+              "value": 5.2473,
+              "mode": "free",
+              "inSlope": 0.3199,
+              "outSlope": 0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6b0uj",
+              "time": 3,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": 0.4524,
+              "outSlope": 0.4524,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6b1ro",
+              "time": 3.375,
+              "value": 5.5527,
+              "mode": "free",
+              "inSlope": 0.3199,
+              "outSlope": 0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6b2h9",
+              "time": 3.75,
+              "value": 5.616,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6b39k",
+              "time": 4.125,
+              "value": 5.5527,
+              "mode": "free",
+              "inSlope": -0.3199,
+              "outSlope": -0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6b4za",
+              "time": 4.5,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": -0.4524,
+              "outSlope": -0.4524,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6b5jp",
+              "time": 4.875,
+              "value": 5.2473,
+              "mode": "free",
+              "inSlope": -0.3199,
+              "outSlope": -0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6b6l",
+              "time": 5.25,
+              "value": 5.184,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6b7tj",
+              "time": 5.625,
+              "value": 5.2473,
+              "mode": "free",
+              "inSlope": 0.3199,
+              "outSlope": 0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6b87n",
+              "time": 6,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": 0.4524,
+              "outSlope": 0.4524,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6b9fw",
+              "time": 6.375,
+              "value": 5.5527,
+              "mode": "free",
+              "inSlope": 0.3199,
+              "outSlope": 0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6ba1b",
+              "time": 6.75,
+              "value": 5.616,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6bbdo",
+              "time": 7.125,
+              "value": 5.5527,
+              "mode": "free",
+              "inSlope": -0.3199,
+              "outSlope": -0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6bck5",
+              "time": 7.5,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": -0.4524,
+              "outSlope": -0.4524,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6bdas",
+              "time": 7.875,
+              "value": 5.2473,
+              "mode": "free",
+              "inSlope": -0.3199,
+              "outSlope": -0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6bejo",
+              "time": 8.25,
+              "value": 5.184,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6bfxu",
+              "time": 8.625,
+              "value": 5.2473,
+              "mode": "free",
+              "inSlope": 0.3199,
+              "outSlope": 0.3199,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6bggc",
+              "time": 9,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": 0.4524,
+              "outSlope": 0.4524,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.08
+      }
+    },
+    {
+      "id": "bc890d60-cef4-4461-83a7-14ebeedf3f09",
+      "name": "Abyssal Void Crown",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        8.6,
+        -3.3
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 9,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "character",
+      "tracks": [
+        {
+          "property": "position.y",
+          "keys": [
+            {
+              "id": "mwxkkpj6bhp0",
+              "time": 0,
+              "value": 8.6,
+              "mode": "free",
+              "inSlope": 0.2234,
+              "outSlope": 0.2234,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6bioz",
+              "time": 0.5625,
+              "value": 8.7131,
+              "mode": "free",
+              "inSlope": 0.158,
+              "outSlope": 0.158,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6bjmc",
+              "time": 1.125,
+              "value": 8.76,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj6bklu",
+              "time": 1.6875,
+              "value": 8.7131,
+              "mode": "free",
+              "inSlope": -0.158,
+              "outSlope": -0.158,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7bl94",
+              "time": 2.25,
+              "value": 8.6,
+              "mode": "free",
+              "inSlope": -0.2234,
+              "outSlope": -0.2234,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7bmb",
+              "time": 2.8125,
+              "value": 8.4869,
+              "mode": "free",
+              "inSlope": -0.158,
+              "outSlope": -0.158,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7bnc3",
+              "time": 3.375,
+              "value": 8.44,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7boma",
+              "time": 3.9375,
+              "value": 8.4869,
+              "mode": "free",
+              "inSlope": 0.158,
+              "outSlope": 0.158,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7bpiu",
+              "time": 4.5,
+              "value": 8.6,
+              "mode": "free",
+              "inSlope": 0.2234,
+              "outSlope": 0.2234,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7bqjy",
+              "time": 5.0625,
+              "value": 8.7131,
+              "mode": "free",
+              "inSlope": 0.158,
+              "outSlope": 0.158,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7bru4",
+              "time": 5.625,
+              "value": 8.76,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7bs3h",
+              "time": 6.1875,
+              "value": 8.7131,
+              "mode": "free",
+              "inSlope": -0.158,
+              "outSlope": -0.158,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7bthp",
+              "time": 6.75,
+              "value": 8.6,
+              "mode": "free",
+              "inSlope": -0.2234,
+              "outSlope": -0.2234,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7buci",
+              "time": 7.3125,
+              "value": 8.4869,
+              "mode": "free",
+              "inSlope": -0.158,
+              "outSlope": -0.158,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7bvhm",
+              "time": 7.875,
+              "value": 8.44,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7bw5",
+              "time": 8.4375,
+              "value": 8.4869,
+              "mode": "free",
+              "inSlope": 0.158,
+              "outSlope": 0.158,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7bxi9",
+              "time": 9,
+              "value": 8.6,
+              "mode": "free",
+              "inSlope": 0.2234,
+              "outSlope": 0.2234,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "74451125-3dcf-49d7-b714-3b446e2c78bd",
+      "name": "Crown | Abyssal Void Star",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 9,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "bc890d60-cef4-4461-83a7-14ebeedf3f09",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "position.y",
+          "keys": [
+            {
+              "id": "mwxkkpj8fzfo",
+              "time": 0,
+              "value": 0,
+              "mode": "free",
+              "inSlope": 0.2513,
+              "outSlope": 0.2513,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8g0p2",
+              "time": 0.5625,
+              "value": 0.1273,
+              "mode": "free",
+              "inSlope": 0.1777,
+              "outSlope": 0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8g1mq",
+              "time": 1.125,
+              "value": 0.18,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8g2vp",
+              "time": 1.6875,
+              "value": 0.1273,
+              "mode": "free",
+              "inSlope": -0.1777,
+              "outSlope": -0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8g38f",
+              "time": 2.25,
+              "value": 0,
+              "mode": "free",
+              "inSlope": -0.2513,
+              "outSlope": -0.2513,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8g4i9",
+              "time": 2.8125,
+              "value": -0.1273,
+              "mode": "free",
+              "inSlope": -0.1777,
+              "outSlope": -0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8g5eq",
+              "time": 3.375,
+              "value": -0.18,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8g6ca",
+              "time": 3.9375,
+              "value": -0.1273,
+              "mode": "free",
+              "inSlope": 0.1777,
+              "outSlope": 0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8g76",
+              "time": 4.5,
+              "value": 0,
+              "mode": "free",
+              "inSlope": 0.2513,
+              "outSlope": 0.2513,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8g8xv",
+              "time": 5.0625,
+              "value": 0.1273,
+              "mode": "free",
+              "inSlope": 0.1777,
+              "outSlope": 0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8g9po",
+              "time": 5.625,
+              "value": 0.18,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8gafu",
+              "time": 6.1875,
+              "value": 0.1273,
+              "mode": "free",
+              "inSlope": -0.1777,
+              "outSlope": -0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8gbi4",
+              "time": 6.75,
+              "value": 0,
+              "mode": "free",
+              "inSlope": -0.2513,
+              "outSlope": -0.2513,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8gcy7",
+              "time": 7.3125,
+              "value": -0.1273,
+              "mode": "free",
+              "inSlope": -0.1777,
+              "outSlope": -0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8gd3b",
+              "time": 7.875,
+              "value": -0.18,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8gec0",
+              "time": 8.4375,
+              "value": -0.1273,
+              "mode": "free",
+              "inSlope": 0.1777,
+              "outSlope": 0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8gfl4",
+              "time": 9,
+              "value": 0,
+              "mode": "free",
+              "inSlope": 0.2513,
+              "outSlope": 0.2513,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "52f8aa31-9371-4bdd-bc95-301047b2e45b",
+      "name": "Crown | Abyssal Void Star | Giant Feather Bloom",
+      "assetId": "feather",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        8.46,
+        8.46
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#9b30ff",
+      "opacity": 0.34,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 9,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "74451125-3dcf-49d7-b714-3b446e2c78bd",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpj7byt1",
+              "time": 0,
+              "value": 8.46,
+              "mode": "free",
+              "inSlope": 0.945,
+              "outSlope": 0.945,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7bznc",
+              "time": 0.5625,
+              "value": 8.9386,
+              "mode": "free",
+              "inSlope": 0.6682,
+              "outSlope": 0.6682,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7c0z7",
+              "time": 1.125,
+              "value": 9.1368,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7c15f",
+              "time": 1.6875,
+              "value": 8.9386,
+              "mode": "free",
+              "inSlope": -0.6682,
+              "outSlope": -0.6682,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7c2gb",
+              "time": 2.25,
+              "value": 8.46,
+              "mode": "free",
+              "inSlope": -0.945,
+              "outSlope": -0.945,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7c3dx",
+              "time": 2.8125,
+              "value": 7.9814,
+              "mode": "free",
+              "inSlope": -0.6682,
+              "outSlope": -0.6682,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7c4xd",
+              "time": 3.375,
+              "value": 7.7832,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7c5wh",
+              "time": 3.9375,
+              "value": 7.9814,
+              "mode": "free",
+              "inSlope": 0.6682,
+              "outSlope": 0.6682,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7c6e4",
+              "time": 4.5,
+              "value": 8.46,
+              "mode": "free",
+              "inSlope": 0.945,
+              "outSlope": 0.945,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7c79m",
+              "time": 5.0625,
+              "value": 8.9386,
+              "mode": "free",
+              "inSlope": 0.6682,
+              "outSlope": 0.6682,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7c8i1",
+              "time": 5.625,
+              "value": 9.1368,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7c9e",
+              "time": 6.1875,
+              "value": 8.9386,
+              "mode": "free",
+              "inSlope": -0.6682,
+              "outSlope": -0.6682,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7caor",
+              "time": 6.75,
+              "value": 8.46,
+              "mode": "free",
+              "inSlope": -0.945,
+              "outSlope": -0.945,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7cbea",
+              "time": 7.3125,
+              "value": 7.9814,
+              "mode": "free",
+              "inSlope": -0.6682,
+              "outSlope": -0.6682,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7ccyr",
+              "time": 7.875,
+              "value": 7.7832,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7cdlw",
+              "time": 8.4375,
+              "value": 7.9814,
+              "mode": "free",
+              "inSlope": 0.6682,
+              "outSlope": 0.6682,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7ce2l",
+              "time": 9,
+              "value": 8.46,
+              "mode": "free",
+              "inSlope": 0.945,
+              "outSlope": 0.945,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpj7cfoq",
+              "time": 0,
+              "value": 8.46,
+              "mode": "free",
+              "inSlope": 0.945,
+              "outSlope": 0.945,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7cg2z",
+              "time": 0.5625,
+              "value": 8.9386,
+              "mode": "free",
+              "inSlope": 0.6682,
+              "outSlope": 0.6682,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7chzl",
+              "time": 1.125,
+              "value": 9.1368,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7cit0",
+              "time": 1.6875,
+              "value": 8.9386,
+              "mode": "free",
+              "inSlope": -0.6682,
+              "outSlope": -0.6682,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7cjqs",
+              "time": 2.25,
+              "value": 8.46,
+              "mode": "free",
+              "inSlope": -0.945,
+              "outSlope": -0.945,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7ckbo",
+              "time": 2.8125,
+              "value": 7.9814,
+              "mode": "free",
+              "inSlope": -0.6682,
+              "outSlope": -0.6682,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7clzs",
+              "time": 3.375,
+              "value": 7.7832,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7cmp0",
+              "time": 3.9375,
+              "value": 7.9814,
+              "mode": "free",
+              "inSlope": 0.6682,
+              "outSlope": 0.6682,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7cny1",
+              "time": 4.5,
+              "value": 8.46,
+              "mode": "free",
+              "inSlope": 0.945,
+              "outSlope": 0.945,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7cosk",
+              "time": 5.0625,
+              "value": 8.9386,
+              "mode": "free",
+              "inSlope": 0.6682,
+              "outSlope": 0.6682,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7cp70",
+              "time": 5.625,
+              "value": 9.1368,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7cquu",
+              "time": 6.1875,
+              "value": 8.9386,
+              "mode": "free",
+              "inSlope": -0.6682,
+              "outSlope": -0.6682,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7crxp",
+              "time": 6.75,
+              "value": 8.46,
+              "mode": "free",
+              "inSlope": -0.945,
+              "outSlope": -0.945,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7cs1v",
+              "time": 7.3125,
+              "value": 7.9814,
+              "mode": "free",
+              "inSlope": -0.6682,
+              "outSlope": -0.6682,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7ctv6",
+              "time": 7.875,
+              "value": 7.7832,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7cuof",
+              "time": 8.4375,
+              "value": 7.9814,
+              "mode": "free",
+              "inSlope": 0.6682,
+              "outSlope": 0.6682,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7cvl3",
+              "time": 9,
+              "value": 8.46,
+              "mode": "free",
+              "inSlope": 0.945,
+              "outSlope": 0.945,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": -0.2
+      }
+    },
+    {
+      "id": "6f928dff-0fbb-481b-9419-73671952cd7e",
+      "name": "Crown | Abyssal Void Star | Celestial Eye Ring",
+      "assetId": "crescent",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        4.14,
+        4.14
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.86,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 9,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "74451125-3dcf-49d7-b714-3b446e2c78bd",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpj7cw8b",
+              "time": 0,
+              "value": 0,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7cxnt",
+              "time": 9,
+              "value": -360,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.08
+      }
+    },
+    {
+      "id": "c2bfd253-d463-4593-a066-5b820fbd11a8",
+      "name": "Crown | Abyssal Void Star | Celestial Star Cross",
+      "assetId": "cross",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        4.86,
+        4.86
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.96,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 9,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "74451125-3dcf-49d7-b714-3b446e2c78bd",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpj7cy4o",
+              "time": 0,
+              "value": 4.86,
+              "mode": "free",
+              "inSlope": 0.7125,
+              "outSlope": 0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7cz83",
+              "time": 0.375,
+              "value": 5.1006,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7d09q",
+              "time": 0.75,
+              "value": 5.2002,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7d1ty",
+              "time": 1.125,
+              "value": 5.1006,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7d2mc",
+              "time": 1.5,
+              "value": 4.86,
+              "mode": "free",
+              "inSlope": -0.7125,
+              "outSlope": -0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7d3c7",
+              "time": 1.875,
+              "value": 4.6194,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7d4jh",
+              "time": 2.25,
+              "value": 4.5198,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7d5zd",
+              "time": 2.625,
+              "value": 4.6194,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7d6ub",
+              "time": 3,
+              "value": 4.86,
+              "mode": "free",
+              "inSlope": 0.7125,
+              "outSlope": 0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7d7zv",
+              "time": 3.375,
+              "value": 5.1006,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7d8ft",
+              "time": 3.75,
+              "value": 5.2002,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7d94u",
+              "time": 4.125,
+              "value": 5.1006,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7da6x",
+              "time": 4.5,
+              "value": 4.86,
+              "mode": "free",
+              "inSlope": -0.7125,
+              "outSlope": -0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7dbj4",
+              "time": 4.875,
+              "value": 4.6194,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7dcck",
+              "time": 5.25,
+              "value": 4.5198,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7ddg3",
+              "time": 5.625,
+              "value": 4.6194,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7de2p",
+              "time": 6,
+              "value": 4.86,
+              "mode": "free",
+              "inSlope": 0.7125,
+              "outSlope": 0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7dfug",
+              "time": 6.375,
+              "value": 5.1006,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7dg9l",
+              "time": 6.75,
+              "value": 5.2002,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7dhhu",
+              "time": 7.125,
+              "value": 5.1006,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7dizs",
+              "time": 7.5,
+              "value": 4.86,
+              "mode": "free",
+              "inSlope": -0.7125,
+              "outSlope": -0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7dj5f",
+              "time": 7.875,
+              "value": 4.6194,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7dkd1",
+              "time": 8.25,
+              "value": 4.5198,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7dln3",
+              "time": 8.625,
+              "value": 4.6194,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7dmc3",
+              "time": 9,
+              "value": 4.86,
+              "mode": "free",
+              "inSlope": 0.7125,
+              "outSlope": 0.7125,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpj7dn9i",
+              "time": 0,
+              "value": 4.86,
+              "mode": "free",
+              "inSlope": 0.7125,
+              "outSlope": 0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7do2p",
+              "time": 0.375,
+              "value": 5.1006,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7dp65",
+              "time": 0.75,
+              "value": 5.2002,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7dq18",
+              "time": 1.125,
+              "value": 5.1006,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7dr7x",
+              "time": 1.5,
+              "value": 4.86,
+              "mode": "free",
+              "inSlope": -0.7125,
+              "outSlope": -0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7dsvo",
+              "time": 1.875,
+              "value": 4.6194,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7dtx7",
+              "time": 2.25,
+              "value": 4.5198,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7duzo",
+              "time": 2.625,
+              "value": 4.6194,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7dv24",
+              "time": 3,
+              "value": 4.86,
+              "mode": "free",
+              "inSlope": 0.7125,
+              "outSlope": 0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7dwv5",
+              "time": 3.375,
+              "value": 5.1006,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7dxns",
+              "time": 3.75,
+              "value": 5.2002,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7dy74",
+              "time": 4.125,
+              "value": 5.1006,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7dzue",
+              "time": 4.5,
+              "value": 4.86,
+              "mode": "free",
+              "inSlope": -0.7125,
+              "outSlope": -0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj7e0kq",
+              "time": 4.875,
+              "value": 4.6194,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8e1m2",
+              "time": 5.25,
+              "value": 4.5198,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8e2x9",
+              "time": 5.625,
+              "value": 4.6194,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8e3bu",
+              "time": 6,
+              "value": 4.86,
+              "mode": "free",
+              "inSlope": 0.7125,
+              "outSlope": 0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8e426",
+              "time": 6.375,
+              "value": 5.1006,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8e56k",
+              "time": 6.75,
+              "value": 5.2002,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8e6ov",
+              "time": 7.125,
+              "value": 5.1006,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8e7xr",
+              "time": 7.5,
+              "value": 4.86,
+              "mode": "free",
+              "inSlope": -0.7125,
+              "outSlope": -0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8e8zo",
+              "time": 7.875,
+              "value": 4.6194,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8e9wr",
+              "time": 8.25,
+              "value": 4.5198,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8eax2",
+              "time": 8.625,
+              "value": 4.6194,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8ebyo",
+              "time": 9,
+              "value": 4.86,
+              "mode": "free",
+              "inSlope": 0.7125,
+              "outSlope": 0.7125,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.14
+      }
+    },
+    {
+      "id": "50bddcd7-5642-4ade-9cff-23e55d796296",
+      "name": "Crown | Abyssal Void Star | Prism X Shimmer",
+      "assetId": "shimmer",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.7800000000000002,
+        3.7800000000000002
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.72,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 9,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "74451125-3dcf-49d7-b714-3b446e2c78bd",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpj8ecqw",
+              "time": 0,
+              "value": 3.9969,
+              "mode": "free",
+              "inSlope": 0.4413,
+              "outSlope": 0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8edla",
+              "time": 0.375,
+              "value": 4.0824,
+              "mode": "free",
+              "inSlope": -0.0092,
+              "outSlope": -0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8ees4",
+              "time": 0.75,
+              "value": 3.9907,
+              "mode": "free",
+              "inSlope": -0.4543,
+              "outSlope": -0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8efkg",
+              "time": 1.125,
+              "value": 3.7756,
+              "mode": "free",
+              "inSlope": -0.6333,
+              "outSlope": -0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8egoz",
+              "time": 1.5,
+              "value": 3.5631,
+              "mode": "free",
+              "inSlope": -0.4413,
+              "outSlope": -0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8ehj8",
+              "time": 1.875,
+              "value": 3.4776,
+              "mode": "free",
+              "inSlope": 0.0092,
+              "outSlope": 0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8eiun",
+              "time": 2.25,
+              "value": 3.5693,
+              "mode": "free",
+              "inSlope": 0.4543,
+              "outSlope": 0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8ejjx",
+              "time": 2.625,
+              "value": 3.7844,
+              "mode": "free",
+              "inSlope": 0.6333,
+              "outSlope": 0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8ekrk",
+              "time": 3,
+              "value": 3.9969,
+              "mode": "free",
+              "inSlope": 0.4413,
+              "outSlope": 0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8elkf",
+              "time": 3.375,
+              "value": 4.0824,
+              "mode": "free",
+              "inSlope": -0.0092,
+              "outSlope": -0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8emcv",
+              "time": 3.75,
+              "value": 3.9907,
+              "mode": "free",
+              "inSlope": -0.4543,
+              "outSlope": -0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8enfd",
+              "time": 4.125,
+              "value": 3.7756,
+              "mode": "free",
+              "inSlope": -0.6333,
+              "outSlope": -0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8eoch",
+              "time": 4.5,
+              "value": 3.5631,
+              "mode": "free",
+              "inSlope": -0.4413,
+              "outSlope": -0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8epyj",
+              "time": 4.875,
+              "value": 3.4776,
+              "mode": "free",
+              "inSlope": 0.0092,
+              "outSlope": 0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8eqfx",
+              "time": 5.25,
+              "value": 3.5693,
+              "mode": "free",
+              "inSlope": 0.4543,
+              "outSlope": 0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8erm1",
+              "time": 5.625,
+              "value": 3.7844,
+              "mode": "free",
+              "inSlope": 0.6333,
+              "outSlope": 0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8es1p",
+              "time": 6,
+              "value": 3.9969,
+              "mode": "free",
+              "inSlope": 0.4413,
+              "outSlope": 0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8et5o",
+              "time": 6.375,
+              "value": 4.0824,
+              "mode": "free",
+              "inSlope": -0.0092,
+              "outSlope": -0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8eukv",
+              "time": 6.75,
+              "value": 3.9907,
+              "mode": "free",
+              "inSlope": -0.4543,
+              "outSlope": -0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8evv",
+              "time": 7.125,
+              "value": 3.7756,
+              "mode": "free",
+              "inSlope": -0.6333,
+              "outSlope": -0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8ew89",
+              "time": 7.5,
+              "value": 3.5631,
+              "mode": "free",
+              "inSlope": -0.4413,
+              "outSlope": -0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8ex1h",
+              "time": 7.875,
+              "value": 3.4776,
+              "mode": "free",
+              "inSlope": 0.0092,
+              "outSlope": 0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8eytf",
+              "time": 8.25,
+              "value": 3.5693,
+              "mode": "free",
+              "inSlope": 0.4543,
+              "outSlope": 0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8ezrt",
+              "time": 8.625,
+              "value": 3.7844,
+              "mode": "free",
+              "inSlope": 0.6333,
+              "outSlope": 0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8f0e3",
+              "time": 9,
+              "value": 3.9969,
+              "mode": "free",
+              "inSlope": 0.4413,
+              "outSlope": 0.4413,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpj8f16h",
+              "time": 0,
+              "value": 3.9969,
+              "mode": "free",
+              "inSlope": 0.4413,
+              "outSlope": 0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8f2ib",
+              "time": 0.375,
+              "value": 4.0824,
+              "mode": "free",
+              "inSlope": -0.0092,
+              "outSlope": -0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8f3d8",
+              "time": 0.75,
+              "value": 3.9907,
+              "mode": "free",
+              "inSlope": -0.4543,
+              "outSlope": -0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8f4jd",
+              "time": 1.125,
+              "value": 3.7756,
+              "mode": "free",
+              "inSlope": -0.6333,
+              "outSlope": -0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8f5vc",
+              "time": 1.5,
+              "value": 3.5631,
+              "mode": "free",
+              "inSlope": -0.4413,
+              "outSlope": -0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8f6x5",
+              "time": 1.875,
+              "value": 3.4776,
+              "mode": "free",
+              "inSlope": 0.0092,
+              "outSlope": 0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8f7xw",
+              "time": 2.25,
+              "value": 3.5693,
+              "mode": "free",
+              "inSlope": 0.4543,
+              "outSlope": 0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8f8je",
+              "time": 2.625,
+              "value": 3.7844,
+              "mode": "free",
+              "inSlope": 0.6333,
+              "outSlope": 0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8f9a8",
+              "time": 3,
+              "value": 3.9969,
+              "mode": "free",
+              "inSlope": 0.4413,
+              "outSlope": 0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8fat7",
+              "time": 3.375,
+              "value": 4.0824,
+              "mode": "free",
+              "inSlope": -0.0092,
+              "outSlope": -0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8fb8z",
+              "time": 3.75,
+              "value": 3.9907,
+              "mode": "free",
+              "inSlope": -0.4543,
+              "outSlope": -0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8fcxz",
+              "time": 4.125,
+              "value": 3.7756,
+              "mode": "free",
+              "inSlope": -0.6333,
+              "outSlope": -0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8fdbv",
+              "time": 4.5,
+              "value": 3.5631,
+              "mode": "free",
+              "inSlope": -0.4413,
+              "outSlope": -0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8fea7",
+              "time": 4.875,
+              "value": 3.4776,
+              "mode": "free",
+              "inSlope": 0.0092,
+              "outSlope": 0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8ffj3",
+              "time": 5.25,
+              "value": 3.5693,
+              "mode": "free",
+              "inSlope": 0.4543,
+              "outSlope": 0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8fggu",
+              "time": 5.625,
+              "value": 3.7844,
+              "mode": "free",
+              "inSlope": 0.6333,
+              "outSlope": 0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8fh4y",
+              "time": 6,
+              "value": 3.9969,
+              "mode": "free",
+              "inSlope": 0.4413,
+              "outSlope": 0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8fiok",
+              "time": 6.375,
+              "value": 4.0824,
+              "mode": "free",
+              "inSlope": -0.0092,
+              "outSlope": -0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8fjd6",
+              "time": 6.75,
+              "value": 3.9907,
+              "mode": "free",
+              "inSlope": -0.4543,
+              "outSlope": -0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8fk90",
+              "time": 7.125,
+              "value": 3.7756,
+              "mode": "free",
+              "inSlope": -0.6333,
+              "outSlope": -0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8flvs",
+              "time": 7.5,
+              "value": 3.5631,
+              "mode": "free",
+              "inSlope": -0.4413,
+              "outSlope": -0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8fmbd",
+              "time": 7.875,
+              "value": 3.4776,
+              "mode": "free",
+              "inSlope": 0.0092,
+              "outSlope": 0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8fn7b",
+              "time": 8.25,
+              "value": 3.5693,
+              "mode": "free",
+              "inSlope": 0.4543,
+              "outSlope": 0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8foni",
+              "time": 8.625,
+              "value": 3.7844,
+              "mode": "free",
+              "inSlope": 0.6333,
+              "outSlope": 0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8fpj3",
+              "time": 9,
+              "value": 3.9969,
+              "mode": "free",
+              "inSlope": 0.4413,
+              "outSlope": 0.4413,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpj8fqxu",
+              "time": 0,
+              "value": 0,
+              "mode": "free",
+              "inSlope": 8.3776,
+              "outSlope": 8.3776,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8frpu",
+              "time": 1.125,
+              "value": 8.4853,
+              "mode": "free",
+              "inSlope": 5.9238,
+              "outSlope": 5.9238,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8fsri",
+              "time": 2.25,
+              "value": 12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8ft40",
+              "time": 3.375,
+              "value": 8.4853,
+              "mode": "free",
+              "inSlope": -5.9238,
+              "outSlope": -5.9238,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8fuk7",
+              "time": 4.5,
+              "value": 0,
+              "mode": "free",
+              "inSlope": -8.3776,
+              "outSlope": -8.3776,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8fvlk",
+              "time": 5.625,
+              "value": -8.4853,
+              "mode": "free",
+              "inSlope": -5.9238,
+              "outSlope": -5.9238,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8fw38",
+              "time": 6.75,
+              "value": -12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8fxsi",
+              "time": 7.875,
+              "value": -8.4853,
+              "mode": "free",
+              "inSlope": 5.9238,
+              "outSlope": 5.9238,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8fy7e",
+              "time": 9,
+              "value": 0,
+              "mode": "free",
+              "inSlope": 8.3776,
+              "outSlope": 8.3776,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.18
+      }
+    },
+    {
+      "id": "2219b1ee-abb8-46ac-b048-50d3ea6790df",
+      "name": "Abyssal Body Shroud",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3,
+        0
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 9,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "character",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "8fc6ca80-fa42-48e9-ad76-e7e65f37155f",
+      "name": "Core | Eclipse God Rays",
+      "assetId": "rays",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        8.2,
+        8.2
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.54,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 9,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "2219b1ee-abb8-46ac-b048-50d3ea6790df",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpj8ggn4",
+              "time": 0,
+              "value": 0,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8gh63",
+              "time": 9,
+              "value": 360,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.04
+      }
+    },
+    {
+      "id": "378c3510-cc8b-4191-a342-69a9be893436",
+      "name": "Core | Eclipse Vapor Ring",
+      "assetId": "ring",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        6.8,
+        6.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.48,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 9,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "2219b1ee-abb8-46ac-b048-50d3ea6790df",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpj8girp",
+              "time": 0,
+              "value": 0,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpj8gj8i",
+              "time": 9,
+              "value": -360,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": -0.04
+      }
+    },
+    {
+      "id": "1bbb7131-719e-4036-89a8-7c72af682945",
+      "name": "Shroud | Volumetric Cloud A",
+      "assetId": "inkA",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.85,
+        3.85
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#0e0418",
+      "opacity": 0.56,
+      "blend": "normal",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 9,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "2219b1ee-abb8-46ac-b048-50d3ea6790df",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 2.2,
+        "lifetime": 2,
+        "speed": 0.85,
+        "spread": 130,
+        "radius": 1.44,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": 18,
+        "sizeEnd": 1.48,
+        "seed": 1101,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "0e57d61c-eb70-4e8c-9b21-b777b93e3c5c",
+      "name": "Shroud | Volumetric Cloud B",
+      "assetId": "inkB",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.7,
+        3.7
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#160624",
+      "opacity": 0.48,
+      "blend": "normal",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 9,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "2219b1ee-abb8-46ac-b048-50d3ea6790df",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 2.0240000000000005,
+        "lifetime": 2.1,
+        "speed": 0.85,
+        "spread": 135,
+        "radius": 1.5552000000000001,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": -16,
+        "sizeEnd": 1.5392000000000001,
+        "seed": 1118,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "39955d81-2d49-43d0-800e-ebc18032601b",
+      "name": "Shroud | Volumetric Cloud A",
+      "assetId": "vA",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.7,
+        3.7
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.5,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 9,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "2219b1ee-abb8-46ac-b048-50d3ea6790df",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 2.1,
+        "lifetime": 1.95,
+        "speed": 0.85,
+        "spread": 130,
+        "radius": 1.5,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": 18,
+        "sizeEnd": 1.45,
+        "seed": 1121,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "c1f15a15-4730-4486-812a-d9dc2de5700b",
+      "name": "Shroud | Volumetric Cloud B",
+      "assetId": "vB",
+      "visible": true,
+      "tier": 2,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.55,
+        3.55
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.44,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 9,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "2219b1ee-abb8-46ac-b048-50d3ea6790df",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 1.9320000000000002,
+        "lifetime": 2.0475,
+        "speed": 0.85,
+        "spread": 135,
+        "radius": 1.62,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": -16,
+        "sizeEnd": 1.508,
+        "seed": 1138,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "3e9344e3-80d8-4645-bc9c-5a73d845dba5",
+      "name": "Abyssal Void Ribbons",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 9,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "world",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "8a4f67a6-ba44-4aa9-ac65-09d33d45a81e",
+      "name": "Orbit | Amethyst Plasma Stream",
+      "assetId": "flow",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3.2,
+        0
+      ],
+      "size": [
+        1,
+        1.5
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#9b4dff",
+      "opacity": 0.82,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 9,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "3e9344e3-80d8-4645-bc9c-5a73d845dba5",
+      "follow": "world",
+      "tracks": [],
+      "kind": "ribbon",
+      "ribbon": {
+        "plane": "upright",
+        "radius": 4.5,
+        "tilt": 16,
+        "arc": 305,
+        "speed": 40,
+        "phase": 0,
+        "scroll": 2,
+        "taper": true
+      }
+    },
+    {
+      "id": "e02fa76c-e1bc-4cf7-b17d-d08bb87e54a2",
+      "name": "Orbit | Void Magenta Current",
+      "assetId": "flow",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3.6,
+        0
+      ],
+      "size": [
+        1,
+        1.3
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#e02eff",
+      "opacity": 0.72,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 9,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "3e9344e3-80d8-4645-bc9c-5a73d845dba5",
+      "follow": "world",
+      "tracks": [],
+      "kind": "ribbon",
+      "ribbon": {
+        "plane": "upright",
+        "radius": 5.2,
+        "tilt": -20,
+        "arc": 280,
+        "speed": -40,
+        "phase": 120,
+        "scroll": -2,
+        "taper": true
+      }
+    },
+    {
+      "id": "e9a8cbc0-696e-4ad9-b788-f022f42941b6",
+      "name": "Orbit | Abyssal Cyan Rim",
+      "assetId": "rim",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        4,
+        0
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#3cf0ff",
+      "opacity": 0.64,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 9,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "3e9344e3-80d8-4645-bc9c-5a73d845dba5",
+      "follow": "world",
+      "tracks": [],
+      "kind": "ribbon",
+      "ribbon": {
+        "plane": "upright",
+        "radius": 5.7,
+        "tilt": 27,
+        "arc": 235,
+        "speed": 40,
+        "phase": 240,
+        "scroll": 2,
+        "taper": true
+      }
+    }
+  ]
+}

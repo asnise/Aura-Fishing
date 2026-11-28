@@ -18,3 +18,7 @@ args = [
     'D:\Roblox Project\Aura Fishing\tools\studio-mcp\dist\server.js',
     "--port=3060",
 ]
+
+[mcp_servers.ParticleEditor]
+command = "node"
+args = ['D:\Roblox Project\Aura Fishing	ools\particle-editor\scripts\mcp.mjs']

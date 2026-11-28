@@ -6,12 +6,22 @@ export type Row = {
 	name: string,
 	fileName: string,
 	status: string,
+	state: string, -- "linked" | "ready" | "missing"
+	tag: string,
 	imageId: string?,
 	choose: () -> (),
+	notify: ((string) -> ())?,
 	useId: (string) -> (),
 }
 
 local studio = (settings() :: any).Studio
+
+-- Status colors: green = uploaded/linked, amber = ready to upload, red = missing.
+View.colors = {
+	linked = Color3.fromRGB(46, 160, 87),
+	ready = Color3.fromRGB(214, 150, 20),
+	missing = Color3.fromRGB(205, 62, 62),
+}
 
 local function color(key: Enum.StudioStyleGuideColor, modifier: Enum.StudioStyleGuideModifier?): Color3
 	if modifier then return studio.Theme:GetColor(key, modifier) end
@@ -77,18 +87,25 @@ function View.new(pluginInstance: Plugin)
 	projectName.TextSize = 17
 	label("Aura ID", UDim2.fromOffset(64, 26), body, 0, 70)
 	local auraId = input("AuraId", "TidalBloom", UDim2.new(1, -64, 0, 26), UDim2.fromOffset(64, 70), body)
-	local owner = button("UploadOwner", "", UDim2.new(1, 0, 0, 26), UDim2.fromOffset(0, 104), body)
-	local count = label("Textures", UDim2.new(1, 0, 0, 25), body, 0, 135)
-	local bulk = input("PastedIds", "Paste image IDs here, one per line (in row order, or 'file.png 123456')", UDim2.new(1, 0, 0, 54), UDim2.fromOffset(0, 164), body)
+	-- Studio-only tuning, applied to the imported model (the project.json file is never changed).
+	label("Core opacity x", UDim2.fromOffset(92, 26), body, 0, 104)
+	local coreScale = input("CoreScale", "1", UDim2.fromOffset(52, 26), UDim2.fromOffset(92, 104), body)
+	label("Light range x", UDim2.fromOffset(86, 26), body, 168, 104)
+	local lightScale = input("LightScale", "1", UDim2.fromOffset(52, 26), UDim2.fromOffset(254, 104), body)
+	local owner = button("UploadOwner", "", UDim2.new(1, 0, 0, 26), UDim2.fromOffset(0, 134), body)
+	local count = label("Textures", UDim2.new(1, 0, 0, 25), body, 0, 165)
+	count.RichText = true
+	local bulk = input("PastedIds", "Paste image IDs here, one per line (in row order, or 'file.png 123456')", UDim2.new(1, 0, 0, 54), UDim2.fromOffset(0, 194), body)
 	bulk.MultiLine = true
 	bulk.TextWrapped = true
 	bulk.TextYAlignment = Enum.TextYAlignment.Top
 	local rows: ScrollingFrame = new("ScrollingFrame", {
-		Name = "Textures", Size = UDim2.new(1, 0, 1, -343), Position = UDim2.fromOffset(0, 224),
+		Name = "Textures", Size = UDim2.new(1, 0, 1, -373), Position = UDim2.fromOffset(0, 254),
 		BorderSizePixel = 0, BackgroundTransparency = 1, ScrollBarThickness = 5, ScrollingDirection = Enum.ScrollingDirection.Y,
 		CanvasSize = UDim2.fromOffset(0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y,
 	}, body)
-	local applyIds = button("ApplyIds", "Apply pasted IDs", UDim2.new(1, 0, 0, 28), UDim2.new(0, 0, 1, -106), body)
+	local applyIds = button("ApplyIds", "Apply pasted IDs", UDim2.new(0.5, -4, 0, 28), UDim2.new(0, 0, 1, -106), body)
+	local fromSelection = button("FromSelection", "Link from selection", UDim2.new(0.5, -4, 0, 28), UDim2.new(0.5, 4, 1, -106), body)
 	local upload = button("UploadPNGs", "Upload PNGs", UDim2.new(0.5, -4, 0, 28), UDim2.new(0, 0, 1, -72), body)
 	local import = button("ImportAura", "Import aura", UDim2.new(0.5, -4, 0, 28), UDim2.new(0.5, 4, 1, -72), body)
 	local status = label("Open a project to start.", UDim2.new(1, 0, 0, 38), body)
@@ -96,8 +113,8 @@ function View.new(pluginInstance: Plugin)
 	status.TextWrapped = true
 	status.TextYAlignment = Enum.TextYAlignment.Top
 	return {
-		widget = widget, open = open, choose = choose, projectName = projectName, auraId = auraId, owner = owner,
-		count = count, rows = rows, bulk = bulk, applyIds = applyIds, upload = upload, import = import, status = status,
+		widget = widget, open = open, choose = choose, projectName = projectName, auraId = auraId, coreScale = coreScale, lightScale = lightScale, owner = owner,
+		count = count, rows = rows, bulk = bulk, applyIds = applyIds, fromSelection = fromSelection, upload = upload, import = import, status = status,
 	}
 end
 
@@ -110,13 +127,40 @@ function View.fill(frame: ScrollingFrame, rows: { Row }, enabled: boolean)
 			Name = "Texture" .. index, Size = UDim2.new(1, -8, 0, 101), LayoutOrder = index, BorderSizePixel = 0,
 			BackgroundColor3 = color(Enum.StudioStyleGuideColor.InputFieldBackground),
 		}, frame)
-		local name = label(row.name, UDim2.new(1, -16, 0, 22), panel, 8, 3)
+		local stateColor = View.colors[row.state] or View.colors.missing
+		new("Frame", { Size = UDim2.new(0, 5, 1, 0), BackgroundColor3 = stateColor, BorderSizePixel = 0 }, panel)
+		local tag = label(row.tag, UDim2.fromOffset(104, 18), panel, 0, 5)
+		tag.Position = UDim2.new(1, -112, 0, 5)
+		tag.BackgroundTransparency = 0
+		tag.BackgroundColor3 = stateColor
+		tag.TextColor3 = Color3.new(1, 1, 1)
+		tag.TextXAlignment = Enum.TextXAlignment.Center
+		tag.Font = Enum.Font.SourceSansBold
+		tag.TextSize = 12
+		local name = label(row.name, UDim2.new(1, -128, 0, 22), panel, 12, 3)
 		name.Font = Enum.Font.SourceSansSemibold
-		local fileName = label(row.fileName, UDim2.new(1, -16, 0, 18), panel, 8, 24)
+		-- Plugins cannot write to the clipboard, so the file name sits in a box that selects itself: click it (or Copy name), then Ctrl+C.
+		local baseName = row.fileName:match("([^/\\]+)$") or row.fileName
+		local fileName = input("FileName", "", UDim2.new(1, -88, 0, 18), UDim2.fromOffset(12, 24), panel)
+		fileName.Text = baseName
+		fileName.TextSize = 13
+		fileName.BackgroundTransparency = 1
 		fileName.TextColor3 = color(Enum.StudioStyleGuideColor.DimmedText)
-		label(row.status, UDim2.new(1, -16, 0, 18), panel, 8, 43)
-		local choose = button("ChoosePNG", "Choose PNG", UDim2.fromOffset(86, 25), UDim2.fromOffset(8, 68), panel)
-		local entry = input("AssetId", "Existing image ID", UDim2.new(1, -172, 0, 25), UDim2.fromOffset(102, 68), panel)
+		local function selectName()
+			fileName.SelectionStart = 1
+			fileName.CursorPosition = #baseName + 1
+		end
+		fileName.Focused:Connect(selectName)
+		fileName:GetPropertyChangedSignal("Text"):Connect(function() if fileName.Text ~= baseName then fileName.Text = baseName end end)
+		local copyName = button("CopyName", "Copy name", UDim2.fromOffset(66, 18), UDim2.new(1, -72, 0, 24), panel)
+		copyName.Activated:Connect(function()
+			fileName:CaptureFocus()
+			selectName()
+			if row.notify then row.notify("Selected " .. baseName .. ". Press Ctrl+C, then paste it in the file dialog.") end
+		end)
+		label(row.status, UDim2.new(1, -24, 0, 18), panel, 12, 43)
+		local choose = button("ChoosePNG", "Choose PNG", UDim2.fromOffset(86, 25), UDim2.fromOffset(12, 68), panel)
+		local entry = input("AssetId", "Existing image ID", UDim2.new(1, -176, 0, 25), UDim2.fromOffset(106, 68), panel)
 		entry.BackgroundColor3 = color(Enum.StudioStyleGuideColor.MainBackground)
 		entry.Text = row.imageId or ""
 		entry.TextEditable = enabled

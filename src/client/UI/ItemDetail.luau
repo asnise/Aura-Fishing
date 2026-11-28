@@ -21,6 +21,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Registry = require(Shared.Registry)
 local Remotes = require(Shared.Remotes)
 local Inventory = require(Shared.Inventory)
+local DataController = require(script.Parent.Parent.Controllers.DataController)
 local BaitBinding = require(Shared.Items.BaitBinding)
 local Enhance = require(Shared.Enhance)
 local AuraStars = require(Shared.AuraStars)
@@ -222,8 +223,16 @@ local function gearModel(profile: any, item: Item): any
 			table.insert(m.Actions, if coins
 				then { Text = "ENHANCE", Color = T.Gem, Run = function()
 					-- C16: preview +N -> +N+1 and the stat changes first (Figma Enhance popup)
-					EnhancePopup.Open({ Name = def.Name, Icon = `equipment/{item.Id}`, State = Enhance.State(gear) }, function()
-						simple("Enhance", uuid)
+					EnhancePopup.Open({
+						Name = def.Name,
+						Icon = `equipment/{item.Id}`,
+						Get = function()
+							local live = DataController.Profile
+							local g = live and Inventory.Find(live, uuid)
+							return g and Enhance.State(g), live
+						end,
+					}, function()
+						return simple("Enhance", uuid)
 					end)
 				end }
 				else { Text = `MAX +{lv}`, Color = T.Disabled })
@@ -531,6 +540,7 @@ local MODELS = {
 -- View ---------------------------------------------------------------------------------------------
 
 local squeezedExtra = 0 -- height of Desc/Meta hidden on short screens (0 = shown)
+local wasCompact = false -- last compact decision: the thresholds have a dead band so a screen right on the line does not flip
 local descWanted, metaWanted = false, false
 
 local function fitBody()
@@ -538,7 +548,8 @@ local function fitBody()
 	if screen.X <= MARGIN * 2 or screen.Y <= MARGIN * 2 then
 		return
 	end
-	local compact = screen.Y < 500 or screen.X < 600
+	local compact = if wasCompact then (screen.Y < 540 or screen.X < 640) else (screen.Y < 500 or screen.X < 600)
+	wasCompact = compact
 	local height = math.min(screen.Y - MARGIN * 2, if compact then screen.Y * 0.78 else screen.Y)
 	local availableWidth = screen.X - MARGIN * 2
 	local displayedScale = refs.Scale.Scale
@@ -557,7 +568,7 @@ local function fitBody()
 				pair[1].Visible = false
 			end
 		end
-	elseif squeezedExtra > 0 and fitFull >= 0.7 then
+	elseif squeezedExtra > 0 and fitFull >= 0.78 then
 		refs.Desc.Visible = descWanted
 		refs.Meta.Visible = metaWanted
 		squeezedExtra = 0
@@ -565,8 +576,35 @@ local function fitBody()
 	local naturalHeight = full - squeezedExtra
 	local fitScale = height / math.max(1, naturalHeight + footer + padding)
 	local scale = math.max(0.5, math.min(if compact then 0.875 else 1, availableWidth / refs.Card.Size.X.Offset, fitScale))
-	refs.Scale.Scale = scale
-	refs.Body.Size = UDim2.new(1, 6, 0, naturalHeight)
+	-- write only real changes: a write that changes nothing fires no size event, which is what ends the fit loop
+	if math.abs(refs.Scale.Scale - scale) > 0.003 then
+		refs.Scale.Scale = scale
+	end
+	if refs.Body.Size.Y.Offset ~= naturalHeight then
+		refs.Body.Size = UDim2.new(1, 6, 0, naturalHeight)
+	end
+end
+
+-- Layout events (screen size, actions row, content size) arrive while fitBody itself is resizing things, and a
+-- screen on the phone / PC border used to bounce between two layouts until Roblox hit its re-entrancy limit.
+-- So: one fit per frame, none while fitting, and a budget per card so it can never run away.
+local FIT_BUDGET = 10
+local fitting, fitQueued, fitsLeft = false, false, FIT_BUDGET
+local function requestFit()
+	if fitting or fitQueued or fitsLeft <= 0 or not current then
+		return
+	end
+	fitQueued = true
+	task.defer(function()
+		fitQueued = false
+		if not current then
+			return
+		end
+		fitsLeft -= 1
+		fitting = true
+		fitBody()
+		fitting = false
+	end)
 end
 
 -- Phones and short or narrow screens have no room beside the pressed slot: centre the card instead.
@@ -651,6 +689,62 @@ local function ensure()
 	for _, name in { "Head", "Stats", "Desc", "Meta", "Modifiers", "GetFrom" } do
 		card[name].Parent = refs.Body
 	end
+	-- Show-off button (round star, top-right of the card): puts this Rod / Line on a floating card beside your character for
+	-- other players (ShowcaseService / ShowcaseController); pressing it again stops it.
+	local showBtn = New.Button({
+		Name = "BtnShowOff",
+		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.new(1, -10, 0, 10),
+		Size = UDim2.fromOffset(54, 40),
+		Text = "",
+		TextSize = 14,
+		BackgroundColor3 = T.Sky,
+		Radius = 20,
+		ZIndex = 20,
+		Visible = false,
+		Parent = card,
+	})
+	local showIcon = New.Image({ Name = "Star", Key = "ui/status/xp_star", Fallback = T.Gold, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.45), Size = UDim2.fromOffset(24, 24), ZIndex = 21, Parent = showBtn })
+	New.ApplyImage(showIcon)
+	refs.ShowBtn = showBtn
+	local localPlayer = game:GetService("Players").LocalPlayer
+	-- one cooldown for every item after any item was shown (server: GameConfig.Showcase.CooldownSeconds): grey button with m:ss
+	local function cooldownLeft(): number
+		local untilAt = localPlayer:GetAttribute("ShowcaseCooldown")
+		return if type(untilAt) == "number" then math.max(0, untilAt - workspace:GetServerTimeNow()) else 0
+	end
+	-- what the button shows: bag items (Rod / Line / Fish / Treasure) go by UUID, the rest (Bait / Bag / Aura / Species) by id
+	local function showKey(): string?
+		if not current then
+			return nil
+		end
+		return `{current.Kind}:{current.UUID or current.Id}`
+	end
+	local function paintShow()
+		local key = showKey()
+		local on = key ~= nil and localPlayer:GetAttribute("ShowcaseKey") == key
+		local left = if on then 0 else cooldownLeft()
+		showIcon.Visible = left <= 0
+		showBtn.Text = if left > 0 then string.format("%d:%02d", math.floor(left / 60), math.floor(left % 60)) else ""
+		New.SetButtonColor(showBtn, if left > 0 then T.Disabled elseif on then T.Accent else T.Sky, if left > 0 then T.DisabledText else nil)
+	end
+	localPlayer:GetAttributeChangedSignal("ShowcaseKey"):Connect(paintShow)
+	localPlayer:GetAttributeChangedSignal("ShowcaseCooldown"):Connect(paintShow)
+	task.spawn(function()
+		while true do
+			task.wait(0.5)
+			if showBtn.Visible and gui and gui.Enabled then
+				paintShow()
+			end
+		end
+	end)
+	refs.PaintShow = paintShow
+	showBtn.Activated:Connect(function()
+		local key = showKey()
+		if current and key and (cooldownLeft() <= 0 or localPlayer:GetAttribute("ShowcaseKey") == key) then
+			Remotes.Event("ShowOff"):FireServer(current.Kind, current.UUID or current.Id)
+		end
+	end)
 	refs.Picture.Count.Visible = false
 	for i = 1, 3 do
 		local b = Baked.Find(refs.Actions, "Buttons/A" .. i)
@@ -695,15 +789,16 @@ local function ensure()
 		end
 	end)
 	local function onLayoutChanged()
-		if current then
-			fitBody()
-		end
+		requestFit()
 	end
 	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(onLayoutChanged)
 	refs.Actions:GetPropertyChangedSignal("AbsoluteSize"):Connect(onLayoutChanged)
 	refs.BodyLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(onLayoutChanged)
 	refs.Card:GetPropertyChangedSignal("AbsoluteSize"):Connect(ItemDetail.Place)
-	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(ItemDetail.Place)
+	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+		fitsLeft = FIT_BUDGET -- a real screen resize earns a fresh budget
+		ItemDetail.Place()
+	end)
 end
 
 local function render(m: any)
@@ -789,6 +884,8 @@ local function render(m: any)
 			end
 		end
 	end
+	refs.ShowBtn.Visible = m.CanShow == true
+	refs.PaintShow()
 	refs.GetFrom.Visible = not m.Owned and m.GetFrom ~= nil
 	if m.GetFrom then
 		New.SetImageKey(refs.GetIcon, m.GetFrom.Icon, T.Gold)
@@ -838,6 +935,9 @@ function ItemDetail.Refresh()
 	end
 	local build = MODELS[current.Kind]
 	local m = source and build and build(source, current)
+	if m then
+		m.CanShow = not trade and (m.Owned == true or (current.Kind == "Species" and m.NameColor == nil))
+	end
 	if m and trade then
 		m.Owned = true
 		m.Actions = if trade.Action then { trade.Action } else {}
@@ -847,7 +947,10 @@ function ItemDetail.Refresh()
 		return
 	end
 	render(m)
+	fitsLeft = FIT_BUDGET
+	fitting = true
 	fitBody()
+	fitting = false
 	ItemDetail.Place()
 end
 

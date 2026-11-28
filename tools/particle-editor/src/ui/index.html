@@ -7,23 +7,82 @@
   <link rel="stylesheet" href="/ui/style.css">
 </head>
 <body>
+  <div id="hub" class="hub" hidden>
+    <aside class="hub-side">
+      <div class="hub-brand">Aura Particle Editor</div>
+      <button id="hub-projects-tab" type="button" class="hub-tab" aria-pressed="true">Projects</button>
+      <button id="hub-examples-tab" type="button" class="hub-tab" aria-pressed="false">Examples</button>
+      <span class="grow"></span>
+      <button id="hub-close" type="button" class="hub-tab" hidden>Back to editor</button>
+    </aside>
+    <section class="hub-main">
+      <div class="hub-bar">
+        <input id="hub-search" type="search" placeholder="Search projects" aria-label="Search projects">
+        <button id="hub-clear" type="button" hidden>Clear history</button>
+        <button id="hub-open" type="button">Open...</button>
+        <button id="hub-new" type="button" class="primary">New project</button>
+      </div>
+      <div id="hub-list" class="hub-list"></div>
+    </section>
+  </div>
   <div id="editor" class="editor">
-    <header class="app-bar">
-      <div class="app-identity">
-        <span class="app-name">Particle Editor</span>
-        <span class="game-name">Aura Fishing</span>
-      </div>
-      <nav class="file-actions" aria-label="File actions">
-        <button id="new-file" type="button" title="New project (Ctrl+N)">New</button>
-        <button id="open-file" type="button" title="Open project (Ctrl+O)">Open</button>
-        <button id="save-file" type="button" class="primary" title="Save project (Ctrl+S)">Save</button>
-        <button id="save-as" type="button" title="Save a copy (Ctrl+Shift+S)">Save As</button>
-        <button id="open-samples" type="button">Examples</button>
+    <header id="top">
+      <span class="brand">
+        <svg class="brand-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <rect x="2" y="2" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.9"/>
+          <rect x="7" y="7" width="7" height="7" rx="1.5" fill="none" stroke="var(--select-bright)" stroke-width="1.6"/>
+        </svg>
+      </span>
+      <nav id="menubar" aria-label="Menu">
+        <div class="menu">
+          <button type="button" class="menu-btn" aria-haspopup="true">File</button>
+          <div class="popup menu-pop" hidden>
+            <button id="new-file" type="button" class="menu-item"><span class="menu-lbl">New</span><span class="menu-key">Ctrl+N</span></button>
+            <button id="open-file" type="button" class="menu-item"><span class="menu-lbl">Open...</span><span class="menu-key">Ctrl+O</span></button>
+            <div class="menu-has-sub">
+              <button id="recent-parent" type="button" class="menu-item" data-keep><span class="menu-lbl">Open Recent</span><span class="menu-key">&#9656;</span></button>
+              <div id="recent-menu" class="popup menu-sub"></div>
+            </div>
+            <div class="menu-sep"></div>
+            <button id="save-file" type="button" class="menu-item"><span class="menu-lbl">Save</span><span class="menu-key">Ctrl+S</span></button>
+            <button id="save-as" type="button" class="menu-item"><span class="menu-lbl">Save As...</span><span class="menu-key">Ctrl+Shift+S</span></button>
+            <div class="menu-sep"></div>
+            <button id="open-hub" type="button" class="menu-item"><span class="menu-lbl">Project Hub...</span></button>
+            <button id="open-samples" type="button" class="menu-item"><span class="menu-lbl">Examples...</span></button>
+            <div class="menu-sep"></div>
+            <button id="export-video" type="button" class="menu-item"><span class="menu-lbl">Export Video...</span></button>
+          </div>
+        </div>
+        <div class="menu">
+          <button type="button" class="menu-btn" aria-haspopup="true">Edit</button>
+          <div class="popup menu-pop" hidden>
+            <button type="button" class="menu-item" data-key="z"><span class="menu-lbl">Undo</span><span class="menu-key">Ctrl+Z</span></button>
+            <button type="button" class="menu-item" data-key="y"><span class="menu-lbl">Redo</span><span class="menu-key">Ctrl+Y</span></button>
+            <div class="menu-sep"></div>
+            <button type="button" class="menu-item" data-click="duplicate-layer"><span class="menu-lbl">Duplicate layer</span><span class="menu-key">Ctrl+D</span></button>
+            <button type="button" class="menu-item" data-click="delete-layer"><span class="menu-lbl">Delete layer</span><span class="menu-key">Del</span></button>
+            <div class="menu-sep"></div>
+            <button type="button" class="menu-item" data-click="import-png"><span class="menu-lbl">Import PNG...</span></button>
+          </div>
+        </div>
+        <div class="menu">
+          <button type="button" class="menu-btn" aria-haspopup="true">View</button>
+          <div class="popup menu-pop" hidden>
+            <button type="button" class="menu-item" data-click="grid-toggle"><span class="menu-chk"></span><span class="menu-lbl">Grid</span></button>
+            <button type="button" class="menu-item" data-click="model-toggle"><span class="menu-chk"></span><span class="menu-lbl">Reference mannequin</span></button>
+            <button type="button" class="menu-item" data-click="frame-selected"><span class="menu-chk"></span><span class="menu-lbl">Frame selected</span><span class="menu-key">F</span></button>
+            <div class="menu-sep"></div>
+            <button type="button" class="menu-item" data-panel="left"><span class="menu-chk"></span><span class="menu-lbl">Hierarchy</span></button>
+            <button type="button" class="menu-item" data-panel="right"><span class="menu-chk"></span><span class="menu-lbl">Inspector</span></button>
+            <button type="button" class="menu-item" data-panel="dock"><span class="menu-chk"></span><span class="menu-lbl">Timeline / Project</span></button>
+          </div>
+        </div>
       </nav>
-      <div class="document-title">
-        <span id="file-name">Particle project</span>
-        <span id="file-status" class="file-status">Loading</span>
-      </div>
+      <span class="vsep"></span>
+      <span class="doc-title"><span id="file-name">Particle project</span><span id="file-status" class="file-status">Loading</span></span>
+      <span class="sep"></span>
+      <span id="file-path" class="file-path">Untitled project</span>
+      <span id="live-status" class="live-status" data-live="false">Connecting</span>
     </header>
 
     <div id="notice" class="notice" role="status" hidden>
@@ -36,98 +95,134 @@
     </div>
 
     <main id="workspace" class="workspace" inert>
-      <aside class="library" aria-label="Layers and assets">
-        <div class="panel-tabs" role="group" aria-label="Library tabs">
-          <button id="layers-tab" type="button" aria-pressed="true" aria-controls="layers-panel">Layers</button>
-          <button id="assets-tab" type="button" aria-pressed="false" aria-controls="assets-panel">Assets</button>
+      <section id="left" class="panel library" aria-label="Hierarchy">
+        <h3>Hierarchy <span class="grow"></span><span id="layer-count" class="count"></span></h3>
+        <div class="tree-bar">
+          <select id="add-layer" aria-label="Add layer" title="Add layer">
+            <option value="">+ Add layer</option>
+            <option value="sprite">Sprite</option>
+            <option value="emitter">Emitter</option>
+            <option value="ribbon">Ribbon</option>
+            <option value="group">Group (empty)</option>
+            <optgroup label="Add as child of selected">
+              <option value="child:sprite">Child sprite</option>
+              <option value="child:emitter">Child emitter</option>
+              <option value="child:ribbon">Child ribbon</option>
+              <option value="child:group">Child group</option>
+            </optgroup>
+          </select>
+          <button id="raise-layer" type="button" class="icon-btn" title="Move layer up" aria-label="Move layer up" data-icon="LuArrowUp"></button>
+          <button id="lower-layer" type="button" class="icon-btn" title="Move layer down" aria-label="Move layer down" data-icon="LuArrowDown"></button>
+          <button id="duplicate-layer" type="button" class="icon-btn" title="Duplicate layer (Ctrl+D)" aria-label="Duplicate layer" data-icon="LuCopy"></button>
+          <button id="delete-layer" type="button" class="icon-btn" title="Delete layer (Delete)" aria-label="Delete layer" data-icon="LuTrash2"></button>
         </div>
+        <div class="tree-search"><input id="layer-search" type="search" placeholder="Search" aria-label="Search layers"></div>
+        <ul id="layer-list" class="item-list"></ul>
+      </section>
+      <div class="split v" data-split="left" role="separator" aria-orientation="vertical" title="Drag to resize, double-click to reset"></div>
 
-        <section id="layers-panel" class="library-panel" aria-label="Layers">
-          <div class="library-actions">
-            <select id="add-layer" aria-label="Add layer" title="Add layer">
-              <option value="">Add layer</option>
-              <option value="sprite">Sprite</option>
-              <option value="emitter">Emitter</option>
-              <option value="ribbon">Ribbon</option>
-            </select>
-            <span id="layer-count" class="count"></span>
+      <section id="viewport" aria-label="Preview" class="viewport">
+        <canvas id="preview" tabindex="0" aria-label="Particle preview"></canvas>
+        <canvas id="gizmo" aria-hidden="true"></canvas>
+        <div id="tools" role="group" aria-label="Viewport tools">
+          <button id="tool-view" type="button" aria-pressed="false" title="View tool (Q): pan with LMB" data-icon="LuHand">Q</button>
+          <button id="tool-move" type="button" aria-pressed="true" title="Move (W)" data-icon="LuMove3D">W</button>
+          <button id="tool-rotate" type="button" aria-pressed="false" title="Rotate (E)" data-icon="LuRotateCw">E</button>
+          <button id="tool-scale" type="button" aria-pressed="false" title="Scale (R)" data-icon="LuScaling">R</button>
+          <span class="tsep"></span>
+          <button id="snap-toggle" type="button" aria-pressed="false" title="Snap (hold Ctrl while dragging)" data-icon="LuMagnet">Snap</button>
+          <span class="tsep"></span>
+          <button id="grid-toggle" type="button" aria-pressed="true" title="Show reference grid" data-icon="LuGrid3X3">Grid</button>
+          <button id="model-toggle" type="button" aria-pressed="true" title="Show reference mannequin" data-icon="LuBox">Rig</button>
+          <span class="tsep"></span>
+          <button id="frame-selected" type="button" title="Frame selected (F)" data-icon="LuFocus">Frame</button>
+          <button id="reset-camera" type="button" title="Reset view" data-icon="LuRotateCcw"></button>
+        </div>
+        <div id="empty-preview" class="empty-preview" hidden>
+          <strong>No layers yet</strong>
+          <div class="empty-actions">
+            <button id="first-layer" class="primary" type="button">Add sprite</button>
+            <button id="first-sample" type="button">Open an example</button>
           </div>
-          <ul id="layer-list" class="item-list"></ul>
-          <div id="layer-actions" class="layer-actions" aria-label="Selected layer actions">
-            <button id="raise-layer" type="button" title="Move layer up">Up</button>
-            <button id="lower-layer" type="button" title="Move layer down">Down</button>
-            <button id="duplicate-layer" type="button" title="Duplicate layer (Ctrl+D)">Duplicate</button>
-            <button id="delete-layer" type="button" title="Delete layer (Delete)">Delete</button>
-          </div>
-        </section>
+        </div>
+        <span id="viewport-status" class="preview-hint" aria-live="off"></span>
+      </section>
+      <div class="split v" data-split="right" role="separator" aria-orientation="vertical" title="Drag to resize, double-click to reset"></div>
 
-        <section id="assets-panel" class="library-panel" aria-label="Assets" hidden>
-          <div class="library-actions">
-            <button id="import-png" type="button">Import PNG</button>
-            <span id="asset-count" class="count"></span>
-          </div>
-          <ul id="asset-list" class="item-list"></ul>
-        </section>
-      </aside>
+      <section id="right" class="panel inspector" aria-label="Inspector">
+        <h3>Inspector</h3>
+        <div class="panel-tabs" role="group" aria-label="Inspector tabs">
+          <button id="properties-tab" type="button" aria-pressed="true" aria-controls="inspector-body">Properties</button>
+          <button id="sheet-tab" type="button" aria-pressed="false" aria-controls="inspector-body" disabled>Sheet</button>
+          <button id="scene-tab" type="button" aria-pressed="false" aria-controls="inspector-body">Scene</button>
+          <button id="inspector-lock" type="button" class="lock" aria-pressed="false" title="Lock Inspector: keep the layer open while browsing assets" data-icon="LuLock">Lock</button>
+        </div>
+        <div id="inspector-body" class="inspector-body"></div>
+      </section>
+      <div class="split h" data-split="dock" role="separator" aria-orientation="horizontal" title="Drag to resize, double-click to reset"></div>
 
-      <div class="center-workspace">
-        <section class="viewport" aria-label="Preview">
-          <header class="panel-header viewport-header">
-            <h2>Preview</h2>
-            <div class="panel-tools">
-              <button id="grid-toggle" type="button" aria-pressed="true" title="Show reference grid">Grid</button>
-              <button id="model-toggle" type="button" aria-pressed="true" title="Show reference mannequin">Mannequin</button>
-              <button id="reset-camera" type="button">Reset view</button>
+      <section id="bottom" class="panel dock" aria-label="Timeline and project">
+        <div id="bottomTabs">
+          <button id="timeline-tab" type="button" class="btab active" aria-pressed="true" aria-controls="timeline-panel" data-icon="LuFilm">Timeline</button>
+          <button id="graph-tab" type="button" class="btab" aria-pressed="false" aria-controls="graph-panel" data-icon="LuChartSpline">Curves</button>
+          <button id="assets-tab" type="button" class="btab" aria-pressed="false" aria-controls="assets-panel" data-icon="LuImagePlus">Assets <span id="asset-count" class="tab-badge"></span></button>
+          <span class="grow"></span>
+          <button id="import-png" type="button" class="tab-action" hidden data-icon="LuImagePlus">Import PNG</button>
+        </div>
+        <div id="timeline-panel" class="timeline" aria-label="Timeline">
+          <div class="timeline-bar">
+            <div class="transport">
+              <button id="rec-toggle" type="button" class="rec" aria-pressed="false" title="Record: edits in the Inspector or Viewport create keys at the playhead" data-icon="LuCircle">Rec</button>
             </div>
-          </header>
-          <div class="preview-stage">
-            <canvas id="preview" aria-label="Particle preview"></canvas>
-            <div id="empty-preview" class="empty-preview" hidden>
-              <strong>No layers yet</strong>
-              <div class="empty-actions">
-                <button id="first-layer" class="primary" type="button">Add sprite</button>
-                <button id="first-sample" type="button">Open an example</button>
-              </div>
-            </div>
-            <span class="preview-hint" aria-hidden="true">Drag to orbit / Scroll to zoom</span>
-          </div>
-        </section>
-
-        <section class="timeline" aria-label="Timeline">
-          <header class="panel-header timeline-header">
-            <h2>Timeline</h2>
-            <div class="panel-tools transport">
-              <button id="rewind" type="button" title="Go to start (Home)">Start</button>
+            <div class="transport">
+              <button id="prev-key" type="button" title="Previous key ( [ )" data-icon="LuSkipBack"></button>
+              <button id="step-back" type="button" title="Previous frame ( , )" data-icon="LuStepBack"></button>
+              <button id="rewind" type="button" title="Restart (Shift+R)" data-icon="LuRotateCcw"></button>
               <button id="play" type="button" class="play-button" title="Play or pause (Space)">Play</button>
-              <button id="loop" type="button" aria-pressed="true">Loop</button>
+              <button id="step-fwd" type="button" title="Next frame ( . )" data-icon="LuStepForward"></button>
+              <button id="next-key" type="button" title="Next key ( ] )" data-icon="LuSkipForward"></button>
               <output id="playback-time" aria-label="Playback time">0.00 / 0.00 s</output>
             </div>
-            <div class="panel-tools timeline-settings">
-              <label><span>Speed</span>
-                <select id="playback-speed" aria-label="Playback speed">
-                  <option value="0.25">0.25x</option>
-                  <option value="0.5">0.5x</option>
-                  <option value="1" selected>1x</option>
-                  <option value="2">2x</option>
-                </select>
-              </label>
-              <label><span>Zoom</span>
-                <select id="timeline-zoom" aria-label="Timeline zoom">
-                  <option value="1">Fit</option>
-                  <option value="2">2x</option>
-                  <option value="4">4x</option>
-                  <option value="8">8x</option>
-                </select>
-              </label>
-              <label><span>Tier</span>
-                <select id="preview-tier" aria-label="Preview quality tier">
-                  <option value="1">1</option>
-                  <option value="2">2</option>
-                  <option value="3" selected>3</option>
-                </select>
-              </label>
+            <div class="transport">
+              <button id="add-key" type="button" title="Add key at playhead for the selected layer (K)" data-icon="LuDiamondPlus">Key</button>
+              <button id="copy-keys" type="button" title="Copy selected keys (Ctrl+C)" data-icon="LuCopy"></button>
+              <button id="paste-keys" type="button" title="Paste keys at playhead (Ctrl+V)" data-icon="LuClipboardPaste"></button>
+              <button id="delete-keys" type="button" title="Delete selected keys (Delete)" data-icon="LuTrash2"></button>
             </div>
-          </header>
+            <span class="grow"></span>
+            <label class="bar-field"><span>Snap</span>
+              <select id="snap-fps" aria-label="Time snap">
+                <option value="0">Off</option>
+                <option value="24">24 fps</option>
+                <option value="30" selected>30 fps</option>
+                <option value="60">60 fps</option>
+              </select>
+            </label>
+            <label class="bar-field"><span>Speed</span>
+              <select id="playback-speed" aria-label="Playback speed">
+                <option value="0.25">0.25x</option>
+                <option value="0.5">0.5x</option>
+                <option value="1" selected>1x</option>
+                <option value="2">2x</option>
+              </select>
+            </label>
+            <label class="bar-field"><span>Tier</span>
+              <select id="preview-tier" aria-label="Preview quality tier">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3" selected>3</option>
+              </select>
+            </label>
+            <label class="bar-field"><span>Zoom</span>
+              <select id="timeline-zoom" aria-label="Timeline zoom">
+                <option value="1">Fit</option>
+                <option value="2">2x</option>
+                <option value="4">4x</option>
+                <option value="8">8x</option>
+              </select>
+            </label>
+            <button id="loop" type="button" aria-pressed="true" data-icon="LuRepeat">Loop</button>
+          </div>
           <div id="timeline-scroll" class="timeline-scroll">
             <div id="timeline-content" class="timeline-content">
               <div class="timeline-row timeline-ruler">
@@ -138,24 +233,79 @@
               <div id="playhead" class="playhead" aria-hidden="true"></div>
             </div>
           </div>
-        </section>
-      </div>
-
-      <aside class="inspector" aria-label="Inspector">
-        <div class="panel-tabs" role="group" aria-label="Inspector tabs">
-          <button id="properties-tab" type="button" aria-pressed="true" aria-controls="inspector-body">Properties</button>
-          <button id="sheet-tab" type="button" aria-pressed="false" aria-controls="inspector-body" disabled>Sheet</button>
-          <button id="scene-tab" type="button" aria-pressed="false" aria-controls="inspector-body">Scene</button>
         </div>
-        <div id="inspector-body" class="inspector-body"></div>
-      </aside>
+        <section id="graph-panel" class="graph" aria-label="Curve editor" hidden>
+          <div class="graph-bar">
+            <div class="transport">
+              <button id="gm-auto" type="button" title="Auto / smooth tangents" data-icon="LuSpline">Auto</button>
+              <button id="gm-linear" type="button" title="Linear" data-icon="LuMinus">Linear</button>
+              <button id="gm-step" type="button" title="Constant / step" data-icon="LuSquare">Step</button>
+              <button id="gm-free" type="button" title="Free tangents" data-icon="LuDiamond">Free</button>
+              <button id="gm-broken" type="button" title="Broken tangents (free handles move independently)" data-icon="LuUnlink">Broken</button>
+            </div>
+            <span class="grow"></span>
+            <span class="graph-hint">Wheel: zoom time / Ctrl+Wheel: zoom value / MMB: pan / Dbl-click curve: add key / Shift: lock axis</span>
+            <label class="bar-field"><span>Value snap</span>
+              <select id="snap-value" aria-label="Value snap">
+                <option value="0" selected>Off</option>
+                <option value="0.05">0.05</option>
+                <option value="0.1">0.1</option>
+                <option value="0.25">0.25</option>
+                <option value="0.5">0.5</option>
+                <option value="1">1</option>
+                <option value="15">15</option>
+              </select>
+            </label>
+            <button id="graph-fit" type="button" title="Frame all curves (F)" data-icon="LuFocus">Fit</button>
+          </div>
+          <div class="graph-body">
+            <div id="graph-tracks" class="graph-tracks"></div>
+            <div class="graph-stage"><canvas id="graph-canvas" tabindex="0" aria-label="Curve editor"></canvas></div>
+          </div>
+        </section>
+        <section id="assets-panel" class="library-panel" aria-label="Assets" hidden>
+          <ul id="asset-list" class="item-list asset-grid"></ul>
+        </section>
+      </section>
     </main>
-
-    <footer class="status-bar">
-      <span id="file-path" class="file-path">Untitled project</span>
-      <span id="live-status" class="live-status" data-live="false">Connecting</span>
-    </footer>
   </div>
+
+  <dialog id="export-dialog" aria-labelledby="export-heading">
+    <header class="dialog-header">
+      <h2 id="export-heading">Export video</h2>
+    </header>
+    <div class="export-body">
+      <label class="export-row"><span>Size</span>
+        <select id="export-size">
+          <option value="viewport">Match viewport</option>
+          <option value="1280x720">1280 x 720 (720p)</option>
+          <option value="1920x1080" selected>1920 x 1080 (1080p)</option>
+          <option value="1080x1080">1080 x 1080 (square)</option>
+          <option value="2560x1440">2560 x 1440 (1440p)</option>
+        </select></label>
+      <label class="export-row"><span>Frame rate</span>
+        <select id="export-fps"><option value="30">30 fps</option><option value="60" selected>60 fps</option></select></label>
+      <label class="export-row"><span>Loops</span>
+        <select id="export-loops"><option value="1">1 (one pass)</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select></label>
+      <label class="export-row"><span>Length (s)</span>
+        <input id="export-seconds" type="number" min="0" max="600" step="0.1" value="0" title="0 = use the loops above"></label>
+      <label class="export-row"><span>Quality</span>
+        <select id="export-quality"><option value="8">Standard (8 Mbps at 1080p)</option><option value="16" selected>High (16 Mbps)</option><option value="32">Max (32 Mbps)</option></select></label>
+      <label class="export-row"><span>Format</span>
+        <select id="export-format"><option value="mp4">MP4 (H.264)</option><option value="webm">WebM (VP9)</option></select></label>
+      <label class="export-check"><input id="export-transparent" type="checkbox"> Transparent background (WebM with alpha)</label>
+      <label class="export-check"><input id="export-title" type="checkbox"> Effect name on the video</label>
+      <label class="export-check"><input id="export-grid" type="checkbox"> Show grid</label>
+      <label class="export-check"><input id="export-mannequin" type="checkbox"> Show reference mannequin</label>
+      <p id="export-summary" class="export-summary"></p>
+      <progress id="export-progress" max="1" value="0" hidden></progress>
+      <p id="export-status" class="export-status" role="status"></p>
+      <div class="export-actions">
+        <button id="export-cancel" type="button">Close</button>
+        <button id="export-start" type="button" class="primary">Export</button>
+      </div>
+    </div>
+  </dialog>
 
   <dialog id="samples-dialog" aria-labelledby="examples-heading">
     <header class="dialog-header">

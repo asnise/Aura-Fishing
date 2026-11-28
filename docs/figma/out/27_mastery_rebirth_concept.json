@@ -1,0 +1,3153 @@
+{
+ "pageId": "3465:14993",
+ "replaceName": "Mastery x Rebirth - Concept",
+ "tree": {
+  "type": "SECTION",
+  "name": "Mastery x Rebirth - Concept",
+  "fill": "F3E9D8",
+  "x": 0,
+  "y": 4100,
+  "children": [
+   {
+    "type": "TEXT",
+    "text": "Mastery x Rebirth - concept UI",
+    "textStyle": "Aura Fishing/Display",
+    "color": {
+     "var": "cozy/text"
+    },
+    "name": "Title",
+    "x": 60,
+    "y": 40
+   },
+   {
+    "type": "TEXT",
+    "text": "Design only, nothing wired. Mastery gets a cap that Rebirth raises, and each Rebirth grants a perk pick. Numbers are placeholders.",
+    "textStyle": "Aura Fishing/Body",
+    "color": {
+     "var": "cozy/subtext"
+    },
+    "name": "Sub",
+    "x": 60,
+    "y": 96,
+    "w": 1800
+   },
+   {
+    "name": "A Mastery - Tracks tab",
+    "layout": "V",
+    "gap": 12,
+    "x": 60,
+    "y": 150,
+    "children": [
+     {
+      "type": "TEXT",
+      "text": "A. Mastery - Tracks tab",
+      "textStyle": "Aura Fishing/Title",
+      "color": {
+       "var": "cozy/text"
+      },
+      "name": "Title"
+     },
+     {
+      "name": "Window Mastery",
+      "layout": "V",
+      "pad": 20,
+      "gap": 14,
+      "w": 760,
+      "x": 0,
+      "y": 0,
+      "radius": 24,
+      "fill": {
+       "var": "cozy/panel"
+      },
+      "stroke": {
+       "var": "cozy/track"
+      },
+      "strokeW": 2,
+      "effects": [
+       {
+        "color": "3D4B5C",
+        "a": 0.1,
+        "y": 6,
+        "blur": 18
+       }
+      ],
+      "children": [
+       {
+        "name": "Header",
+        "layout": "H",
+        "fillW": true,
+        "main": "SPACE_BETWEEN",
+        "cross": "CENTER",
+        "children": [
+         {
+          "type": "TEXT",
+          "text": "Mastery",
+          "textStyle": "Aura Fishing/Title",
+          "color": {
+           "var": "cozy/text"
+          },
+          "name": "Title"
+         },
+         {
+          "type": "INSTANCE",
+          "ref": "3487:4298",
+          "variant": "Style=Danger",
+          "texts": {
+           "Label": "X"
+          },
+          "name": "Btn Close"
+         }
+        ]
+       },
+       {
+        "name": "Head",
+        "layout": "H",
+        "gap": 10,
+        "fillW": true,
+        "cross": "CENTER",
+        "children": [
+         {
+          "name": "Pearls",
+          "layout": "H",
+          "gap": 6,
+          "pad": [
+           6,
+           14,
+           6,
+           8
+          ],
+          "cross": "CENTER",
+          "radius": 999,
+          "fill": {
+           "var": "cozy/panel"
+          },
+          "stroke": {
+           "var": "cozy/track"
+          },
+          "strokeW": 2,
+          "children": [
+           {
+            "type": "RECT",
+            "name": "Img ui/status/pearl",
+            "w": 24,
+            "h": 24,
+            "fill": {
+             "hex": "E8E2F7"
+            },
+            "radius": 999
+           },
+           {
+            "type": "TEXT",
+            "text": "12,480",
+            "textStyle": "Aura Fishing/Number",
+            "color": {
+             "var": "cozy/text"
+            },
+            "name": "Value"
+           },
+           {
+            "type": "TEXT",
+            "text": "+0.025/s",
+            "textStyle": "Aura Fishing/Caption",
+            "color": {
+             "var": "cozy/mint-lip"
+            },
+            "name": "Rate"
+           }
+          ]
+         },
+         {
+          "name": "Pill Rebirth 3  |  Abyssal Conqueror",
+          "layout": "H",
+          "gap": 5,
+          "pad": [
+           5,
+           12,
+           5,
+           10
+          ],
+          "radius": 999,
+          "cross": "CENTER",
+          "fill": {
+           "var": "cozy/coral"
+          },
+          "children": [
+           {
+            "type": "RECT",
+            "name": "Img ui/icons/rebirth",
+            "w": 20,
+            "h": 20
+           },
+           {
+            "type": "TEXT",
+            "text": "Rebirth 3  |  Abyssal Conqueror",
+            "textStyle": "Aura Fishing/Caption",
+            "color": {
+             "var": "cozy/on-accent"
+            },
+            "name": "Label"
+           }
+          ]
+         },
+         {
+          "name": "Spacer",
+          "w": 1,
+          "h": 1,
+          "fillW": true
+         },
+         {
+          "name": "Pill Total Lv. 84",
+          "layout": "H",
+          "gap": 5,
+          "pad": [
+           5,
+           12,
+           5,
+           10
+          ],
+          "radius": 999,
+          "cross": "CENTER",
+          "fill": {
+           "var": "cozy/panel"
+          },
+          "children": [
+           {
+            "type": "RECT",
+            "name": "Img ui/status/mastery_up",
+            "w": 18,
+            "h": 18
+           },
+           {
+            "type": "TEXT",
+            "text": "Total Lv. 84",
+            "textStyle": "Aura Fishing/Caption",
+            "color": {
+             "var": "cozy/gem-lip"
+            },
+            "name": "Label"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Tabs",
+        "layout": "H",
+        "gap": 8,
+        "fillW": true,
+        "children": [
+         {
+          "type": "INSTANCE",
+          "ref": "3487:4298",
+          "variant": "Style=Primary",
+          "texts": {
+           "Label": "Tracks"
+          },
+          "name": "Btn Tab Tracks",
+          "fillW": true
+         },
+         {
+          "type": "INSTANCE",
+          "ref": "3487:4298",
+          "variant": "Style=Ghost",
+          "texts": {
+           "Label": "Rebirth Path"
+          },
+          "name": "Btn Tab Rebirth Path",
+          "fillW": true
+         }
+        ]
+       },
+       {
+        "name": "Cap Banner",
+        "layout": "H",
+        "gap": 14,
+        "pad": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "fillW": true,
+        "radius": 18,
+        "cross": "CENTER",
+        "fill": {
+         "var": "cozy/panel"
+        },
+        "stroke": {
+         "var": "cozy/track"
+        },
+        "strokeW": 2,
+        "children": [
+         {
+          "type": "RECT",
+          "name": "Img ui/icons/rebirth",
+          "w": 40,
+          "h": 40
+         },
+         {
+          "name": "Text",
+          "layout": "V",
+          "gap": 2,
+          "fillW": true,
+          "children": [
+           {
+            "name": "Line",
+            "layout": "H",
+            "gap": 8,
+            "cross": "CENTER",
+            "children": [
+             {
+              "type": "TEXT",
+              "text": "Mastery cap  Lv.75",
+              "textStyle": "Aura Fishing/Heading",
+              "color": {
+               "var": "cozy/text"
+              },
+              "name": "Cap"
+             },
+             {
+              "type": "TEXT",
+              "text": ">  Lv.90 at Rebirth 4",
+              "textStyle": "Aura Fishing/Small",
+              "color": {
+               "var": "cozy/mint-lip"
+              },
+              "name": "Next"
+             }
+            ]
+           },
+           {
+            "type": "TEXT",
+            "text": "Every track stops at the cap. Rebirth raises it by 15.",
+            "textStyle": "Aura Fishing/Small",
+            "color": {
+             "var": "cozy/subtext"
+            },
+            "name": "Hint"
+           }
+          ]
+         },
+         {
+          "name": "Progress",
+          "layout": "V",
+          "gap": 3,
+          "cross": "MAX",
+          "children": [
+           {
+            "type": "TEXT",
+            "text": "Lv. 62 / 70",
+            "textStyle": "Aura Fishing/Caption",
+            "color": {
+             "var": "cozy/subtext"
+            },
+            "name": "Level"
+           },
+           {
+            "name": "Bar",
+            "w": 120,
+            "h": 10,
+            "radius": 999,
+            "fill": {
+             "var": "cozy/track"
+            },
+            "clip": true,
+            "children": [
+             {
+              "type": "RECT",
+              "name": "Fill",
+              "x": 0,
+              "y": 0,
+              "w": 106,
+              "h": 10,
+              "fill": {
+               "var": "cozy/coral"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Tracks [scroll]",
+        "layout": "V",
+        "gap": 12,
+        "children": [
+         {
+          "name": "Row 1",
+          "layout": "H",
+          "gap": 16,
+          "children": [
+           {
+            "name": "Track Luck",
+            "layout": "H",
+            "gap": 12,
+            "pad": 12,
+            "w": 352,
+            "h": 100,
+            "radius": 18,
+            "cross": "CENTER",
+            "fill": {
+             "var": "cozy/sand"
+            },
+            "children": [
+             {
+              "name": "Icon",
+              "w": 56,
+              "h": 56,
+              "radius": 16,
+              "fill": "FFFFFF",
+              "stroke": {
+               "var": "cozy/track"
+              },
+              "strokeW": 2,
+              "layout": "H",
+              "main": "CENTER",
+              "cross": "CENTER",
+              "children": [
+               {
+                "type": "RECT",
+                "name": "Img ui/mastery/luck",
+                "w": 44,
+                "h": 44
+               }
+              ]
+             },
+             {
+              "name": "Text",
+              "layout": "V",
+              "gap": 3,
+              "fillW": true,
+              "children": [
+               {
+                "type": "TEXT",
+                "text": "Luck",
+                "textStyle": "Aura Fishing/Heading",
+                "color": {
+                 "var": "cozy/text"
+                },
+                "name": "Name"
+               },
+               {
+                "name": "Effect",
+                "layout": "H",
+                "gap": 4,
+                "cross": "CENTER",
+                "children": [
+                 {
+                  "type": "TEXT",
+                  "text": "+12%",
+                  "textStyle": "Aura Fishing/Small",
+                  "color": {
+                   "var": "cozy/text"
+                  },
+                  "name": "From"
+                 },
+                 {
+                  "type": "TEXT",
+                  "text": ">",
+                  "textStyle": "Aura Fishing/Small",
+                  "color": {
+                   "var": "cozy/subtext"
+                  },
+                  "name": "Arrow"
+                 },
+                 {
+                  "type": "TEXT",
+                  "text": "+1",
+                  "textStyle": "Aura Fishing/Small",
+                  "color": {
+                   "var": "cozy/mint-lip"
+                  },
+                  "name": "To"
+                 }
+                ]
+               },
+               {
+                "name": "Level Line",
+                "layout": "H",
+                "gap": 6,
+                "cross": "CENTER",
+                "children": [
+                 {
+                  "name": "Cap Bar",
+                  "w": 78,
+                  "h": 10,
+                  "radius": 999,
+                  "fill": {
+                   "var": "cozy/track"
+                  },
+                  "clip": true,
+                  "children": [
+                   {
+                    "type": "RECT",
+                    "name": "Fill",
+                    "x": 0,
+                    "y": 0,
+                    "w": 12,
+                    "h": 10,
+                    "fill": {
+                     "var": "cozy/mint"
+                    }
+                   }
+                  ]
+                 },
+                 {
+                  "type": "TEXT",
+                  "text": "Lv.12/75",
+                  "textStyle": "Aura Fishing/Caption",
+                  "color": {
+                   "var": "cozy/gem-lip"
+                  },
+                  "name": "Level"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "name": "Btn Price",
+              "layout": "H",
+              "gap": 6,
+              "pad": [
+               12,
+               12,
+               15,
+               12
+              ],
+              "radius": 16,
+              "cross": "CENTER",
+              "main": "CENTER",
+              "fill": {
+               "var": "cozy/mint"
+              },
+              "stroke": {
+               "var": "cozy/mint-lip"
+              },
+              "strokeSides": {
+               "b": 5
+              },
+              "children": [
+               {
+                "type": "RECT",
+                "name": "Img ui/status/pearl",
+                "w": 22,
+                "h": 22
+               },
+               {
+                "type": "TEXT",
+                "text": "407",
+                "font": {
+                 "family": "Fredoka One",
+                 "style": "Regular"
+                },
+                "size": 20,
+                "color": "FFFFFF",
+                "name": "Price"
+               }
+              ],
+              "w": 104
+             }
+            ]
+           },
+           {
+            "name": "Track Catch Bar",
+            "layout": "H",
+            "gap": 12,
+            "pad": 12,
+            "w": 352,
+            "h": 100,
+            "radius": 18,
+            "cross": "CENTER",
+            "fill": {
+             "var": "cozy/sand"
+            },
+            "children": [
+             {
+              "name": "Icon",
+              "w": 56,
+              "h": 56,
+              "radius": 16,
+              "fill": "FFFFFF",
+              "stroke": {
+               "var": "cozy/track"
+              },
+              "strokeW": 2,
+              "layout": "H",
+              "main": "CENTER",
+              "cross": "CENTER",
+              "children": [
+               {
+                "type": "RECT",
+                "name": "Img ui/mastery/catch_bar",
+                "w": 44,
+                "h": 44
+               }
+              ]
+             },
+             {
+              "name": "Text",
+              "layout": "V",
+              "gap": 3,
+              "fillW": true,
+              "children": [
+               {
+                "type": "TEXT",
+                "text": "Catch Bar",
+                "textStyle": "Aura Fishing/Heading",
+                "color": {
+                 "var": "cozy/text"
+                },
+                "name": "Name"
+               },
+               {
+                "name": "Effect",
+                "layout": "H",
+                "gap": 4,
+                "cross": "CENTER",
+                "children": [
+                 {
+                  "type": "TEXT",
+                  "text": "+4%",
+                  "textStyle": "Aura Fishing/Small",
+                  "color": {
+                   "var": "cozy/text"
+                  },
+                  "name": "From"
+                 },
+                 {
+                  "type": "TEXT",
+                  "text": ">",
+                  "textStyle": "Aura Fishing/Small",
+                  "color": {
+                   "var": "cozy/subtext"
+                  },
+                  "name": "Arrow"
+                 },
+                 {
+                  "type": "TEXT",
+                  "text": "+4.5%",
+                  "textStyle": "Aura Fishing/Small",
+                  "color": {
+                   "var": "cozy/mint-lip"
+                  },
+                  "name": "To"
+                 }
+                ]
+               },
+               {
+                "name": "Level Line",
+                "layout": "H",
+                "gap": 6,
+                "cross": "CENTER",
+                "children": [
+                 {
+                  "name": "Cap Bar",
+                  "w": 78,
+                  "h": 10,
+                  "radius": 999,
+                  "fill": {
+                   "var": "cozy/track"
+                  },
+                  "clip": true,
+                  "children": [
+                   {
+                    "type": "RECT",
+                    "name": "Fill",
+                    "x": 0,
+                    "y": 0,
+                    "w": 10,
+                    "h": 10,
+                    "fill": {
+                     "var": "cozy/mint"
+                    }
+                   }
+                  ]
+                 },
+                 {
+                  "type": "TEXT",
+                  "text": "Lv.8/75",
+                  "textStyle": "Aura Fishing/Caption",
+                  "color": {
+                   "var": "cozy/gem-lip"
+                  },
+                  "name": "Level"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "name": "Btn Price",
+              "layout": "H",
+              "gap": 6,
+              "pad": [
+               12,
+               12,
+               15,
+               12
+              ],
+              "radius": 16,
+              "cross": "CENTER",
+              "main": "CENTER",
+              "fill": {
+               "var": "cozy/mint"
+              },
+              "stroke": {
+               "var": "cozy/mint-lip"
+              },
+              "strokeSides": {
+               "b": 5
+              },
+              "children": [
+               {
+                "type": "RECT",
+                "name": "Img ui/status/pearl",
+                "w": 22,
+                "h": 22
+               },
+               {
+                "type": "TEXT",
+                "text": "210",
+                "font": {
+                 "family": "Fredoka One",
+                 "style": "Regular"
+                },
+                "size": 20,
+                "color": "FFFFFF",
+                "name": "Price"
+               }
+              ],
+              "w": 104
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "name": "Row 2",
+          "layout": "H",
+          "gap": 16,
+          "children": [
+           {
+            "name": "Track Reel Power",
+            "layout": "H",
+            "gap": 12,
+            "pad": 12,
+            "w": 352,
+            "h": 100,
+            "radius": 18,
+            "cross": "CENTER",
+            "fill": {
+             "var": "cozy/sand"
+            },
+            "children": [
+             {
+              "name": "Icon",
+              "w": 56,
+              "h": 56,
+              "radius": 16,
+              "fill": "FFFFFF",
+              "stroke": {
+               "var": "cozy/track"
+              },
+              "strokeW": 2,
+              "layout": "H",
+              "main": "CENTER",
+              "cross": "CENTER",
+              "children": [
+               {
+                "type": "RECT",
+                "name": "Img ui/mastery/reel_power",
+                "w": 44,
+                "h": 44
+               }
+              ]
+             },
+             {
+              "name": "Text",
+              "layout": "V",
+              "gap": 3,
+              "fillW": true,
+              "children": [
+               {
+                "type": "TEXT",
+                "text": "Reel Power",
+                "textStyle": "Aura Fishing/Heading",
+                "color": {
+                 "var": "cozy/text"
+                },
+                "name": "Name"
+               },
+               {
+                "name": "Effect",
+                "layout": "H",
+                "gap": 4,
+                "cross": "CENTER",
+                "children": [
+                 {
+                  "type": "TEXT",
+                  "text": "+10%",
+                  "textStyle": "Aura Fishing/Small",
+                  "color": {
+                   "var": "cozy/text"
+                  },
+                  "name": "From"
+                 },
+                 {
+                  "type": "TEXT",
+                  "text": ">",
+                  "textStyle": "Aura Fishing/Small",
+                  "color": {
+                   "var": "cozy/subtext"
+                  },
+                  "name": "Arrow"
+                 },
+                 {
+                  "type": "TEXT",
+                  "text": "+1",
+                  "textStyle": "Aura Fishing/Small",
+                  "color": {
+                   "var": "cozy/mint-lip"
+                  },
+                  "name": "To"
+                 }
+                ]
+               },
+               {
+                "name": "Level Line",
+                "layout": "H",
+                "gap": 6,
+                "cross": "CENTER",
+                "children": [
+                 {
+                  "name": "Cap Bar",
+                  "w": 78,
+                  "h": 10,
+                  "radius": 999,
+                  "fill": {
+                   "var": "cozy/track"
+                  },
+                  "clip": true,
+                  "children": [
+                   {
+                    "type": "RECT",
+                    "name": "Fill",
+                    "x": 0,
+                    "y": 0,
+                    "w": 10,
+                    "h": 10,
+                    "fill": {
+                     "var": "cozy/mint"
+                    }
+                   }
+                  ]
+                 },
+                 {
+                  "type": "TEXT",
+                  "text": "Lv.10/75",
+                  "textStyle": "Aura Fishing/Caption",
+                  "color": {
+                   "var": "cozy/gem-lip"
+                  },
+                  "name": "Level"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "name": "Btn Price",
+              "layout": "H",
+              "gap": 6,
+              "pad": [
+               12,
+               12,
+               15,
+               12
+              ],
+              "radius": 16,
+              "cross": "CENTER",
+              "main": "CENTER",
+              "fill": {
+               "var": "cozy/mint"
+              },
+              "stroke": {
+               "var": "cozy/mint-lip"
+              },
+              "strokeSides": {
+               "b": 5
+              },
+              "children": [
+               {
+                "type": "RECT",
+                "name": "Img ui/status/pearl",
+                "w": 22,
+                "h": 22
+               },
+               {
+                "type": "TEXT",
+                "text": "330",
+                "font": {
+                 "family": "Fredoka One",
+                 "style": "Regular"
+                },
+                "size": 20,
+                "color": "FFFFFF",
+                "name": "Price"
+               }
+              ],
+              "w": 104
+             }
+            ]
+           },
+           {
+            "name": "Track Auto Wait",
+            "layout": "H",
+            "gap": 12,
+            "pad": 12,
+            "w": 352,
+            "h": 100,
+            "radius": 18,
+            "cross": "CENTER",
+            "fill": {
+             "var": "cozy/sand"
+            },
+            "children": [
+             {
+              "name": "Icon",
+              "w": 56,
+              "h": 56,
+              "radius": 16,
+              "fill": "FFFFFF",
+              "stroke": {
+               "var": "cozy/track"
+              },
+              "strokeW": 2,
+              "layout": "H",
+              "main": "CENTER",
+              "cross": "CENTER",
+              "children": [
+               {
+                "type": "RECT",
+                "name": "Img ui/mastery/auto_wait",
+                "w": 44,
+                "h": 44
+               }
+              ]
+             },
+             {
+              "name": "Text",
+              "layout": "V",
+              "gap": 3,
+              "fillW": true,
+              "children": [
+               {
+                "type": "TEXT",
+                "text": "Auto Wait",
+                "textStyle": "Aura Fishing/Heading",
+                "color": {
+                 "var": "cozy/text"
+                },
+                "name": "Name"
+               },
+               {
+                "name": "Effect",
+                "layout": "H",
+                "gap": 4,
+                "cross": "CENTER",
+                "children": [
+                 {
+                  "type": "TEXT",
+                  "text": "-5%",
+                  "textStyle": "Aura Fishing/Small",
+                  "color": {
+                   "var": "cozy/text"
+                  },
+                  "name": "From"
+                 },
+                 {
+                  "type": "TEXT",
+                  "text": ">",
+                  "textStyle": "Aura Fishing/Small",
+                  "color": {
+                   "var": "cozy/subtext"
+                  },
+                  "name": "Arrow"
+                 },
+                 {
+                  "type": "TEXT",
+                  "text": "-6%",
+                  "textStyle": "Aura Fishing/Small",
+                  "color": {
+                   "var": "cozy/mint-lip"
+                  },
+                  "name": "To"
+                 }
+                ]
+               },
+               {
+                "name": "Level Line",
+                "layout": "H",
+                "gap": 6,
+                "cross": "CENTER",
+                "children": [
+                 {
+                  "name": "Cap Bar",
+                  "w": 78,
+                  "h": 10,
+                  "radius": 999,
+                  "fill": {
+                   "var": "cozy/track"
+                  },
+                  "clip": true,
+                  "children": [
+                   {
+                    "type": "RECT",
+                    "name": "Fill",
+                    "x": 0,
+                    "y": 0,
+                    "w": 10,
+                    "h": 10,
+                    "fill": {
+                     "var": "cozy/mint"
+                    }
+                   }
+                  ]
+                 },
+                 {
+                  "type": "TEXT",
+                  "text": "Lv.5/75",
+                  "textStyle": "Aura Fishing/Caption",
+                  "color": {
+                   "var": "cozy/gem-lip"
+                  },
+                  "name": "Level"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "name": "Btn Price",
+              "layout": "H",
+              "gap": 6,
+              "pad": [
+               12,
+               12,
+               15,
+               12
+              ],
+              "radius": 16,
+              "cross": "CENTER",
+              "main": "CENTER",
+              "fill": {
+               "var": "cozy/sand"
+              },
+              "stroke": {
+               "var": "cozy/track"
+              },
+              "strokeSides": {
+               "b": 5
+              },
+              "children": [
+               {
+                "type": "RECT",
+                "name": "Img ui/status/pearl",
+                "w": 22,
+                "h": 22
+               },
+               {
+                "type": "TEXT",
+                "text": "120",
+                "font": {
+                 "family": "Fredoka One",
+                 "style": "Regular"
+                },
+                "size": 20,
+                "color": "9AA5B1",
+                "name": "Price"
+               }
+              ],
+              "w": 104
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "name": "Row 3",
+          "layout": "H",
+          "gap": 16,
+          "children": [
+           {
+            "name": "Track Pearl Rate  [capped]",
+            "layout": "H",
+            "gap": 12,
+            "pad": 12,
+            "w": 352,
+            "h": 100,
+            "radius": 18,
+            "cross": "CENTER",
+            "fill": {
+             "var": "cozy/sand"
+            },
+            "stroke": {
+             "var": "cozy/gem-lip"
+            },
+            "strokeW": 2,
+            "children": [
+             {
+              "name": "Icon",
+              "w": 56,
+              "h": 56,
+              "radius": 16,
+              "fill": "FFFFFF",
+              "stroke": {
+               "var": "cozy/track"
+              },
+              "strokeW": 2,
+              "layout": "H",
+              "main": "CENTER",
+              "cross": "CENTER",
+              "children": [
+               {
+                "type": "RECT",
+                "name": "Img ui/mastery/pearl_rate",
+                "w": 44,
+                "h": 44
+               }
+              ]
+             },
+             {
+              "name": "Text",
+              "layout": "V",
+              "gap": 3,
+              "fillW": true,
+              "children": [
+               {
+                "type": "TEXT",
+                "text": "Pearl Rate",
+                "textStyle": "Aura Fishing/Heading",
+                "color": {
+                 "var": "cozy/text"
+                },
+                "name": "Name"
+               },
+               {
+                "name": "Effect",
+                "layout": "H",
+                "gap": 4,
+                "cross": "CENTER",
+                "children": [
+                 {
+                  "type": "TEXT",
+                  "text": "+75%",
+                  "textStyle": "Aura Fishing/Small",
+                  "color": {
+                   "var": "cozy/text"
+                  },
+                  "name": "From"
+                 },
+                 {
+                  "type": "TEXT",
+                  "text": ">",
+                  "textStyle": "Aura Fishing/Small",
+                  "color": {
+                   "var": "cozy/subtext"
+                  },
+                  "name": "Arrow"
+                 },
+                 {
+                  "type": "TEXT",
+                  "text": "+77%",
+                  "textStyle": "Aura Fishing/Small",
+                  "color": {
+                   "var": "cozy/subtext"
+                  },
+                  "name": "To"
+                 }
+                ]
+               },
+               {
+                "name": "Level Line",
+                "layout": "H",
+                "gap": 6,
+                "cross": "CENTER",
+                "children": [
+                 {
+                  "name": "Cap Bar",
+                  "w": 78,
+                  "h": 10,
+                  "radius": 999,
+                  "fill": {
+                   "var": "cozy/track"
+                  },
+                  "clip": true,
+                  "children": [
+                   {
+                    "type": "RECT",
+                    "name": "Fill",
+                    "x": 0,
+                    "y": 0,
+                    "w": 78,
+                    "h": 10,
+                    "fill": {
+                     "var": "cozy/gem"
+                    }
+                   }
+                  ]
+                 },
+                 {
+                  "type": "TEXT",
+                  "text": "Lv.75/75",
+                  "textStyle": "Aura Fishing/Caption",
+                  "color": {
+                   "var": "cozy/gem-lip"
+                  },
+                  "name": "Level"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "name": "Btn Locked",
+              "layout": "H",
+              "gap": 6,
+              "pad": [
+               12,
+               14,
+               15,
+               14
+              ],
+              "radius": 16,
+              "cross": "CENTER",
+              "main": "CENTER",
+              "fill": {
+               "var": "cozy/sand"
+              },
+              "stroke": {
+               "var": "cozy/track"
+              },
+              "strokeSides": {
+               "b": 5
+              },
+              "children": [
+               {
+                "type": "RECT",
+                "name": "Img ui/mastery/locked",
+                "w": 24,
+                "h": 24
+               }
+              ],
+              "w": 104
+             }
+            ]
+           },
+           {
+            "name": "Track Sell Mult",
+            "layout": "H",
+            "gap": 12,
+            "pad": 12,
+            "w": 352,
+            "h": 100,
+            "radius": 18,
+            "cross": "CENTER",
+            "fill": {
+             "var": "cozy/sand"
+            },
+            "children": [
+             {
+              "name": "Icon",
+              "w": 56,
+              "h": 56,
+              "radius": 16,
+              "fill": "FFFFFF",
+              "stroke": {
+               "var": "cozy/track"
+              },
+              "strokeW": 2,
+              "layout": "H",
+              "main": "CENTER",
+              "cross": "CENTER",
+              "children": [
+               {
+                "type": "RECT",
+                "name": "Img ui/mastery/sell_mult",
+                "w": 44,
+                "h": 44
+               }
+              ]
+             },
+             {
+              "name": "Text",
+              "layout": "V",
+              "gap": 3,
+              "fillW": true,
+              "children": [
+               {
+                "type": "TEXT",
+                "text": "Sell Mult",
+                "textStyle": "Aura Fishing/Heading",
+                "color": {
+                 "var": "cozy/text"
+                },
+                "name": "Name"
+               },
+               {
+                "name": "Effect",
+                "layout": "H",
+                "gap": 4,
+                "cross": "CENTER",
+                "children": [
+                 {
+                  "type": "TEXT",
+                  "text": "+30%",
+                  "textStyle": "Aura Fishing/Small",
+                  "color": {
+                   "var": "cozy/text"
+                  },
+                  "name": "From"
+                 },
+                 {
+                  "type": "TEXT",
+                  "text": ">",
+                  "textStyle": "Aura Fishing/Small",
+                  "color": {
+                   "var": "cozy/subtext"
+                  },
+                  "name": "Arrow"
+                 },
+                 {
+                  "type": "TEXT",
+                  "text": "+31%",
+                  "textStyle": "Aura Fishing/Small",
+                  "color": {
+                   "var": "cozy/mint-lip"
+                  },
+                  "name": "To"
+                 }
+                ]
+               },
+               {
+                "name": "Level Line",
+                "layout": "H",
+                "gap": 6,
+                "cross": "CENTER",
+                "children": [
+                 {
+                  "name": "Cap Bar",
+                  "w": 78,
+                  "h": 10,
+                  "radius": 999,
+                  "fill": {
+                   "var": "cozy/track"
+                  },
+                  "clip": true,
+                  "children": [
+                   {
+                    "type": "RECT",
+                    "name": "Fill",
+                    "x": 0,
+                    "y": 0,
+                    "w": 31,
+                    "h": 10,
+                    "fill": {
+                     "var": "cozy/mint"
+                    }
+                   }
+                  ]
+                 },
+                 {
+                  "type": "TEXT",
+                  "text": "Lv.30/75",
+                  "textStyle": "Aura Fishing/Caption",
+                  "color": {
+                   "var": "cozy/gem-lip"
+                  },
+                  "name": "Level"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "name": "Btn Price",
+              "layout": "H",
+              "gap": 6,
+              "pad": [
+               12,
+               12,
+               15,
+               12
+              ],
+              "radius": 16,
+              "cross": "CENTER",
+              "main": "CENTER",
+              "fill": {
+               "var": "cozy/sand"
+              },
+              "stroke": {
+               "var": "cozy/track"
+              },
+              "strokeSides": {
+               "b": 5
+              },
+              "children": [
+               {
+                "type": "RECT",
+                "name": "Img ui/status/pearl",
+                "w": 22,
+                "h": 22
+               },
+               {
+                "type": "TEXT",
+                "text": "2.1k",
+                "font": {
+                 "family": "Fredoka One",
+                 "style": "Regular"
+                },
+                "size": 20,
+                "color": "9AA5B1",
+                "name": "Price"
+               }
+              ],
+              "w": 104
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "B Mastery - Rebirth Path tab",
+    "layout": "V",
+    "gap": 12,
+    "x": 900,
+    "y": 150,
+    "children": [
+     {
+      "type": "TEXT",
+      "text": "B. Mastery - Rebirth Path tab",
+      "textStyle": "Aura Fishing/Title",
+      "color": {
+       "var": "cozy/text"
+      },
+      "name": "Title"
+     },
+     {
+      "name": "Window Mastery",
+      "layout": "V",
+      "pad": 20,
+      "gap": 14,
+      "w": 760,
+      "x": 0,
+      "y": 0,
+      "radius": 24,
+      "fill": {
+       "var": "cozy/panel"
+      },
+      "stroke": {
+       "var": "cozy/track"
+      },
+      "strokeW": 2,
+      "effects": [
+       {
+        "color": "3D4B5C",
+        "a": 0.1,
+        "y": 6,
+        "blur": 18
+       }
+      ],
+      "children": [
+       {
+        "name": "Header",
+        "layout": "H",
+        "fillW": true,
+        "main": "SPACE_BETWEEN",
+        "cross": "CENTER",
+        "children": [
+         {
+          "type": "TEXT",
+          "text": "Mastery",
+          "textStyle": "Aura Fishing/Title",
+          "color": {
+           "var": "cozy/text"
+          },
+          "name": "Title"
+         },
+         {
+          "type": "INSTANCE",
+          "ref": "3487:4298",
+          "variant": "Style=Danger",
+          "texts": {
+           "Label": "X"
+          },
+          "name": "Btn Close"
+         }
+        ]
+       },
+       {
+        "name": "Head",
+        "layout": "H",
+        "gap": 10,
+        "fillW": true,
+        "cross": "CENTER",
+        "children": [
+         {
+          "name": "Pearls",
+          "layout": "H",
+          "gap": 6,
+          "pad": [
+           6,
+           14,
+           6,
+           8
+          ],
+          "cross": "CENTER",
+          "radius": 999,
+          "fill": {
+           "var": "cozy/panel"
+          },
+          "stroke": {
+           "var": "cozy/track"
+          },
+          "strokeW": 2,
+          "children": [
+           {
+            "type": "RECT",
+            "name": "Img ui/status/pearl",
+            "w": 24,
+            "h": 24,
+            "fill": {
+             "hex": "E8E2F7"
+            },
+            "radius": 999
+           },
+           {
+            "type": "TEXT",
+            "text": "12,480",
+            "textStyle": "Aura Fishing/Number",
+            "color": {
+             "var": "cozy/text"
+            },
+            "name": "Value"
+           },
+           {
+            "type": "TEXT",
+            "text": "+0.025/s",
+            "textStyle": "Aura Fishing/Caption",
+            "color": {
+             "var": "cozy/mint-lip"
+            },
+            "name": "Rate"
+           }
+          ]
+         },
+         {
+          "name": "Pill Rebirth 3  |  Abyssal Conqueror",
+          "layout": "H",
+          "gap": 5,
+          "pad": [
+           5,
+           12,
+           5,
+           10
+          ],
+          "radius": 999,
+          "cross": "CENTER",
+          "fill": {
+           "var": "cozy/coral"
+          },
+          "children": [
+           {
+            "type": "RECT",
+            "name": "Img ui/icons/rebirth",
+            "w": 20,
+            "h": 20
+           },
+           {
+            "type": "TEXT",
+            "text": "Rebirth 3  |  Abyssal Conqueror",
+            "textStyle": "Aura Fishing/Caption",
+            "color": {
+             "var": "cozy/on-accent"
+            },
+            "name": "Label"
+           }
+          ]
+         },
+         {
+          "name": "Spacer",
+          "w": 1,
+          "h": 1,
+          "fillW": true
+         },
+         {
+          "name": "Pill Total Lv. 84",
+          "layout": "H",
+          "gap": 5,
+          "pad": [
+           5,
+           12,
+           5,
+           10
+          ],
+          "radius": 999,
+          "cross": "CENTER",
+          "fill": {
+           "var": "cozy/panel"
+          },
+          "children": [
+           {
+            "type": "RECT",
+            "name": "Img ui/status/mastery_up",
+            "w": 18,
+            "h": 18
+           },
+           {
+            "type": "TEXT",
+            "text": "Total Lv. 84",
+            "textStyle": "Aura Fishing/Caption",
+            "color": {
+             "var": "cozy/gem-lip"
+            },
+            "name": "Label"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Tabs",
+        "layout": "H",
+        "gap": 8,
+        "fillW": true,
+        "children": [
+         {
+          "type": "INSTANCE",
+          "ref": "3487:4298",
+          "variant": "Style=Ghost",
+          "texts": {
+           "Label": "Tracks"
+          },
+          "name": "Btn Tab Tracks",
+          "fillW": true
+         },
+         {
+          "type": "INSTANCE",
+          "ref": "3487:4298",
+          "variant": "Style=Primary",
+          "texts": {
+           "Label": "Rebirth Path"
+          },
+          "name": "Btn Tab Rebirth Path",
+          "fillW": true
+         }
+        ]
+       },
+       {
+        "name": "Rebirth Ladder [scroll X]",
+        "w": 712,
+        "h": 104,
+        "children": [
+         {
+          "type": "RECT",
+          "name": "Link",
+          "x": 87,
+          "y": 25,
+          "w": 62,
+          "h": 6,
+          "fill": {
+           "var": "cozy/mint"
+          }
+         },
+         {
+          "type": "RECT",
+          "name": "Link",
+          "x": 205,
+          "y": 25,
+          "w": 62,
+          "h": 6,
+          "fill": {
+           "var": "cozy/mint"
+          }
+         },
+         {
+          "type": "RECT",
+          "name": "Link",
+          "x": 323,
+          "y": 25,
+          "w": 62,
+          "h": 6,
+          "fill": {
+           "var": "cozy/mint"
+          }
+         },
+         {
+          "type": "RECT",
+          "name": "Link",
+          "x": 441,
+          "y": 25,
+          "w": 62,
+          "h": 6,
+          "fill": {
+           "var": "cozy/track"
+          }
+         },
+         {
+          "type": "RECT",
+          "name": "Link",
+          "x": 559,
+          "y": 25,
+          "w": 62,
+          "h": 6,
+          "fill": {
+           "var": "cozy/track"
+          }
+         },
+         {
+          "name": "Node R1",
+          "x": 31,
+          "y": 0,
+          "w": 56,
+          "h": 56,
+          "radius": 999,
+          "fill": {
+           "var": "cozy/mint"
+          },
+          "stroke": "FFFFFF",
+          "strokeW": 3,
+          "effects": [
+           {
+            "color": "3D4B5C",
+            "a": 0.1,
+            "y": 6,
+            "blur": 18
+           }
+          ],
+          "children": [
+           {
+            "type": "SVG",
+            "svg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 14 14\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M2.5 7.5l3 3 6-7\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+            "w": 22,
+            "h": 22,
+            "x": 17,
+            "y": 17,
+            "name": "Tick"
+           }
+          ]
+         },
+         {
+          "type": "TEXT",
+          "text": "Rebirth 1",
+          "textStyle": "Aura Fishing/Caption",
+          "color": {
+           "var": "cozy/text"
+          },
+          "name": "Label",
+          "align": "CENTER",
+          "w": 110,
+          "x": 4,
+          "y": 62
+         },
+         {
+          "type": "TEXT",
+          "text": "x1.25  |  cap 45",
+          "textStyle": "Aura Fishing/Caption",
+          "color": {
+           "var": "cozy/subtext"
+          },
+          "name": "Gain",
+          "align": "CENTER",
+          "w": 110,
+          "x": 4,
+          "y": 80
+         },
+         {
+          "name": "Node R2",
+          "x": 149,
+          "y": 0,
+          "w": 56,
+          "h": 56,
+          "radius": 999,
+          "fill": {
+           "var": "cozy/mint"
+          },
+          "stroke": "FFFFFF",
+          "strokeW": 3,
+          "effects": [
+           {
+            "color": "3D4B5C",
+            "a": 0.1,
+            "y": 6,
+            "blur": 18
+           }
+          ],
+          "children": [
+           {
+            "type": "SVG",
+            "svg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 14 14\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M2.5 7.5l3 3 6-7\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+            "w": 22,
+            "h": 22,
+            "x": 17,
+            "y": 17,
+            "name": "Tick"
+           }
+          ]
+         },
+         {
+          "type": "TEXT",
+          "text": "Rebirth 2",
+          "textStyle": "Aura Fishing/Caption",
+          "color": {
+           "var": "cozy/text"
+          },
+          "name": "Label",
+          "align": "CENTER",
+          "w": 110,
+          "x": 122,
+          "y": 62
+         },
+         {
+          "type": "TEXT",
+          "text": "x1.50  |  cap 60",
+          "textStyle": "Aura Fishing/Caption",
+          "color": {
+           "var": "cozy/subtext"
+          },
+          "name": "Gain",
+          "align": "CENTER",
+          "w": 110,
+          "x": 122,
+          "y": 80
+         },
+         {
+          "name": "Node R3",
+          "x": 267,
+          "y": 0,
+          "w": 56,
+          "h": 56,
+          "radius": 999,
+          "fill": {
+           "var": "cozy/mint"
+          },
+          "stroke": "FFFFFF",
+          "strokeW": 3,
+          "effects": [
+           {
+            "color": "3D4B5C",
+            "a": 0.1,
+            "y": 6,
+            "blur": 18
+           }
+          ],
+          "children": [
+           {
+            "type": "SVG",
+            "svg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 14 14\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M2.5 7.5l3 3 6-7\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+            "w": 22,
+            "h": 22,
+            "x": 17,
+            "y": 17,
+            "name": "Tick"
+           }
+          ]
+         },
+         {
+          "type": "TEXT",
+          "text": "Rebirth 3",
+          "textStyle": "Aura Fishing/Caption",
+          "color": {
+           "var": "cozy/text"
+          },
+          "name": "Label",
+          "align": "CENTER",
+          "w": 110,
+          "x": 240,
+          "y": 62
+         },
+         {
+          "type": "TEXT",
+          "text": "x1.75  |  cap 75",
+          "textStyle": "Aura Fishing/Caption",
+          "color": {
+           "var": "cozy/subtext"
+          },
+          "name": "Gain",
+          "align": "CENTER",
+          "w": 110,
+          "x": 240,
+          "y": 80
+         },
+         {
+          "name": "Node R4",
+          "x": 385,
+          "y": 0,
+          "w": 56,
+          "h": 56,
+          "radius": 999,
+          "fill": {
+           "var": "cozy/coral"
+          },
+          "stroke": "FFFFFF",
+          "strokeW": 3,
+          "effects": [
+           {
+            "color": "FF9E80",
+            "a": 0.55,
+            "blur": 14
+           }
+          ],
+          "children": [
+           {
+            "type": "TEXT",
+            "text": "4",
+            "font": {
+             "family": "Fredoka One",
+             "style": "Regular"
+            },
+            "size": 26,
+            "color": "FFFFFF",
+            "name": "Number",
+            "x": 19,
+            "y": 11
+           }
+          ]
+         },
+         {
+          "type": "TEXT",
+          "text": "Rebirth 4",
+          "textStyle": "Aura Fishing/Caption",
+          "color": {
+           "var": "cozy/text"
+          },
+          "name": "Label",
+          "align": "CENTER",
+          "w": 110,
+          "x": 358,
+          "y": 62
+         },
+         {
+          "type": "TEXT",
+          "text": "x2.00  |  cap 90",
+          "textStyle": "Aura Fishing/Caption",
+          "color": {
+           "var": "cozy/subtext"
+          },
+          "name": "Gain",
+          "align": "CENTER",
+          "w": 110,
+          "x": 358,
+          "y": 80
+         },
+         {
+          "name": "Node R5",
+          "x": 503,
+          "y": 0,
+          "w": 56,
+          "h": 56,
+          "radius": 999,
+          "fill": {
+           "var": "cozy/sand"
+          },
+          "stroke": "FFFFFF",
+          "strokeW": 3,
+          "effects": [
+           {
+            "color": "3D4B5C",
+            "a": 0.1,
+            "y": 6,
+            "blur": 18
+           }
+          ],
+          "children": [
+           {
+            "type": "RECT",
+            "name": "Img ui/mastery/locked",
+            "w": 26,
+            "h": 26,
+            "x": 15,
+            "y": 15
+           }
+          ]
+         },
+         {
+          "type": "TEXT",
+          "text": "Rebirth 5",
+          "textStyle": "Aura Fishing/Caption",
+          "color": {
+           "var": "cozy/subtext"
+          },
+          "name": "Label",
+          "align": "CENTER",
+          "w": 110,
+          "x": 476,
+          "y": 62
+         },
+         {
+          "type": "TEXT",
+          "text": "x2.25  |  cap 105",
+          "textStyle": "Aura Fishing/Caption",
+          "color": {
+           "var": "cozy/subtext"
+          },
+          "name": "Gain",
+          "align": "CENTER",
+          "w": 110,
+          "x": 476,
+          "y": 80
+         },
+         {
+          "name": "Node R6",
+          "x": 621,
+          "y": 0,
+          "w": 56,
+          "h": 56,
+          "radius": 999,
+          "fill": {
+           "var": "cozy/sand"
+          },
+          "stroke": "FFFFFF",
+          "strokeW": 3,
+          "effects": [
+           {
+            "color": "3D4B5C",
+            "a": 0.1,
+            "y": 6,
+            "blur": 18
+           }
+          ],
+          "children": [
+           {
+            "type": "RECT",
+            "name": "Img ui/mastery/locked",
+            "w": 26,
+            "h": 26,
+            "x": 15,
+            "y": 15
+           }
+          ]
+         },
+         {
+          "type": "TEXT",
+          "text": "Rebirth 6",
+          "textStyle": "Aura Fishing/Caption",
+          "color": {
+           "var": "cozy/subtext"
+          },
+          "name": "Label",
+          "align": "CENTER",
+          "w": 110,
+          "x": 594,
+          "y": 62
+         },
+         {
+          "type": "TEXT",
+          "text": "x2.50  |  cap 120",
+          "textStyle": "Aura Fishing/Caption",
+          "color": {
+           "var": "cozy/subtext"
+          },
+          "name": "Gain",
+          "align": "CENTER",
+          "w": 110,
+          "x": 594,
+          "y": 80
+         }
+        ]
+       },
+       {
+        "name": "Rebirth 4 Perk",
+        "layout": "V",
+        "gap": 10,
+        "pad": 16,
+        "fillW": true,
+        "radius": 20,
+        "fill": {
+         "var": "cozy/panel"
+        },
+        "stroke": {
+         "var": "cozy/track"
+        },
+        "strokeW": 2,
+        "children": [
+         {
+          "name": "Header",
+          "layout": "H",
+          "fillW": true,
+          "main": "SPACE_BETWEEN",
+          "cross": "CENTER",
+          "children": [
+           {
+            "type": "TEXT",
+            "text": "Rebirth 4  |  choose 1 perk",
+            "textStyle": "Aura Fishing/Heading",
+            "color": {
+             "var": "cozy/text"
+            },
+            "name": "Title"
+           },
+           {
+            "name": "Pill Permanent",
+            "layout": "H",
+            "gap": 5,
+            "pad": [
+             5,
+             12,
+             5,
+             10
+            ],
+            "radius": 999,
+            "cross": "CENTER",
+            "fill": {
+             "var": "cozy/sand"
+            },
+            "children": [
+             {
+              "type": "TEXT",
+              "text": "Permanent",
+              "textStyle": "Aura Fishing/Caption",
+              "color": {
+               "var": "cozy/gem-lip"
+              },
+              "name": "Label"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "name": "Perks",
+          "layout": "H",
+          "gap": 12,
+          "children": [
+           {
+            "name": "Perk Pearl Tide",
+            "layout": "V",
+            "gap": 6,
+            "pad": 14,
+            "w": 222,
+            "radius": 20,
+            "cross": "CENTER",
+            "fill": "FFFFFF",
+            "stroke": {
+             "var": "cozy/coral"
+            },
+            "strokeW": 4,
+            "children": [
+             {
+              "name": "Icon",
+              "w": 60,
+              "h": 60,
+              "radius": 18,
+              "fill": {
+               "var": "cozy/sand"
+              },
+              "stroke": {
+               "var": "cozy/track"
+              },
+              "strokeW": 2,
+              "layout": "H",
+              "main": "CENTER",
+              "cross": "CENTER",
+              "children": [
+               {
+                "type": "RECT",
+                "name": "Img ui/mastery/pearl_rate",
+                "w": 46,
+                "h": 46
+               }
+              ]
+             },
+             {
+              "type": "TEXT",
+              "text": "Pearl Tide",
+              "textStyle": "Aura Fishing/Heading",
+              "color": {
+               "var": "cozy/text"
+              },
+              "name": "Name",
+              "align": "CENTER",
+              "w": 190
+             },
+             {
+              "type": "TEXT",
+              "text": "+10% Pearls per second",
+              "textStyle": "Aura Fishing/Small",
+              "color": {
+               "var": "cozy/subtext"
+              },
+              "name": "Desc",
+              "align": "CENTER",
+              "w": 190
+             },
+             {
+              "name": "Pill CHOSEN",
+              "layout": "H",
+              "gap": 5,
+              "pad": [
+               5,
+               12,
+               5,
+               10
+              ],
+              "radius": 999,
+              "cross": "CENTER",
+              "fill": {
+               "var": "cozy/coral"
+              },
+              "children": [
+               {
+                "type": "TEXT",
+                "text": "CHOSEN",
+                "textStyle": "Aura Fishing/Caption",
+                "color": {
+                 "var": "cozy/on-accent"
+                },
+                "name": "Label"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "name": "Perk Sharp Eye",
+            "layout": "V",
+            "gap": 6,
+            "pad": 14,
+            "w": 222,
+            "radius": 20,
+            "cross": "CENTER",
+            "fill": {
+             "var": "cozy/sand"
+            },
+            "stroke": {
+             "var": "cozy/track"
+            },
+            "strokeW": 2,
+            "children": [
+             {
+              "name": "Icon",
+              "w": 60,
+              "h": 60,
+              "radius": 18,
+              "fill": "FFFFFF",
+              "stroke": {
+               "var": "cozy/track"
+              },
+              "strokeW": 2,
+              "layout": "H",
+              "main": "CENTER",
+              "cross": "CENTER",
+              "children": [
+               {
+                "type": "RECT",
+                "name": "Img ui/mastery/luck",
+                "w": 46,
+                "h": 46
+               }
+              ]
+             },
+             {
+              "type": "TEXT",
+              "text": "Sharp Eye",
+              "textStyle": "Aura Fishing/Heading",
+              "color": {
+               "var": "cozy/text"
+              },
+              "name": "Name",
+              "align": "CENTER",
+              "w": 190
+             },
+             {
+              "type": "TEXT",
+              "text": "+5% Luck",
+              "textStyle": "Aura Fishing/Small",
+              "color": {
+               "var": "cozy/subtext"
+              },
+              "name": "Desc",
+              "align": "CENTER",
+              "w": 190
+             },
+             {
+              "name": "Pill PICK",
+              "layout": "H",
+              "gap": 5,
+              "pad": [
+               5,
+               12,
+               5,
+               10
+              ],
+              "radius": 999,
+              "cross": "CENTER",
+              "fill": {
+               "var": "cozy/sand"
+              },
+              "children": [
+               {
+                "type": "TEXT",
+                "text": "PICK",
+                "textStyle": "Aura Fishing/Caption",
+                "color": {
+                 "var": "cozy/subtext"
+                },
+                "name": "Label"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "name": "Perk Deep Pockets",
+            "layout": "V",
+            "gap": 6,
+            "pad": 14,
+            "w": 222,
+            "radius": 20,
+            "cross": "CENTER",
+            "fill": {
+             "var": "cozy/sand"
+            },
+            "stroke": {
+             "var": "cozy/track"
+            },
+            "strokeW": 2,
+            "children": [
+             {
+              "name": "Icon",
+              "w": 60,
+              "h": 60,
+              "radius": 18,
+              "fill": "FFFFFF",
+              "stroke": {
+               "var": "cozy/track"
+              },
+              "strokeW": 2,
+              "layout": "H",
+              "main": "CENTER",
+              "cross": "CENTER",
+              "children": [
+               {
+                "type": "RECT",
+                "name": "Img ui/mastery/sell_mult",
+                "w": 46,
+                "h": 46
+               }
+              ]
+             },
+             {
+              "type": "TEXT",
+              "text": "Deep Pockets",
+              "textStyle": "Aura Fishing/Heading",
+              "color": {
+               "var": "cozy/text"
+              },
+              "name": "Name",
+              "align": "CENTER",
+              "w": 190
+             },
+             {
+              "type": "TEXT",
+              "text": "+10% sell value",
+              "textStyle": "Aura Fishing/Small",
+              "color": {
+               "var": "cozy/subtext"
+              },
+              "name": "Desc",
+              "align": "CENTER",
+              "w": 190
+             },
+             {
+              "name": "Pill PICK",
+              "layout": "H",
+              "gap": 5,
+              "pad": [
+               5,
+               12,
+               5,
+               10
+              ],
+              "radius": 999,
+              "cross": "CENTER",
+              "fill": {
+               "var": "cozy/sand"
+              },
+              "children": [
+               {
+                "type": "TEXT",
+                "text": "PICK",
+                "textStyle": "Aura Fishing/Caption",
+                "color": {
+                 "var": "cozy/subtext"
+                },
+                "name": "Label"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Rebirth Bar",
+        "layout": "H",
+        "gap": 14,
+        "pad": [
+         12,
+         16,
+         12,
+         16
+        ],
+        "fillW": true,
+        "radius": 18,
+        "cross": "CENTER",
+        "fill": {
+         "var": "cozy/sand"
+        },
+        "children": [
+         {
+          "name": "Req",
+          "layout": "V",
+          "gap": 4,
+          "fillW": true,
+          "children": [
+           {
+            "type": "TEXT",
+            "text": "Reach Lv. 70 to Rebirth",
+            "textStyle": "Aura Fishing/Heading",
+            "color": {
+             "var": "cozy/text"
+            },
+            "name": "Title"
+           },
+           {
+            "name": "Bar",
+            "w": 300,
+            "h": 12,
+            "radius": 999,
+            "fill": {
+             "var": "cozy/track"
+            },
+            "clip": true,
+            "children": [
+             {
+              "type": "RECT",
+              "name": "Fill",
+              "x": 0,
+              "y": 0,
+              "w": 266,
+              "h": 12,
+              "fill": {
+               "var": "cozy/coral"
+              }
+             }
+            ]
+           },
+           {
+            "type": "TEXT",
+            "text": "Lv. 62 / 70  |  you keep rods, auras, Fishdex, Mastery",
+            "textStyle": "Aura Fishing/Caption",
+            "color": {
+             "var": "cozy/subtext"
+            },
+            "name": "Hint"
+           }
+          ]
+         },
+         {
+          "name": "Btn Rebirth",
+          "layout": "H",
+          "gap": 6,
+          "pad": [
+           8,
+           14,
+           11,
+           14
+          ],
+          "radius": 16,
+          "cross": "CENTER",
+          "main": "CENTER",
+          "fill": {
+           "var": "cozy/sand"
+          },
+          "stroke": {
+           "var": "cozy/track"
+          },
+          "strokeSides": {
+           "b": 5
+          },
+          "children": [
+           {
+            "type": "RECT",
+            "name": "Img ui/icons/rebirth",
+            "w": 22,
+            "h": 22
+           },
+           {
+            "type": "TEXT",
+            "text": "REBIRTH",
+            "font": {
+             "family": "Fredoka One",
+             "style": "Regular"
+            },
+            "size": 18,
+            "color": "9AA5B1",
+            "name": "Label"
+           }
+          ],
+          "w": 150
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Concept notes",
+    "layout": "V",
+    "gap": 12,
+    "pad": 24,
+    "w": 560,
+    "radius": 24,
+    "fill": {
+     "var": "cozy/panel"
+    },
+    "stroke": {
+     "var": "cozy/track"
+    },
+    "strokeW": 2,
+    "effects": [
+     {
+      "color": "3D4B5C",
+      "a": 0.1,
+      "y": 6,
+      "blur": 18
+     }
+    ],
+    "x": 1740,
+    "y": 150,
+    "children": [
+     {
+      "type": "TEXT",
+      "text": "Concept notes",
+      "textStyle": "Aura Fishing/Title",
+      "color": {
+       "var": "cozy/text"
+      },
+      "name": "Title"
+     },
+     {
+      "name": "What changes",
+      "layout": "V",
+      "gap": 2,
+      "children": [
+       {
+        "type": "TEXT",
+        "text": "What changes",
+        "textStyle": "Aura Fishing/Heading",
+        "color": {
+         "var": "cozy/text"
+        },
+        "name": "Head"
+       },
+       {
+        "type": "TEXT",
+        "text": "Mastery keeps working as today (Pearls, x1.15 price, kept through Rebirth). New: a per-track CAP that only Rebirth raises, and one permanent perk pick per Rebirth.",
+        "textStyle": "Aura Fishing/Small",
+        "color": {
+         "var": "cozy/subtext"
+        },
+        "name": "Body",
+        "w": 510
+       }
+      ]
+     },
+     {
+      "name": "Why it ties together",
+      "layout": "V",
+      "gap": 2,
+      "children": [
+       {
+        "type": "TEXT",
+        "text": "Why it ties together",
+        "textStyle": "Aura Fishing/Heading",
+        "color": {
+         "var": "cozy/text"
+        },
+        "name": "Head"
+       },
+       {
+        "type": "TEXT",
+        "text": "Pearls no longer pile up with nothing to buy at the cap: players Rebirth to unlock more levels, and the perk ladder gives each Rebirth a visible reward beyond +0.25x.",
+        "textStyle": "Aura Fishing/Small",
+        "color": {
+         "var": "cozy/subtext"
+        },
+        "name": "Body",
+        "w": 510
+       }
+      ]
+     },
+     {
+      "name": "Placeholders",
+      "layout": "V",
+      "gap": 2,
+      "children": [
+       {
+        "type": "TEXT",
+        "text": "Placeholders",
+        "textStyle": "Aura Fishing/Heading",
+        "color": {
+         "var": "cozy/text"
+        },
+        "name": "Head"
+       },
+       {
+        "type": "TEXT",
+        "text": "Cap 30 + 15 per Rebirth, the 3 perks, and the ladder numbers are examples. Real values go in Config/Mastery + Config/Features.Rebirth after a balance pass.",
+        "textStyle": "Aura Fishing/Small",
+        "color": {
+         "var": "cozy/subtext"
+        },
+        "name": "Body",
+        "w": 510
+       }
+      ]
+     },
+     {
+      "name": "Not designed yet",
+      "layout": "V",
+      "gap": 2,
+      "children": [
+       {
+        "type": "TEXT",
+        "text": "Not designed yet",
+        "textStyle": "Aura Fishing/Heading",
+        "color": {
+         "var": "cozy/text"
+        },
+        "name": "Head"
+       },
+       {
+        "type": "TEXT",
+        "text": "Mobile layout, Main Menu badge (red dot when a perk pick is waiting), perk icons (placeholder = mastery art), and the perk list for Rebirth 5+.",
+        "textStyle": "Aura Fishing/Small",
+        "color": {
+         "var": "cozy/subtext"
+        },
+        "name": "Body",
+        "w": 510
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "C Rebirth confirm",
+    "layout": "V",
+    "gap": 12,
+    "x": 60,
+    "y": 910,
+    "children": [
+     {
+      "type": "TEXT",
+      "text": "C. Rebirth confirm",
+      "textStyle": "Aura Fishing/Title",
+      "color": {
+       "var": "cozy/text"
+      },
+      "name": "Title"
+     },
+     {
+      "name": "Popup Rebirth Confirm",
+      "layout": "V",
+      "gap": 14,
+      "pad": 22,
+      "w": 700,
+      "radius": 28,
+      "fill": {
+       "var": "cozy/panel"
+      },
+      "stroke": {
+       "var": "cozy/track"
+      },
+      "strokeW": 2,
+      "effects": [
+       {
+        "color": "3D4B5C",
+        "a": 0.1,
+        "y": 6,
+        "blur": 18
+       }
+      ],
+      "children": [
+       {
+        "name": "Header",
+        "layout": "H",
+        "fillW": true,
+        "main": "SPACE_BETWEEN",
+        "cross": "CENTER",
+        "children": [
+         {
+          "name": "Title",
+          "layout": "H",
+          "gap": 10,
+          "cross": "CENTER",
+          "children": [
+           {
+            "type": "RECT",
+            "name": "Img ui/icons/rebirth",
+            "w": 44,
+            "h": 44
+           },
+           {
+            "type": "TEXT",
+            "text": "Rebirth 4?",
+            "textStyle": "Aura Fishing/Title",
+            "color": {
+             "var": "cozy/text"
+            },
+            "name": "Title"
+           }
+          ]
+         },
+         {
+          "type": "INSTANCE",
+          "ref": "3487:4298",
+          "variant": "Style=Danger",
+          "texts": {
+           "Label": "X"
+          },
+          "name": "Btn Close"
+         }
+        ]
+       },
+       {
+        "type": "TEXT",
+        "text": "You start again from Lv. 1, but everything below makes the next run faster.",
+        "textStyle": "Aura Fishing/Body",
+        "color": {
+         "var": "cozy/subtext"
+        },
+        "name": "Sub",
+        "w": 656
+       },
+       {
+        "name": "Columns",
+        "layout": "H",
+        "gap": 10,
+        "children": [
+         {
+          "name": "RESETS",
+          "layout": "V",
+          "gap": 6,
+          "pad": 12,
+          "w": 214,
+          "radius": 16,
+          "fill": {
+           "var": "cozy/sand"
+          },
+          "children": [
+           {
+            "name": "Pill RESETS",
+            "layout": "H",
+            "gap": 5,
+            "pad": [
+             5,
+             12,
+             5,
+             10
+            ],
+            "radius": 999,
+            "cross": "CENTER",
+            "fill": {
+             "var": "cozy/danger"
+            },
+            "children": [
+             {
+              "type": "TEXT",
+              "text": "RESETS",
+              "textStyle": "Aura Fishing/Caption",
+              "color": {
+               "var": "cozy/on-accent"
+              },
+              "name": "Label"
+             }
+            ]
+           },
+           {
+            "name": "Line",
+            "layout": "V",
+            "gap": 0,
+            "children": [
+             {
+              "type": "TEXT",
+              "text": "Level",
+              "textStyle": "Aura Fishing/Small",
+              "color": {
+               "var": "cozy/text"
+              },
+              "name": "A",
+              "w": 190
+             },
+             {
+              "type": "TEXT",
+              "text": "Lv. 70 > Lv. 1",
+              "textStyle": "Aura Fishing/Caption",
+              "color": {
+               "var": "cozy/subtext"
+              },
+              "name": "B",
+              "w": 190
+             }
+            ]
+           },
+           {
+            "name": "Line",
+            "layout": "V",
+            "gap": 0,
+            "children": [
+             {
+              "type": "TEXT",
+              "text": "Coins",
+              "textStyle": "Aura Fishing/Small",
+              "color": {
+               "var": "cozy/text"
+              },
+              "name": "A",
+              "w": 190
+             },
+             {
+              "type": "TEXT",
+              "text": "back to 0",
+              "textStyle": "Aura Fishing/Caption",
+              "color": {
+               "var": "cozy/subtext"
+              },
+              "name": "B",
+              "w": 190
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "name": "KEEPS",
+          "layout": "V",
+          "gap": 6,
+          "pad": 12,
+          "w": 214,
+          "radius": 16,
+          "fill": {
+           "var": "cozy/sand"
+          },
+          "children": [
+           {
+            "name": "Pill KEEPS",
+            "layout": "H",
+            "gap": 5,
+            "pad": [
+             5,
+             12,
+             5,
+             10
+            ],
+            "radius": 999,
+            "cross": "CENTER",
+            "fill": {
+             "var": "cozy/mint-lip"
+            },
+            "children": [
+             {
+              "type": "TEXT",
+              "text": "KEEPS",
+              "textStyle": "Aura Fishing/Caption",
+              "color": {
+               "var": "cozy/on-accent"
+              },
+              "name": "Label"
+             }
+            ]
+           },
+           {
+            "name": "Line",
+            "layout": "V",
+            "gap": 0,
+            "children": [
+             {
+              "type": "TEXT",
+              "text": "Rods, lines, bags",
+              "textStyle": "Aura Fishing/Small",
+              "color": {
+               "var": "cozy/text"
+              },
+              "name": "A",
+              "w": 190
+             },
+             {
+              "type": "TEXT",
+              "text": "and enhance levels",
+              "textStyle": "Aura Fishing/Caption",
+              "color": {
+               "var": "cozy/subtext"
+              },
+              "name": "B",
+              "w": 190
+             }
+            ]
+           },
+           {
+            "name": "Line",
+            "layout": "V",
+            "gap": 0,
+            "children": [
+             {
+              "type": "TEXT",
+              "text": "Auras + Fishdex",
+              "textStyle": "Aura Fishing/Small",
+              "color": {
+               "var": "cozy/text"
+              },
+              "name": "A",
+              "w": 190
+             },
+             {
+              "type": "TEXT",
+              "text": "",
+              "textStyle": "Aura Fishing/Caption",
+              "color": {
+               "var": "cozy/subtext"
+              },
+              "name": "B",
+              "w": 190
+             }
+            ]
+           },
+           {
+            "name": "Line",
+            "layout": "V",
+            "gap": 0,
+            "children": [
+             {
+              "type": "TEXT",
+              "text": "Mastery + Pearls",
+              "textStyle": "Aura Fishing/Small",
+              "color": {
+               "var": "cozy/text"
+              },
+              "name": "A",
+              "w": 190
+             },
+             {
+              "type": "TEXT",
+              "text": "levels stay",
+              "textStyle": "Aura Fishing/Caption",
+              "color": {
+               "var": "cozy/subtext"
+              },
+              "name": "B",
+              "w": 190
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "name": "GAINS",
+          "layout": "V",
+          "gap": 6,
+          "pad": 12,
+          "w": 214,
+          "radius": 16,
+          "fill": {
+           "var": "cozy/sand"
+          },
+          "children": [
+           {
+            "name": "Pill GAINS",
+            "layout": "H",
+            "gap": 5,
+            "pad": [
+             5,
+             12,
+             5,
+             10
+            ],
+            "radius": 999,
+            "cross": "CENTER",
+            "fill": {
+             "var": "cozy/coral"
+            },
+            "children": [
+             {
+              "type": "TEXT",
+              "text": "GAINS",
+              "textStyle": "Aura Fishing/Caption",
+              "color": {
+               "var": "cozy/on-accent"
+              },
+              "name": "Label"
+             }
+            ]
+           },
+           {
+            "name": "Line",
+            "layout": "V",
+            "gap": 0,
+            "children": [
+             {
+              "type": "TEXT",
+              "text": "x2.00 multiplier",
+              "textStyle": "Aura Fishing/Small",
+              "color": {
+               "var": "cozy/text"
+              },
+              "name": "A",
+              "w": 190
+             },
+             {
+              "type": "TEXT",
+              "text": "Sell + Pearl rate (was x1.75)",
+              "textStyle": "Aura Fishing/Caption",
+              "color": {
+               "var": "cozy/subtext"
+              },
+              "name": "B",
+              "w": 190
+             }
+            ]
+           },
+           {
+            "name": "Line",
+            "layout": "V",
+            "gap": 0,
+            "children": [
+             {
+              "type": "TEXT",
+              "text": "Mastery cap 75 > 90",
+              "textStyle": "Aura Fishing/Small",
+              "color": {
+               "var": "cozy/text"
+              },
+              "name": "A",
+              "w": 190
+             },
+             {
+              "type": "TEXT",
+              "text": "all 7 tracks",
+              "textStyle": "Aura Fishing/Caption",
+              "color": {
+               "var": "cozy/subtext"
+              },
+              "name": "B",
+              "w": 190
+             }
+            ]
+           },
+           {
+            "name": "Line",
+            "layout": "V",
+            "gap": 0,
+            "children": [
+             {
+              "type": "TEXT",
+              "text": "1 perk pick",
+              "textStyle": "Aura Fishing/Small",
+              "color": {
+               "var": "cozy/text"
+              },
+              "name": "A",
+              "w": 190
+             },
+             {
+              "type": "TEXT",
+              "text": "Rebirth 4",
+              "textStyle": "Aura Fishing/Caption",
+              "color": {
+               "var": "cozy/subtext"
+              },
+              "name": "B",
+              "w": 190
+             }
+            ]
+           },
+           {
+            "name": "Line",
+            "layout": "V",
+            "gap": 0,
+            "children": [
+             {
+              "type": "TEXT",
+              "text": "Title at Rebirth 5",
+              "textStyle": "Aura Fishing/Small",
+              "color": {
+               "var": "cozy/text"
+              },
+              "name": "A",
+              "w": 190
+             },
+             {
+              "type": "TEXT",
+              "text": "Naga Whisperer",
+              "textStyle": "Aura Fishing/Caption",
+              "color": {
+               "var": "cozy/subtext"
+              },
+              "name": "B",
+              "w": 190
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Actions",
+        "layout": "H",
+        "gap": 12,
+        "fillW": true,
+        "children": [
+         {
+          "type": "INSTANCE",
+          "ref": "3487:4298",
+          "variant": "Style=Ghost",
+          "texts": {
+           "Label": "Not yet"
+          },
+          "name": "Btn Cancel",
+          "fillW": true
+         },
+         {
+          "type": "INSTANCE",
+          "ref": "3487:4298",
+          "variant": "Style=Primary",
+          "texts": {
+           "Label": "REBIRTH"
+          },
+          "name": "Btn Rebirth",
+          "fillW": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

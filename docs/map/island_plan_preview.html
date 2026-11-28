@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Island plan preview</title>
+<style>
+body{margin:0;font:13px system-ui,sans-serif;background:#1d2127;color:#ddd}
+#bar{padding:8px 12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#14171b;position:sticky;top:0}
+button{background:#2a3038;color:#ddd;border:1px solid #444;padding:4px 10px;cursor:pointer}
+button.on{background:#3d7;color:#000}
+input[type=number]{width:60px}
+#info{padding:4px 12px;color:#9ab}
+#wrap{overflow:auto;height:calc(100vh - 90px)}
+text{font:11px system-ui;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:3px}
+</style></head><body>
+<div id="bar">
+ <span id="tabs"></span>
+ <label>Scale x <input id="sc" type="number" value="2" min="0.5" max="6" step="0.25"></label>
+ <label><input id="lb" type="checkbox" checked> labels</label>
+ <label><input id="dm" type="checkbox" checked> size (studs)</label>
+</div>
+<div id="info"></div>
+<div id="wrap"><svg id="svg"></svg></div>
+<script>
+// Coordinates = studs at scale 1 (the current Studio mockup). X east, Z south. Local to island centre.
+// kind: deck | low (harbor, lower) | hole (water) | zone (outline only). Only Driftwood Haven is exact; the rest are rough sketches from HANDOFF_ISLAND_LAYOUTS.md.
+const D=(n,x0,x1,z0,z1,k='deck')=>({n,x0,x1,z0,z1,k});
+const ISLANDS={
+"Driftwood Haven":{exact:true,rects:[
+ D("Plaza",-52,60,-8,30),D("Aquarium frame",-2,58,-44,-8),D("Link",-52,-30,-26,-8),D("Moonpool + Lounge deck",-86,-30,-44,-24),
+ D("West wing / Lookout",-86,-36,8,54),D("East wing: Market + Forge",58,86,-12,30),D("Rebirth connector",44,56,-46,-44),D("Rebirth deck",44,82,-62,-46),
+ D("Harbor",8,60,40,62,'low'),D("Steps",20,52,30,40,'low'),
+ D("",16,44,-37,-23,'hole'),D("",10,24,-17,-12,'hole'),D("",34,48,-17,-12,'hole')],
+ pts:[["Spawn",34,50],["Moonpool Aura Altar",-60,-34],["Lounge",-78,-30],["Fish Market",77,-2],["Forge",78,16],["Aquarium",30,-30],["Rebirth Shrine",63,-54],["Rowboat",68,51],["Quest board",-20,2],["Leaderboard",-44,12]]},
+"Coral Atoll":{rects:[
+ D("Shell beach",-110,60,-10,30),D("West spit",-135,-95,10,70),D("East headland",60,115,-50,30),D("Camp",-90,-50,-34,-10,'zone'),
+ D("Pier",-50,-34,30,72),D("Lagoon channel",-20,24,30,95,'hole')],
+ pts:[["Lighthouse",92,-22],["Tender",-28,62],["Coral gardens W",-45,90],["Coral gardens E",45,85],["Camp",-70,-22]]},
+"Bamboo Drift Market":{rects:[
+ D("Plaza",-45,45,-30,30),D("Fish stall + rack",-80,-45,-50,-8),D("Bait stall",-22,22,-75,-30),D("Exchange stall",45,85,-30,10),
+ D("Two-boat slip",35,85,30,75,'low'),D("Fishing raft connector",-70,-45,10,30),D("Octagon raft",-100,-45,30,85),D("",-30,-5,35,75,'hole')],
+ pts:[["Fish stall",-62,-28],["Bait stall",0,-52],["Exchange",65,-10],["Boats",60,55],["Fishing raft",-72,58]]},
+"Sky Lantern Sanctum":{rects:[
+ D("Slab",-115,115,-85,85),D("Celestial pond",-65,5,-20,35,'hole'),D("Spillway",70,100,60,90,'hole')],
+ pts:[["Crystal spring",-90,-60],["Pavilion",55,-55],["Advanced forge",78,10],["SW bridge",-60,45],["N bridge",-25,-28],["Waterfall",85,75]]},
+"Basalt Storm Spire":{rects:[
+ D("West ridge",-125,-65,-95,70),D("North arc",-125,65,-115,-65),D("East spur",60,115,-90,45),D("Arrival deck",15,85,20,60),
+ D("Inner walks",-90,-55,-65,55,'low'),D("Cove",-60,60,-60,60,'hole'),D("Cove mouth",-30,10,60,100,'hole')],
+ pts:[["Arrival deck",50,40],["Storm beacon",95,-70],["Cove mouth",-10,85],["Mineral shelves",-55,-20]]},
+"Abyssal Trench":{rects:[
+ D("West arm",-135,-90,-70,70),D("East arm",90,135,-30,70),D("North terrace",-55,55,-115,-70),D("Arrival landing",90,150,55,85,'low'),
+ D("Central trench",-90,90,-70,70,'hole')],
+ pts:[["Summoning Altar",0,-92],["Arrival",120,70],["West pier",-100,0],["East pier",100,20]]}
+};
+const PPS=1.2, svg=document.getElementById('svg'), $=id=>document.getElementById(id);
+let cur="Driftwood Haven";
+const col={deck:'#c99560',low:'#a8794a',hole:'#1f6f8f',zone:'none'};
+function render(){
+ const S=+$('sc').value||1, I=ISLANDS[cur], showL=$('lb').checked, showD=$('dm').checked;
+ let ex=0; for(const r of I.rects) ex=Math.max(ex,Math.abs(r.x0),Math.abs(r.x1),Math.abs(r.z0),Math.abs(r.z1));
+ const E=ex*S+60, W=2*E*PPS, p=v=>(v*S+E)*PPS;
+ svg.setAttribute('width',W);svg.setAttribute('height',W);svg.setAttribute('viewBox',`0 0 ${W} ${W}`);
+ let h=`<rect width="${W}" height="${W}" fill="#17506b"/>`;
+ for(let g=-Math.floor(E/50)*50;g<=E;g+=50){const q=(g+E)*PPS;h+=`<path d="M${q} 0V${W}M0 ${q}H${W}" stroke="#ffffff22"/>`}
+ h+=`<path d="M${E*PPS} 0V${W}M0 ${E*PPS}H${W}" stroke="#ffffff55"/>`;
+ let mnx=1e9,mxx=-1e9,mnz=1e9,mxz=-1e9;
+ for(const r of I.rects){ if(r.k==='hole')continue; mnx=Math.min(mnx,r.x0);mxx=Math.max(mxx,r.x1);mnz=Math.min(mnz,r.z0);mxz=Math.max(mxz,r.z1)}
+ for(const r of I.rects){
+  const x=p(r.x0),y=p(r.z0),w=(r.x1-r.x0)*S*PPS,hh=(r.z1-r.z0)*S*PPS;
+  h+=`<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${col[r.k]}" ${r.k==='zone'?'stroke="#fd0" stroke-dasharray="4"':'stroke="#0003"'}/>`;
+  if(showL&&r.n)h+=`<text x="${x+4}" y="${y+13}">${r.n}${showD?` ${Math.round((r.x1-r.x0)*S)}x${Math.round((r.z1-r.z0)*S)}`:''}</text>`;
+ }
+ for(const [n,x,z] of I.pts){h+=`<circle cx="${p(x)}" cy="${p(z)}" r="5" fill="#f44" stroke="#fff"/>`;if(showL)h+=`<text x="${p(x)+8}" y="${p(z)+4}">${n}</text>`}
+ // reference: 16 studs/s walk (1 s) and a 2-stud character
+ const bx=20,by=W-20;h+=`<path d="M${bx} ${by}h${16*PPS}" stroke="#fff" stroke-width="3"/><text x="${bx}" y="${by-6}">16 studs = 1 s walk</text><circle cx="${bx+60}" cy="${by-30}" r="${PPS}" fill="#0f0"/><text x="${bx+66}" y="${by-27}">player ~2 studs wide</text>`;
+ svg.innerHTML=h;
+ const w=Math.round((mxx-mnx)*S),d=Math.round((mxz-mnz)*S);
+ $('info').textContent=`${cur}${I.exact?'':' (rough sketch)'}  | scale x${S}  | footprint ~${w} x ${d} studs  | walk across ~${(w/16).toFixed(0)} s x ~${(d/16).toFixed(0)} s`;
+}
+for(const n in ISLANDS){const b=document.createElement('button');b.textContent=n;b.onclick=()=>{cur=n;[...$('tabs').children].forEach(c=>c.classList.toggle('on',c===b));render()};if(n===cur)b.className='on';$('tabs').append(b)}
+['sc','lb','dm'].forEach(i=>$(i).oninput=render);
+render();
+</script></body></html>

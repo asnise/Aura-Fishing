@@ -533,6 +533,8 @@ local function autoLoop(player: Player, gen: number)
 		s.Bobber = spawnBobber(player, point)
 
 		local cycle = GameConfig.AutoCycleTime * (1 - stats.Values.AutoSpeed) * (1 - stats.Values.BiteSpeed * 0.5)
+		-- the client draws the Auto button's progress ring from this (full ring = the catch lands)
+		setPhase(player, "Auto", { Cycle = cycle, StartedAt = Workspace:GetServerTimeNow() })
 		task.wait(cycle)
 		if not running() then
 			return

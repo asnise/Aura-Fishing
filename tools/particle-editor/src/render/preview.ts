@@ -1,4 +1,6 @@
-import type { Asset, Camera, Layer, Project, Rect, Vec3 } from '../model.js';
+import type { Asset, Camera, EmitterSettings, Layer, Project, Rect, Vec3 } from '../model.js';
+import { withTracks } from '../anim.js';
+import { computeWorlds } from '../hierarchy.js';
 import { frameIndex } from './atlas.js';
 import { addMannequin, createProjection, drawGrid } from './scene.js';
 import type { DrawItem, Projection } from './scene.js';
@@ -25,10 +27,11 @@ function sample(seed: number, index: number, channel: number): number {
 }
 
 function addSprite(view: View, layer: Layer, material: Material, index: number, position: Vec3,
-  scale: number, opacity: number, rotation: number, ground = false, depthBias = 0): void {
+  scale: number, opacity: number, rotation: number,
+  plane: 'billboard' | 'ground' | 'character' = 'billboard', depthBias = 0, tilt = 0): void {
   if (opacity <= 0 || scale <= 0) return;
   const center = view.project(...position);
-  if (center.depth >= 10.5) return;
+  if (center.clipped) return;
   const frame = material.texture.frame(layer.sheet, index, material.matte);
   if (!frame) return;
   const { rect, bounds } = frame;
@@ -37,13 +40,22 @@ function addSprite(view: View, layer: Layer, material: Material, index: number, 
   const width = layer.size[0] * scale * frame.scale;
   const height = layer.size[1] * scale * frame.scale;
   const { context, project } = view;
-  const axisX = ground ? project(position[0] + .1, position[1], position[2]) : null;
-  const axisZ = ground ? project(position[0], position[1], position[2] + .1) : null;
+  let axisX: { x: number; y: number } | null = null;
+  let axisY: { x: number; y: number } | null = null;
+  if (plane !== 'billboard') {
+    const rad = tilt * DEGREES;
+    const sinT = Math.sin(rad);
+    const cosT = Math.cos(rad);
+    axisX = project(position[0] + .1, position[1], position[2]);
+    axisY = plane === 'ground'
+      ? project(position[0], position[1] + .1 * sinT, position[2] + .1 * cosT)
+      : project(position[0], position[1] - .1 * cosT, position[2] + .1 * sinT);
+  }
   view.queue.push({ depth: center.depth + depthBias, draw() {
     context.save();
-    if (axisX && axisZ) {
+    if (axisX && axisY) {
       context.transform((axisX.x - center.x) * 10, (axisX.y - center.y) * 10,
-        (axisZ.x - center.x) * 10, (axisZ.y - center.y) * 10, center.x, center.y);
+        (axisY.x - center.x) * 10, (axisY.y - center.y) * 10, center.x, center.y);
     } else {
       context.translate(center.x, center.y);
       context.scale(center.scale, center.scale);
@@ -89,15 +101,25 @@ function coneDirection(direction: Vec3, spread: number): (distance: number, angl
   };
 }
 
+export function particleWindow(clock: number, settings: EmitterSettings, cycle: number) {
+  // Whole births per loop let a particle keep its random seed as its lifetime crosses the seam.
+  const periodBirths = settings.prewarm && settings.rate > 0 && cycle > 0
+    ? Math.max(1, Math.round(settings.rate * cycle)) : 0;
+  const rate = periodBirths ? periodBirths / cycle : settings.rate;
+  const burst = clock < settings.lifetime ? Math.min(settings.burst, PARTICLE_LIMIT) : 0;
+  const last = Math.floor(clock * rate);
+  const first = Math.max(settings.prewarm ? -Infinity : 1,
+    Math.floor((clock - settings.lifetime) * rate) + 1, last - PARTICLE_LIMIT + burst + 1);
+  return { rate, periodBirths, first, last, burst };
+}
+
 function addEmitter(view: View, layer: Extract<Layer, {kind: 'emitter'}>, material: Material,
-  clock: number, opacity: number): void {
+  clock: number, opacity: number, cycle: number): void {
   if (clock < 0) return;
   const e = layer.emitter;
   const direction = coneDirection(e.direction, e.spread);
   const [originX, originY, originZ] = layer.position;
-  const burst = clock < e.lifetime ? Math.min(e.burst, PARTICLE_LIMIT) : 0;
-  const last = Math.floor(clock * e.rate);
-  const first = Math.max(1, Math.floor((clock - e.lifetime) * e.rate) + 1, last - PARTICLE_LIMIT + burst + 1);
+  const { rate, periodBirths, first, last, burst } = particleWindow(clock, e, cycle);
 
   // Spawn times come from the playhead, so a backwards scrub reproduces the same particles.
   function particle(index: number, age: number): void {
@@ -121,7 +143,9 @@ function addEmitter(view: View, layer: Extract<Layer, {kind: 'emitter'}>, materi
   }
 
   for (let index = 0; index < burst; index++) particle(-1 - index, clock);
-  for (let index = first; index <= last; index++) particle(index, Math.max(0, clock - index / e.rate));
+  for (let index = first; index <= last; index++) {
+    particle(periodBirths ? repeat(index, periodBirths) : index, Math.max(0, clock - index / rate));
+  }
 }
 
 function drawRibbonSlice(context: CanvasRenderingContext2D, image: CanvasImageSource, rect: Rect,
@@ -141,15 +165,23 @@ function addRibbon(view: View, layer: Extract<Layer, {kind: 'ribbon'}>, material
   if (!frame) return;
   const [originX, originY, originZ] = layer.position;
   const tilt = r.tilt * DEGREES;
+  const sinTilt = Math.sin(tilt), cosTilt = Math.cos(tilt);
+  const flat = r.plane === 'ground';
   const sweep = r.arc * DEGREES;
   const start = (r.phase + layer.rotation + r.speed * clock) * DEGREES + (.5 - layer.anchor[0]) * sweep;
-  const width = r.radius * layer.size[0];
+  const radiusX = r.radius * layer.size[0];
   const slices = Math.max(4, Math.ceil(r.arc / 7.5));
   const { context, project, queue } = view;
-  const point = (angle: number, height = 0) => {
-    const across = r.radius * Math.sin(angle);
-    return project(originX + width * Math.cos(angle), originY + across * Math.sin(tilt) + height,
-      originZ + across * Math.cos(tilt));
+  const point = (angle: number, offset = 0) => {
+    const cos = Math.cos(angle), sin = Math.sin(angle);
+    let x = radiusX * cos, across = r.radius * sin;
+    if (flat && offset) {
+      const normalX = cos / radiusX, normalZ = sin / r.radius;
+      const distance = offset / Math.hypot(normalX, normalZ);
+      x += normalX * distance;
+      across += normalZ * distance;
+    }
+    return project(originX + x, originY + across * sinTilt + (flat ? 0 : offset), originZ + across * cosTilt);
   };
   const step = sweep / slices;
   const scroll = repeat(r.scroll * clock, 1);
@@ -159,14 +191,14 @@ function addRibbon(view: View, layer: Extract<Layer, {kind: 'ribbon'}>, material
     const left = point(angle);
     const right = point(angle + step);
     const center = point(middle);
-    if (center.depth >= 10.5) continue;
+    if (center.clipped || left.clipped || right.clipped) continue;
     const taper = r.taper ? Math.sin((i + .5) / slices * Math.PI) ** 1.15 : 1;
     const height = layer.size[1] * mix(.45, 1, taper);
     const top = point(middle, height * layer.anchor[1]);
     const bottom = point(middle, height * (layer.anchor[1] - 1));
-    const length = Math.hypot(width * Math.sin(middle), r.radius * Math.cos(middle)) * step;
+    const length = Math.hypot(radiusX * Math.sin(middle), r.radius * Math.cos(middle)) * step;
     const facing = Math.min(1, Math.abs(right.x - left.x) * 1.45 / (center.scale * length));
-    const alpha = opacity * taper * mix(.22, 1, facing);
+    const alpha = opacity * taper * (flat ? 1 : mix(.22, 1, facing));
     const u = repeat(i / slices + scroll, 1);
     queue.push({ depth: center.depth, draw() {
       context.save();
@@ -188,9 +220,18 @@ export class PreviewRenderer {
   private textureCache = new Map<string, TextureEntry>();
   private materials = new Map<string, Material>();
   private failedLayers = new Set<string>();
+  /** Editor view target offset (world units); used by the viewport for pan, fly and frame. */
+  pan: Vec3 = [0, 0, 0];
+  /** Projection used for the last frame, so overlays and picking match the picture exactly. */
+  lastProjection?: Projection;
 
-  constructor(private canvas: HTMLCanvasElement, private onAssetError?: (message: string) => void) {
-    const context = canvas.getContext('2d', { alpha: false });
+  /** Fixed pixel density (video export renders at exactly 1 pixel per CSS pixel). */
+  density?: number;
+  /** Clear to transparent instead of painting the scene background (needs an alpha canvas). */
+  transparent = false;
+
+  constructor(private canvas: HTMLCanvasElement, private onAssetError?: (message: string) => void, options: { alpha?: boolean } = {}) {
+    const context = canvas.getContext('2d', { alpha: options.alpha ?? false });
     if (!context) throw new Error('Canvas 2D is unavailable.');
     this.context = context;
   }
@@ -254,7 +295,7 @@ export class PreviewRenderer {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
     if (!project || !width || !height) return;
-    const density = Math.min(canvas.ownerDocument.defaultView?.devicePixelRatio ?? 1, 1.75);
+    const density = this.density ?? Math.min(canvas.ownerDocument.defaultView?.devicePixelRatio ?? 1, 1.75);
     const pixelWidth = Math.round(width * density);
     const pixelHeight = Math.round(height * density);
     if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
@@ -266,18 +307,28 @@ export class PreviewRenderer {
     context.globalAlpha = 1;
     context.globalCompositeOperation = 'source-over';
     const { scene } = project;
-    const background = context.createRadialGradient(width / 2, height * .58, 0,
-      width / 2, height * .58, Math.max(width * .55, height * .76));
-    background.addColorStop(0, scene.glow);
-    background.addColorStop(1, scene.background);
-    context.fillStyle = background;
-    context.fillRect(0, 0, width, height);
+    if (this.transparent) {
+      context.clearRect(0, 0, width, height);
+    } else {
+      const background = context.createRadialGradient(width / 2, height * .58, 0,
+        width / 2, height * .58, Math.max(width * .55, height * .76));
+      background.addColorStop(0, scene.glow);
+      background.addColorStop(1, scene.background);
+      context.fillStyle = background;
+      context.fillRect(0, 0, width, height);
+    }
 
-    const view: View = { context, project: createProjection(width, height, camera ?? scene.camera), queue: [] };
+    const view: View = { context, project: createProjection(width, height, camera ?? scene.camera, this.pan), queue: [] };
+    this.lastProjection = view.project;
     if (scene.grid) drawGrid(context, view.project);
-    if (scene.mannequin) addMannequin(context, view.project, view.queue);
+    if (scene.mannequin) addMannequin(context, view.project, view.queue, project.scene.characterYaw);
     const playhead = Number.isFinite(time) ? Math.max(0, Math.min(project.duration, time)) : 0;
-    for (const layer of project.layers) {
+    const evaluated = project.layers.map(source => withTracks(source, playhead));
+    const worlds = computeWorlds(evaluated, project.scene.characterYaw);
+    for (const animated of evaluated) {
+      const world = worlds.get(animated.id)!;
+      const layer = world.position === animated.position && world.rotation === animated.rotation
+        ? animated : { ...animated, position: world.position, rotation: world.rotation, visible: world.visible } as Layer;
       if (!layer.visible || layer.tier > tier || !layer.assetId || this.failedLayers.has(layer.id)) continue;
       const binding = this.assets.get(layer.assetId);
       const texture = binding?.entry.texture;
@@ -300,9 +351,11 @@ export class PreviewRenderer {
         if (layer.kind === 'sprite') {
           const scale = mix(layer.sprite.scaleStart, layer.sprite.scaleEnd, scaleProgress(layer, clock, elapsed));
           addSprite(view, layer, material, frameIndex(layer.sheet, clock), layer.position, scale,
-            opacity, layer.rotation, layer.sprite.plane === 'ground', layer.sprite.depthBias);
+            opacity, layer.rotation + layer.sprite.spin * clock, layer.sprite.plane, layer.sprite.depthBias, layer.sprite.tilt);
         } else if (layer.kind === 'emitter') {
-          addEmitter(view, layer, material, clock, opacity);
+          const cycle = project.loop && timing.start === 0 && timing.duration >= project.duration
+            ? project.duration * timing.speed : 0;
+          addEmitter(view, layer, material, clock, opacity, cycle);
         } else {
           addRibbon(view, layer, material, clock, opacity);
         }

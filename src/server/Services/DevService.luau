@@ -292,17 +292,22 @@ COMMANDS.grant = {
 }
 
 COMMANDS.revoke = {
-	Usage = "revoke pass <id>",
+	Usage = "revoke pass <id|all>",
 	Run = function(player, data, args)
+		local all = string.lower(args[2] or "") == "all"
 		local key = findId(Registry.Products.Passes, args[2])
-		if string.lower(args[1] or "") ~= "pass" or not key then
-			return "usage: revoke pass <id>"
+		if string.lower(args[1] or "") ~= "pass" or not (key or all) then
+			return "usage: revoke pass <id|all>"
 		end
 		-- muted: a pass you really bought is not switched back on at the next join ("grant pass" lifts it)
 		data.DevMutedPasses = data.DevMutedPasses or {}
-		data.DevMutedPasses[key] = true
-		MonetizationService.SetPass(player, key, nil)
-		return `{key} revoked (stays off after rejoin; grant pass to restore)`
+		for k in Registry.Products.Passes do
+			if all or k == key then
+				data.DevMutedPasses[k] = true
+				MonetizationService.SetPass(player, k, nil)
+			end
+		end
+		return `{if all then "all passes" else key} revoked (stays off after rejoin; grant pass to restore)`
 	end,
 }
 

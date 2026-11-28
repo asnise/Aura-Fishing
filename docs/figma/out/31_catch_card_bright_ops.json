@@ -1,0 +1,2683 @@
+[
+ {
+  "pageId": "3465:14993",
+  "replaceName": "04B · Catch Card (Main Menu Bright) — 4 options",
+  "tree": {
+   "type": "SECTION",
+   "name": "04B · Catch Card (Main Menu Bright) — 4 options",
+   "x": 4500,
+   "y": 9220,
+   "w": 1312,
+   "h": 1272,
+   "fill": {
+    "var": "cozy/sand"
+   },
+   "children": [
+    {
+     "type": "TEXT",
+     "text": "04B · Catch Card (Main Menu Bright) — 4 options",
+     "textStyle": "Aura Fishing/Display",
+     "color": {
+      "var": "cozy/text"
+     },
+     "name": "Board Title",
+     "x": 40,
+     "y": 28
+    },
+    {
+     "type": "TEXT",
+     "text": "Inspired by Main Menu (3539:30646): frosted glass outer frame, sky gradient wave header, white-ringed pastel circles.",
+     "textStyle": "Aura Fishing/Body",
+     "color": {
+      "var": "cozy/subtext"
+     },
+     "name": "Board Desc",
+     "x": 40,
+     "y": 82,
+     "w": 1232
+    },
+    {
+     "name": "A - Sunny Wave Showcase",
+     "layout": "V",
+     "gap": 8,
+     "x": 40,
+     "y": 136,
+     "w": 600,
+     "children": [
+      {
+       "type": "TEXT",
+       "text": "A. Sunny Wave Showcase",
+       "textStyle": "Aura Fishing/Title",
+       "color": {
+        "var": "cozy/text"
+       },
+       "name": "Option Title"
+      },
+      {
+       "type": "TEXT",
+       "text": "Sky gradient wave + sunbeams, white-ringed pastel fish medallion, butter & lilac reward pills.",
+       "textStyle": "Aura Fishing/Body",
+       "color": {
+        "var": "cozy/subtext"
+       },
+       "name": "Option Desc",
+       "w": 600
+      },
+      {
+       "name": "Stage",
+       "w": 600,
+       "h": 460,
+       "radius": 20,
+       "clip": true,
+       "fill": {
+        "grad": [
+         "D7F2FC",
+         "9AD4F5"
+        ],
+        "angle": 180
+       },
+       "stroke": {
+        "var": "cozy/track"
+       },
+       "strokeW": 2,
+       "children": [
+        {
+         "type": "RECT",
+         "name": "Water",
+         "w": 600,
+         "h": 207,
+         "x": 0,
+         "y": 253,
+         "fill": {
+          "hex": "7FC3EE",
+          "opacity": 0.42
+         }
+        },
+        {
+         "type": "ELLIPSE",
+         "name": "Island",
+         "w": 432,
+         "h": 95,
+         "x": 84,
+         "y": 212,
+         "fill": {
+          "hex": "7FD3B0",
+          "opacity": 0.48
+         }
+        },
+        {
+         "name": "Catch Card A",
+         "w": 408,
+         "h": 436,
+         "x": 96,
+         "y": 14,
+         "radius": 46,
+         "fill": {
+          "hex": "FFFFFF",
+          "opacity": 0.58
+         },
+         "stroke": "FFFFFF",
+         "strokeW": 2,
+         "effects": [
+          {
+           "color": "3D4B5C",
+           "a": 0.16,
+           "y": 10,
+           "blur": 28
+          }
+         ],
+         "children": [
+          {
+           "name": "Card",
+           "layout": "V",
+           "gap": 0,
+           "w": 384,
+           "h": 412,
+           "x": 12,
+           "y": 12,
+           "radius": 34,
+           "clip": true,
+           "fill": {
+            "var": "cozy/panel"
+           },
+           "children": [
+            {
+             "name": "Sky Header",
+             "w": 384,
+             "h": 186,
+             "fill": {
+              "grad": [
+               "A9DCF7",
+               "7FC3EE"
+              ],
+              "angle": 90
+             },
+             "children": [
+              {
+               "type": "ELLIPSE",
+               "name": "Bubble",
+               "w": 12,
+               "h": 12,
+               "x": 28,
+               "y": 22,
+               "fill": {
+                "hex": "FFFFFF",
+                "opacity": 0.4
+               }
+              },
+              {
+               "type": "ELLIPSE",
+               "name": "Bubble",
+               "w": 8,
+               "h": 8,
+               "x": 56,
+               "y": 74,
+               "fill": {
+                "hex": "FFFFFF",
+                "opacity": 0.4
+               }
+              },
+              {
+               "type": "ELLIPSE",
+               "name": "Bubble",
+               "w": 14,
+               "h": 14,
+               "x": 326,
+               "y": 118,
+               "fill": {
+                "hex": "FFFFFF",
+                "opacity": 0.4
+               }
+              },
+              {
+               "type": "ELLIPSE",
+               "name": "Bubble",
+               "w": 9,
+               "h": 9,
+               "x": 86,
+               "y": 128,
+               "fill": {
+                "hex": "FFFFFF",
+                "opacity": 0.4
+               }
+              },
+              {
+               "type": "SVG",
+               "name": "Sun",
+               "svg": "<svg width=\"64\" height=\"64\" viewBox=\"0 0 64 64\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(0 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(45 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(90 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(135 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(180 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(225 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(270 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(315 32 32)\"/><circle cx=\"32\" cy=\"32\" r=\"15\" fill=\"#FFC93D\"/><circle cx=\"27\" cy=\"27\" r=\"5\" fill=\"#FFE59A\"/></svg>",
+               "w": 56,
+               "h": 56,
+               "x": 312,
+               "y": 14
+              },
+              {
+               "type": "SVG",
+               "name": "Sparkle",
+               "svg": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z\" fill=\"#FFE59A\"/></svg>",
+               "w": 18,
+               "h": 18,
+               "x": 36,
+               "y": 42
+              },
+              {
+               "type": "SVG",
+               "name": "Sparkle",
+               "svg": "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z\" fill=\"#FFFFFF\"/></svg>",
+               "w": 14,
+               "h": 14,
+               "x": 284,
+               "y": 94
+              },
+              {
+               "type": "ELLIPSE",
+               "name": "Medallion",
+               "w": 134,
+               "h": 134,
+               "x": 125,
+               "y": 24,
+               "fill": "D3ECFA",
+               "stroke": "FFFFFF",
+               "strokeW": 4,
+               "effects": [
+                {
+                 "color": "3D4B5C",
+                 "a": 0.1,
+                 "y": 3,
+                 "blur": 8
+                }
+               ]
+              },
+              {
+               "type": "RECT",
+               "name": "Img fish/GlowEel",
+               "w": 136,
+               "h": 114,
+               "x": 124,
+               "y": 34
+              },
+              {
+               "name": "Pill NEW!",
+               "layout": "H",
+               "gap": 4,
+               "pad": [
+                3,
+                10,
+                3,
+                10
+               ],
+               "cross": "CENTER",
+               "radius": 999,
+               "fill": "FF7E67",
+               "children": [
+                {
+                 "type": "TEXT",
+                 "name": "Label",
+                 "text": "NEW!",
+                 "font": {
+                  "family": "Nunito",
+                  "style": "ExtraBold"
+                 },
+                 "size": 12,
+                 "color": "FFFFFF"
+                }
+               ],
+               "stroke": "FFFFFF",
+               "strokeW": 3,
+               "effects": [
+                {
+                 "color": "3D4B5C",
+                 "a": 0.1,
+                 "y": 3,
+                 "blur": 8
+                }
+               ],
+               "x": 111,
+               "y": 24
+              },
+              {
+               "name": "Mutation Badge",
+               "w": 44,
+               "h": 44,
+               "x": 237,
+               "y": 114,
+               "radius": 999,
+               "fill": "D2F0E2",
+               "stroke": "FFFFFF",
+               "strokeW": 3.5,
+               "effects": [
+                {
+                 "color": "3D4B5C",
+                 "a": 0.1,
+                 "y": 3,
+                 "blur": 8
+                }
+               ],
+               "layout": "H",
+               "main": "CENTER",
+               "cross": "CENTER",
+               "children": [
+                {
+                 "type": "RECT",
+                 "name": "Img fish/mut_glowing",
+                 "w": 28,
+                 "h": 28
+                }
+               ]
+              },
+              {
+               "name": "Pill 4.2 kg",
+               "layout": "H",
+               "gap": 4,
+               "pad": [
+                3,
+                10,
+                3,
+                10
+               ],
+               "cross": "CENTER",
+               "radius": 999,
+               "fill": "FBEAB8",
+               "children": [
+                {
+                 "type": "TEXT",
+                 "name": "Label",
+                 "text": "4.2 kg",
+                 "font": {
+                  "family": "Nunito",
+                  "style": "ExtraBold"
+                 },
+                 "size": 12,
+                 "color": "3D4B5C"
+                }
+               ],
+               "stroke": "FFFFFF",
+               "strokeW": 3,
+               "effects": [
+                {
+                 "color": "3D4B5C",
+                 "a": 0.1,
+                 "y": 3,
+                 "blur": 8
+                }
+               ],
+               "x": 18,
+               "y": 126
+              },
+              {
+               "type": "SVG",
+               "name": "Wave",
+               "svg": "<svg width=\"384\" height=\"24\" viewBox=\"0 0 384 24\" preserveAspectRatio=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 12 Q13 0 26 12 Q39 20 52 12 Q65 0 78 12 Q91 20 104 12 Q117 0 130 12 Q143 20 156 12 Q169 0 182 12 Q195 20 208 12 Q221 0 234 12 Q247 20 260 12 Q273 0 286 12 Q299 20 312 12 Q325 0 338 12 Q351 20 364 12 Q377 0 390 12 V24 H0 Z\" fill=\"#FFF8EC\"/></svg>",
+               "w": 384,
+               "h": 24,
+               "x": 0,
+               "y": 164
+              }
+             ]
+            },
+            {
+             "name": "Body",
+             "layout": "V",
+             "gap": 10,
+             "pad": [
+              4,
+              18,
+              18,
+              18
+             ],
+             "w": 384,
+             "cross": "CENTER",
+             "children": [
+              {
+               "name": "Rarity & Title",
+               "layout": "V",
+               "gap": 4,
+               "cross": "CENTER",
+               "children": [
+                {
+                 "name": "Pill RARE",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  3,
+                  12,
+                  3,
+                  12
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "4E9BE8",
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "RARE",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "FFFFFF"
+                  }
+                 ]
+                },
+                {
+                 "type": "TEXT",
+                 "text": "Glowing Glow Eel",
+                 "font": {
+                  "family": "Fredoka One",
+                  "style": "Regular"
+                 },
+                 "size": 30,
+                 "color": "4E9BE8",
+                 "name": "Fish",
+                 "align": "CENTER",
+                 "w": 348
+                }
+               ]
+              },
+              {
+               "name": "Meta",
+               "layout": "H",
+               "gap": 6,
+               "main": "CENTER",
+               "children": [
+                {
+                 "name": "Pill Manual",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  4,
+                  11,
+                  4,
+                  11
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "D3ECFA",
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "Manual",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 12,
+                   "color": "3D4B5C"
+                  }
+                 ],
+                 "stroke": "FFFFFF",
+                 "strokeW": 2
+                },
+                {
+                 "name": "Pill PERFECT",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  4,
+                  11,
+                  4,
+                  11
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "FBEAB8",
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "PERFECT",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 12,
+                   "color": "9C610C"
+                  }
+                 ],
+                 "stroke": "FFFFFF",
+                 "strokeW": 2
+                },
+                {
+                 "name": "Pill HOTSPOT",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  4,
+                  11,
+                  4,
+                  11
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "FFDCCF",
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "HOTSPOT",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 12,
+                   "color": "B8482B"
+                  }
+                 ],
+                 "stroke": "FFFFFF",
+                 "strokeW": 2
+                }
+               ]
+              },
+              {
+               "name": "Rewards",
+               "layout": "H",
+               "gap": 10,
+               "main": "CENTER",
+               "children": [
+                {
+                 "name": "Coins",
+                 "layout": "H",
+                 "gap": 8,
+                 "pad": [
+                  8,
+                  16,
+                  8,
+                  12
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "FBEAB8",
+                 "stroke": "FFFFFF",
+                 "strokeW": 3.5,
+                 "effects": [
+                  {
+                   "color": "3D4B5C",
+                   "a": 0.1,
+                   "y": 3,
+                   "blur": 8
+                  }
+                 ],
+                 "children": [
+                  {
+                   "type": "RECT",
+                   "name": "Img ui/status/coin",
+                   "w": 26,
+                   "h": 26
+                  },
+                  {
+                   "type": "TEXT",
+                   "text": "+468",
+                   "font": {
+                    "family": "Fredoka One",
+                    "style": "Regular"
+                   },
+                   "size": 21,
+                   "color": "3D4B5C",
+                   "name": "Value"
+                  }
+                 ]
+                },
+                {
+                 "name": "Gems",
+                 "layout": "H",
+                 "gap": 8,
+                 "pad": [
+                  8,
+                  16,
+                  8,
+                  12
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "E5DBFA",
+                 "stroke": "FFFFFF",
+                 "strokeW": 3.5,
+                 "effects": [
+                  {
+                   "color": "3D4B5C",
+                   "a": 0.1,
+                   "y": 3,
+                   "blur": 8
+                  }
+                 ],
+                 "children": [
+                  {
+                   "type": "RECT",
+                   "name": "Img ui/status/gem",
+                   "w": 26,
+                   "h": 26
+                  },
+                  {
+                   "type": "TEXT",
+                   "text": "+1",
+                   "font": {
+                    "family": "Fredoka One",
+                    "style": "Regular"
+                   },
+                   "size": 21,
+                   "color": "3D4B5C",
+                   "name": "Value"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "name": "Breakdown",
+               "layout": "H",
+               "gap": 6,
+               "main": "CENTER",
+               "children": [
+                {
+                 "name": "Pill Glowing x1.8",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  3,
+                  9,
+                  3,
+                  9
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "D2F0E2",
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "Glowing x1.8",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "237054"
+                  }
+                 ]
+                },
+                {
+                 "name": "Pill Manual x1.5",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  3,
+                  9,
+                  3,
+                  9
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "D3ECFA",
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "Manual x1.5",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "2A638C"
+                  }
+                 ]
+                },
+                {
+                 "name": "Pill Perfect +0.25",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  3,
+                  9,
+                  3,
+                  9
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "FBEAB8",
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "Perfect +0.25",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "9C610C"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "B - Glass Pop Tiles",
+     "layout": "V",
+     "gap": 8,
+     "x": 672,
+     "y": 136,
+     "w": 600,
+     "children": [
+      {
+       "type": "TEXT",
+       "text": "B. Glass Pop Tiles",
+       "textStyle": "Aura Fishing/Title",
+       "color": {
+        "var": "cozy/text"
+       },
+       "name": "Option Title"
+      },
+      {
+       "type": "TEXT",
+       "text": "Luminous frosted glass with wide sky wave, overhanging NEW/mutation badges, chunky pastel reward tiles.",
+       "textStyle": "Aura Fishing/Body",
+       "color": {
+        "var": "cozy/subtext"
+       },
+       "name": "Option Desc",
+       "w": 600
+      },
+      {
+       "name": "Stage",
+       "w": 600,
+       "h": 460,
+       "radius": 20,
+       "clip": true,
+       "fill": {
+        "grad": [
+         "D7F2FC",
+         "9AD4F5"
+        ],
+        "angle": 180
+       },
+       "stroke": {
+        "var": "cozy/track"
+       },
+       "strokeW": 2,
+       "children": [
+        {
+         "type": "RECT",
+         "name": "Water",
+         "w": 600,
+         "h": 207,
+         "x": 0,
+         "y": 253,
+         "fill": {
+          "hex": "7FC3EE",
+          "opacity": 0.42
+         }
+        },
+        {
+         "type": "ELLIPSE",
+         "name": "Island",
+         "w": 432,
+         "h": 95,
+         "x": 84,
+         "y": 212,
+         "fill": {
+          "hex": "7FD3B0",
+          "opacity": 0.48
+         }
+        },
+        {
+         "name": "Catch Card B",
+         "w": 424,
+         "h": 430,
+         "x": 88,
+         "y": 20,
+         "clip": false,
+         "children": [
+          {
+           "name": "Glass Wrap",
+           "w": 424,
+           "h": 420,
+           "x": 0,
+           "y": 10,
+           "radius": 46,
+           "fill": {
+            "hex": "FFFFFF",
+            "opacity": 0.58
+           },
+           "stroke": "FFFFFF",
+           "strokeW": 2,
+           "effects": [
+            {
+             "color": "3D4B5C",
+             "a": 0.16,
+             "y": 10,
+             "blur": 28
+            }
+           ],
+           "children": [
+            {
+             "name": "Card",
+             "layout": "V",
+             "gap": 0,
+             "w": 400,
+             "h": 396,
+             "x": 12,
+             "y": 12,
+             "radius": 34,
+             "clip": true,
+             "fill": {
+              "var": "cozy/panel"
+             },
+             "children": [
+              {
+               "name": "Sky Header",
+               "w": 400,
+               "h": 160,
+               "fill": {
+                "grad": [
+                 "A9DCF7",
+                 "7FC3EE"
+                ],
+                "angle": 90
+               },
+               "children": [
+                {
+                 "type": "ELLIPSE",
+                 "name": "Bubble",
+                 "w": 10,
+                 "h": 10,
+                 "x": 96,
+                 "y": 22,
+                 "fill": {
+                  "hex": "FFFFFF",
+                  "opacity": 0.4
+                 }
+                },
+                {
+                 "type": "ELLIPSE",
+                 "name": "Bubble",
+                 "w": 7,
+                 "h": 7,
+                 "x": 294,
+                 "y": 24,
+                 "fill": {
+                  "hex": "FFFFFF",
+                  "opacity": 0.4
+                 }
+                },
+                {
+                 "type": "ELLIPSE",
+                 "name": "Bubble",
+                 "w": 12,
+                 "h": 12,
+                 "x": 344,
+                 "y": 96,
+                 "fill": {
+                  "hex": "FFFFFF",
+                  "opacity": 0.4
+                 }
+                },
+                {
+                 "type": "ELLIPSE",
+                 "name": "Bubble",
+                 "w": 8,
+                 "h": 8,
+                 "x": 42,
+                 "y": 108,
+                 "fill": {
+                  "hex": "FFFFFF",
+                  "opacity": 0.4
+                 }
+                },
+                {
+                 "type": "SVG",
+                 "name": "Sun",
+                 "svg": "<svg width=\"64\" height=\"64\" viewBox=\"0 0 64 64\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(0 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(45 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(90 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(135 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(180 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(225 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(270 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(315 32 32)\"/><circle cx=\"32\" cy=\"32\" r=\"15\" fill=\"#FFC93D\"/><circle cx=\"27\" cy=\"27\" r=\"5\" fill=\"#FFE59A\"/></svg>",
+                 "w": 52,
+                 "h": 52,
+                 "x": 18,
+                 "y": 14
+                },
+                {
+                 "type": "SVG",
+                 "name": "Sparkle",
+                 "svg": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z\" fill=\"#FFFFFF\"/></svg>",
+                 "w": 18,
+                 "h": 18,
+                 "x": 350,
+                 "y": 28
+                },
+                {
+                 "type": "ELLIPSE",
+                 "name": "Glow",
+                 "w": 132,
+                 "h": 132,
+                 "x": 134,
+                 "y": 10,
+                 "fill": {
+                  "hex": "FFFFFF",
+                  "opacity": 0.42
+                 }
+                },
+                {
+                 "type": "RECT",
+                 "name": "Img fish/GlowEel",
+                 "w": 224,
+                 "h": 124,
+                 "x": 88,
+                 "y": 18
+                },
+                {
+                 "type": "SVG",
+                 "name": "Wave",
+                 "svg": "<svg width=\"400\" height=\"24\" viewBox=\"0 0 400 24\" preserveAspectRatio=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 12 Q13 0 26 12 Q39 20 52 12 Q65 0 78 12 Q91 20 104 12 Q117 0 130 12 Q143 20 156 12 Q169 0 182 12 Q195 20 208 12 Q221 0 234 12 Q247 20 260 12 Q273 0 286 12 Q299 20 312 12 Q325 0 338 12 Q351 20 364 12 Q377 0 390 12 Q403 20 416 12 V24 H0 Z\" fill=\"#FFF8EC\"/></svg>",
+                 "w": 400,
+                 "h": 24,
+                 "x": 0,
+                 "y": 138
+                }
+               ]
+              },
+              {
+               "name": "Body",
+               "layout": "V",
+               "gap": 10,
+               "pad": [
+                2,
+                18,
+                18,
+                18
+               ],
+               "w": 400,
+               "cross": "CENTER",
+               "children": [
+                {
+                 "type": "TEXT",
+                 "text": "Glowing Glow Eel",
+                 "font": {
+                  "family": "Fredoka One",
+                  "style": "Regular"
+                 },
+                 "size": 30,
+                 "color": "4E9BE8",
+                 "name": "Fish",
+                 "align": "CENTER",
+                 "w": 364
+                },
+                {
+                 "name": "Meta",
+                 "layout": "H",
+                 "gap": 6,
+                 "main": "CENTER",
+                 "children": [
+                  {
+                   "name": "Pill RARE",
+                   "layout": "H",
+                   "gap": 4,
+                   "pad": [
+                    4,
+                    11,
+                    4,
+                    11
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": "4E9BE8",
+                   "children": [
+                    {
+                     "type": "TEXT",
+                     "name": "Label",
+                     "text": "RARE",
+                     "font": {
+                      "family": "Nunito",
+                      "style": "ExtraBold"
+                     },
+                     "size": 11,
+                     "color": "FFFFFF"
+                    }
+                   ]
+                  },
+                  {
+                   "name": "Pill 4.2 kg",
+                   "layout": "H",
+                   "gap": 4,
+                   "pad": [
+                    4,
+                    11,
+                    4,
+                    11
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": "F3E3C8",
+                   "children": [
+                    {
+                     "type": "TEXT",
+                     "name": "Label",
+                     "text": "4.2 kg",
+                     "font": {
+                      "family": "Nunito",
+                      "style": "ExtraBold"
+                     },
+                     "size": 11,
+                     "color": "3D4B5C"
+                    }
+                   ]
+                  },
+                  {
+                   "name": "Pill Manual",
+                   "layout": "H",
+                   "gap": 4,
+                   "pad": [
+                    4,
+                    11,
+                    4,
+                    11
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": "D3ECFA",
+                   "children": [
+                    {
+                     "type": "TEXT",
+                     "name": "Label",
+                     "text": "Manual",
+                     "font": {
+                      "family": "Nunito",
+                      "style": "ExtraBold"
+                     },
+                     "size": 11,
+                     "color": "2A638C"
+                    }
+                   ]
+                  },
+                  {
+                   "name": "Pill PERFECT",
+                   "layout": "H",
+                   "gap": 4,
+                   "pad": [
+                    4,
+                    11,
+                    4,
+                    11
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": "FBEAB8",
+                   "children": [
+                    {
+                     "type": "TEXT",
+                     "name": "Label",
+                     "text": "PERFECT",
+                     "font": {
+                      "family": "Nunito",
+                      "style": "ExtraBold"
+                     },
+                     "size": 11,
+                     "color": "9C610C"
+                    }
+                   ]
+                  },
+                  {
+                   "name": "Pill HOTSPOT",
+                   "layout": "H",
+                   "gap": 4,
+                   "pad": [
+                    4,
+                    11,
+                    4,
+                    11
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": "FFDCCF",
+                   "children": [
+                    {
+                     "type": "TEXT",
+                     "name": "Label",
+                     "text": "HOTSPOT",
+                     "font": {
+                      "family": "Nunito",
+                      "style": "ExtraBold"
+                     },
+                     "size": 11,
+                     "color": "B8482B"
+                    }
+                   ]
+                  }
+                 ]
+                },
+                {
+                 "name": "Rewards",
+                 "layout": "H",
+                 "gap": 12,
+                 "w": 364,
+                 "main": "CENTER",
+                 "children": [
+                  {
+                   "name": "Coins Tile",
+                   "layout": "H",
+                   "gap": 10,
+                   "pad": [
+                    10,
+                    18,
+                    10,
+                    14
+                   ],
+                   "cross": "CENTER",
+                   "radius": 22,
+                   "fill": "FBEAB8",
+                   "stroke": "FFFFFF",
+                   "strokeW": 3.5,
+                   "effects": [
+                    {
+                     "color": "3D4B5C",
+                     "a": 0.1,
+                     "y": 3,
+                     "blur": 8
+                    }
+                   ],
+                   "children": [
+                    {
+                     "type": "RECT",
+                     "name": "Img ui/status/coin",
+                     "w": 30,
+                     "h": 30
+                    },
+                    {
+                     "name": "Text",
+                     "layout": "V",
+                     "gap": 0,
+                     "children": [
+                      {
+                       "type": "TEXT",
+                       "text": "+468",
+                       "font": {
+                        "family": "Fredoka One",
+                        "style": "Regular"
+                       },
+                       "size": 22,
+                       "color": "3D4B5C",
+                       "name": "Value"
+                      },
+                      {
+                       "type": "TEXT",
+                       "text": "COINS",
+                       "textStyle": "Aura Fishing/Caption",
+                       "color": {
+                        "var": "cozy/subtext"
+                       },
+                       "name": "Sub"
+                      }
+                     ]
+                    }
+                   ]
+                  },
+                  {
+                   "name": "Gems Tile",
+                   "layout": "H",
+                   "gap": 10,
+                   "pad": [
+                    10,
+                    18,
+                    10,
+                    14
+                   ],
+                   "cross": "CENTER",
+                   "radius": 22,
+                   "fill": "E5DBFA",
+                   "stroke": "FFFFFF",
+                   "strokeW": 3.5,
+                   "effects": [
+                    {
+                     "color": "3D4B5C",
+                     "a": 0.1,
+                     "y": 3,
+                     "blur": 8
+                    }
+                   ],
+                   "children": [
+                    {
+                     "type": "RECT",
+                     "name": "Img ui/status/gem",
+                     "w": 30,
+                     "h": 30
+                    },
+                    {
+                     "name": "Text",
+                     "layout": "V",
+                     "gap": 0,
+                     "children": [
+                      {
+                       "type": "TEXT",
+                       "text": "+1",
+                       "font": {
+                        "family": "Fredoka One",
+                        "style": "Regular"
+                       },
+                       "size": 22,
+                       "color": "3D4B5C",
+                       "name": "Value"
+                      },
+                      {
+                       "type": "TEXT",
+                       "text": "GEMS",
+                       "textStyle": "Aura Fishing/Caption",
+                       "color": {
+                        "var": "cozy/subtext"
+                       },
+                       "name": "Sub"
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                },
+                {
+                 "name": "Breakdown",
+                 "layout": "H",
+                 "gap": 6,
+                 "main": "CENTER",
+                 "children": [
+                  {
+                   "name": "Pill Glowing x1.8",
+                   "layout": "H",
+                   "gap": 4,
+                   "pad": [
+                    3,
+                    9,
+                    3,
+                    9
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": "D2F0E2",
+                   "children": [
+                    {
+                     "type": "TEXT",
+                     "name": "Label",
+                     "text": "Glowing x1.8",
+                     "font": {
+                      "family": "Nunito",
+                      "style": "ExtraBold"
+                     },
+                     "size": 11,
+                     "color": "237054"
+                    }
+                   ]
+                  },
+                  {
+                   "name": "Pill Manual x1.5",
+                   "layout": "H",
+                   "gap": 4,
+                   "pad": [
+                    3,
+                    9,
+                    3,
+                    9
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": "D3ECFA",
+                   "children": [
+                    {
+                     "type": "TEXT",
+                     "name": "Label",
+                     "text": "Manual x1.5",
+                     "font": {
+                      "family": "Nunito",
+                      "style": "ExtraBold"
+                     },
+                     "size": 11,
+                     "color": "2A638C"
+                    }
+                   ]
+                  },
+                  {
+                   "name": "Pill Perfect +0.25",
+                   "layout": "H",
+                   "gap": 4,
+                   "pad": [
+                    3,
+                    9,
+                    3,
+                    9
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": "FBEAB8",
+                   "children": [
+                    {
+                     "type": "TEXT",
+                     "name": "Label",
+                     "text": "Perfect +0.25",
+                     "font": {
+                      "family": "Nunito",
+                      "style": "ExtraBold"
+                     },
+                     "size": 11,
+                     "color": "9C610C"
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "name": "Pill NEW!",
+           "layout": "H",
+           "gap": 4,
+           "pad": [
+            4,
+            12,
+            4,
+            12
+           ],
+           "cross": "CENTER",
+           "radius": 999,
+           "fill": "FF7E67",
+           "children": [
+            {
+             "type": "TEXT",
+             "name": "Label",
+             "text": "NEW!",
+             "font": {
+              "family": "Nunito",
+              "style": "ExtraBold"
+             },
+             "size": 13,
+             "color": "FFFFFF"
+            }
+           ],
+           "stroke": "FFFFFF",
+           "strokeW": 3,
+           "effects": [
+            {
+             "color": "3D4B5C",
+             "a": 0.1,
+             "y": 3,
+             "blur": 8
+            }
+           ],
+           "x": 332,
+           "y": 0
+          },
+          {
+           "name": "Mutation Medallion",
+           "w": 48,
+           "h": 48,
+           "x": 366,
+           "y": 116,
+           "radius": 999,
+           "fill": "D2F0E2",
+           "stroke": "FFFFFF",
+           "strokeW": 4,
+           "effects": [
+            {
+             "color": "3D4B5C",
+             "a": 0.1,
+             "y": 3,
+             "blur": 8
+            }
+           ],
+           "layout": "H",
+           "main": "CENTER",
+           "cross": "CENTER",
+           "children": [
+            {
+             "type": "RECT",
+             "name": "Img fish/mut_glowing",
+             "w": 30,
+             "h": 30
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "C - Pastel Bubble Split",
+     "layout": "V",
+     "gap": 8,
+     "x": 40,
+     "y": 700,
+     "w": 600,
+     "children": [
+      {
+       "type": "TEXT",
+       "text": "C. Pastel Bubble Split",
+       "textStyle": "Aura Fishing/Title",
+       "color": {
+        "var": "cozy/text"
+       },
+       "name": "Option Title"
+      },
+      {
+       "type": "TEXT",
+       "text": "Horizontal glass card with sky-gradient portrait tile and bright pastel circles/pills on the right.",
+       "textStyle": "Aura Fishing/Body",
+       "color": {
+        "var": "cozy/subtext"
+       },
+       "name": "Option Desc",
+       "w": 600
+      },
+      {
+       "name": "Stage",
+       "w": 600,
+       "h": 460,
+       "radius": 20,
+       "clip": true,
+       "fill": {
+        "grad": [
+         "D7F2FC",
+         "9AD4F5"
+        ],
+        "angle": 180
+       },
+       "stroke": {
+        "var": "cozy/track"
+       },
+       "strokeW": 2,
+       "children": [
+        {
+         "type": "RECT",
+         "name": "Water",
+         "w": 600,
+         "h": 207,
+         "x": 0,
+         "y": 253,
+         "fill": {
+          "hex": "7FC3EE",
+          "opacity": 0.42
+         }
+        },
+        {
+         "type": "ELLIPSE",
+         "name": "Island",
+         "w": 432,
+         "h": 95,
+         "x": 84,
+         "y": 212,
+         "fill": {
+          "hex": "7FD3B0",
+          "opacity": 0.48
+         }
+        },
+        {
+         "name": "Catch Card C",
+         "w": 540,
+         "h": 260,
+         "x": 30,
+         "y": 100,
+         "radius": 42,
+         "fill": {
+          "hex": "FFFFFF",
+          "opacity": 0.58
+         },
+         "stroke": "FFFFFF",
+         "strokeW": 2,
+         "effects": [
+          {
+           "color": "3D4B5C",
+           "a": 0.16,
+           "y": 10,
+           "blur": 28
+          }
+         ],
+         "children": [
+          {
+           "name": "Card",
+           "layout": "H",
+           "gap": 16,
+           "pad": 16,
+           "cross": "CENTER",
+           "w": 516,
+           "h": 236,
+           "x": 12,
+           "y": 12,
+           "radius": 30,
+           "clip": false,
+           "fill": {
+            "var": "cozy/panel"
+           },
+           "children": [
+            {
+             "name": "Left Portrait",
+             "w": 186,
+             "h": 204,
+             "clip": false,
+             "children": [
+              {
+               "name": "Sky Tile",
+               "w": 186,
+               "h": 204,
+               "radius": 24,
+               "clip": true,
+               "fill": {
+                "grad": [
+                 "A9DCF7",
+                 "7FC3EE"
+                ],
+                "angle": 90
+               },
+               "stroke": "FFFFFF",
+               "strokeW": 3,
+               "effects": [
+                {
+                 "color": "3D4B5C",
+                 "a": 0.1,
+                 "y": 3,
+                 "blur": 8
+                }
+               ],
+               "children": [
+                {
+                 "type": "ELLIPSE",
+                 "name": "Bubble",
+                 "w": 10,
+                 "h": 10,
+                 "x": 26,
+                 "y": 28,
+                 "fill": {
+                  "hex": "FFFFFF",
+                  "opacity": 0.4
+                 }
+                },
+                {
+                 "type": "ELLIPSE",
+                 "name": "Bubble",
+                 "w": 7,
+                 "h": 7,
+                 "x": 146,
+                 "y": 36,
+                 "fill": {
+                  "hex": "FFFFFF",
+                  "opacity": 0.4
+                 }
+                },
+                {
+                 "type": "ELLIPSE",
+                 "name": "Bubble",
+                 "w": 12,
+                 "h": 12,
+                 "x": 134,
+                 "y": 144,
+                 "fill": {
+                  "hex": "FFFFFF",
+                  "opacity": 0.4
+                 }
+                },
+                {
+                 "type": "ELLIPSE",
+                 "name": "Bubble",
+                 "w": 8,
+                 "h": 8,
+                 "x": 34,
+                 "y": 152,
+                 "fill": {
+                  "hex": "FFFFFF",
+                  "opacity": 0.4
+                 }
+                },
+                {
+                 "type": "ELLIPSE",
+                 "name": "Glow",
+                 "w": 134,
+                 "h": 134,
+                 "x": 26,
+                 "y": 35,
+                 "fill": {
+                  "hex": "FFFFFF",
+                  "opacity": 0.45
+                 }
+                },
+                {
+                 "type": "SVG",
+                 "name": "Sparkle",
+                 "svg": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z\" fill=\"#FFE59A\"/></svg>",
+                 "w": 16,
+                 "h": 16,
+                 "x": 142,
+                 "y": 18
+                },
+                {
+                 "type": "RECT",
+                 "name": "Img fish/GlowEel",
+                 "w": 154,
+                 "h": 128,
+                 "x": 16,
+                 "y": 34
+                },
+                {
+                 "name": "Pill 4.2 kg",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  3,
+                  9,
+                  3,
+                  9
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "FBEAB8",
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "4.2 kg",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "3D4B5C"
+                  }
+                 ],
+                 "stroke": "FFFFFF",
+                 "strokeW": 2,
+                 "x": 122,
+                 "y": 172
+                }
+               ]
+              },
+              {
+               "name": "Pill NEW!",
+               "layout": "H",
+               "gap": 4,
+               "pad": [
+                3,
+                10,
+                3,
+                10
+               ],
+               "cross": "CENTER",
+               "radius": 999,
+               "fill": "FF7E67",
+               "children": [
+                {
+                 "type": "TEXT",
+                 "name": "Label",
+                 "text": "NEW!",
+                 "font": {
+                  "family": "Nunito",
+                  "style": "ExtraBold"
+                 },
+                 "size": 12,
+                 "color": "FFFFFF"
+                }
+               ],
+               "stroke": "FFFFFF",
+               "strokeW": 3,
+               "effects": [
+                {
+                 "color": "3D4B5C",
+                 "a": 0.1,
+                 "y": 3,
+                 "blur": 8
+                }
+               ],
+               "x": -6,
+               "y": -8
+              },
+              {
+               "name": "Mutation Circle",
+               "w": 42,
+               "h": 42,
+               "x": -6,
+               "y": 168,
+               "radius": 999,
+               "fill": "D2F0E2",
+               "stroke": "FFFFFF",
+               "strokeW": 3.5,
+               "effects": [
+                {
+                 "color": "3D4B5C",
+                 "a": 0.1,
+                 "y": 3,
+                 "blur": 8
+                }
+               ],
+               "layout": "H",
+               "main": "CENTER",
+               "cross": "CENTER",
+               "children": [
+                {
+                 "type": "RECT",
+                 "name": "Img fish/mut_glowing",
+                 "w": 26,
+                 "h": 26
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "name": "Info",
+             "layout": "V",
+             "gap": 10,
+             "w": 282,
+             "children": [
+              {
+               "name": "Tags",
+               "layout": "H",
+               "wrap": true,
+               "gap": 6,
+               "rowGap": 6,
+               "w": 282,
+               "children": [
+                {
+                 "name": "Pill RARE",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  4,
+                  11,
+                  4,
+                  11
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "4E9BE8",
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "RARE",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "FFFFFF"
+                  }
+                 ]
+                },
+                {
+                 "name": "Pill Manual",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  4,
+                  11,
+                  4,
+                  11
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "D3ECFA",
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "Manual",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "2A638C"
+                  }
+                 ]
+                },
+                {
+                 "name": "Pill PERFECT",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  4,
+                  11,
+                  4,
+                  11
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "FBEAB8",
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "PERFECT",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "9C610C"
+                  }
+                 ]
+                },
+                {
+                 "name": "Pill HOTSPOT",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  4,
+                  11,
+                  4,
+                  11
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "FFDCCF",
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "HOTSPOT",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "B8482B"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "type": "TEXT",
+               "text": "Glowing Glow Eel",
+               "font": {
+                "family": "Fredoka One",
+                "style": "Regular"
+               },
+               "size": 28,
+               "color": "4E9BE8",
+               "name": "Fish",
+               "w": 282
+              },
+              {
+               "name": "Rewards",
+               "layout": "H",
+               "gap": 10,
+               "children": [
+                {
+                 "name": "Coins",
+                 "layout": "H",
+                 "gap": 8,
+                 "pad": [
+                  6,
+                  14,
+                  6,
+                  10
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "FBEAB8",
+                 "stroke": "FFFFFF",
+                 "strokeW": 3.5,
+                 "effects": [
+                  {
+                   "color": "3D4B5C",
+                   "a": 0.1,
+                   "y": 3,
+                   "blur": 8
+                  }
+                 ],
+                 "children": [
+                  {
+                   "type": "RECT",
+                   "name": "Img ui/status/coin",
+                   "w": 24,
+                   "h": 24
+                  },
+                  {
+                   "type": "TEXT",
+                   "text": "+468",
+                   "font": {
+                    "family": "Fredoka One",
+                    "style": "Regular"
+                   },
+                   "size": 19,
+                   "color": "3D4B5C",
+                   "name": "Value"
+                  }
+                 ]
+                },
+                {
+                 "name": "Gems",
+                 "layout": "H",
+                 "gap": 8,
+                 "pad": [
+                  6,
+                  14,
+                  6,
+                  10
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "E5DBFA",
+                 "stroke": "FFFFFF",
+                 "strokeW": 3.5,
+                 "effects": [
+                  {
+                   "color": "3D4B5C",
+                   "a": 0.1,
+                   "y": 3,
+                   "blur": 8
+                  }
+                 ],
+                 "children": [
+                  {
+                   "type": "RECT",
+                   "name": "Img ui/status/gem",
+                   "w": 24,
+                   "h": 24
+                  },
+                  {
+                   "type": "TEXT",
+                   "text": "+1",
+                   "font": {
+                    "family": "Fredoka One",
+                    "style": "Regular"
+                   },
+                   "size": 19,
+                   "color": "3D4B5C",
+                   "name": "Value"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "name": "Breakdown",
+               "layout": "H",
+               "wrap": true,
+               "gap": 5,
+               "rowGap": 5,
+               "w": 282,
+               "children": [
+                {
+                 "name": "Pill Glowing x1.8",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  3,
+                  8,
+                  3,
+                  8
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "D2F0E2",
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "Glowing x1.8",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "237054"
+                  }
+                 ]
+                },
+                {
+                 "name": "Pill Manual x1.5",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  3,
+                  8,
+                  3,
+                  8
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "D3ECFA",
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "Manual x1.5",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "2A638C"
+                  }
+                 ]
+                },
+                {
+                 "name": "Pill Perfect +0.25",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  3,
+                  8,
+                  3,
+                  8
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "FBEAB8",
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "Perfect +0.25",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "9C610C"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "D - Sky Ribbon Toast",
+     "layout": "V",
+     "gap": 8,
+     "x": 672,
+     "y": 700,
+     "w": 600,
+     "children": [
+      {
+       "type": "TEXT",
+       "text": "D. Sky Ribbon Toast",
+       "textStyle": "Aura Fishing/Title",
+       "color": {
+        "var": "cozy/text"
+       },
+       "name": "Option Title"
+      },
+      {
+       "type": "TEXT",
+       "text": "Compact glass banner with scalloped sky header ribbon, circular fish medallion, and pastel reward pills.",
+       "textStyle": "Aura Fishing/Body",
+       "color": {
+        "var": "cozy/subtext"
+       },
+       "name": "Option Desc",
+       "w": 600
+      },
+      {
+       "name": "Stage",
+       "w": 600,
+       "h": 460,
+       "radius": 20,
+       "clip": true,
+       "fill": {
+        "grad": [
+         "D7F2FC",
+         "9AD4F5"
+        ],
+        "angle": 180
+       },
+       "stroke": {
+        "var": "cozy/track"
+       },
+       "strokeW": 2,
+       "children": [
+        {
+         "type": "RECT",
+         "name": "Water",
+         "w": 600,
+         "h": 207,
+         "x": 0,
+         "y": 253,
+         "fill": {
+          "hex": "7FC3EE",
+          "opacity": 0.42
+         }
+        },
+        {
+         "type": "ELLIPSE",
+         "name": "Island",
+         "w": 432,
+         "h": 95,
+         "x": 84,
+         "y": 212,
+         "fill": {
+          "hex": "7FD3B0",
+          "opacity": 0.48
+         }
+        },
+        {
+         "name": "Catch Card D",
+         "w": 490,
+         "h": 248,
+         "x": 55,
+         "y": 106,
+         "radius": 42,
+         "fill": {
+          "hex": "FFFFFF",
+          "opacity": 0.58
+         },
+         "stroke": "FFFFFF",
+         "strokeW": 2,
+         "effects": [
+          {
+           "color": "3D4B5C",
+           "a": 0.16,
+           "y": 10,
+           "blur": 28
+          }
+         ],
+         "children": [
+          {
+           "name": "Card",
+           "layout": "V",
+           "gap": 0,
+           "w": 466,
+           "h": 224,
+           "x": 12,
+           "y": 12,
+           "radius": 30,
+           "clip": true,
+           "fill": {
+            "var": "cozy/panel"
+           },
+           "children": [
+            {
+             "name": "Sky Ribbon",
+             "w": 466,
+             "h": 56,
+             "fill": {
+              "grad": [
+               "A9DCF7",
+               "7FC3EE"
+              ],
+              "angle": 90
+             },
+             "children": [
+              {
+               "type": "ELLIPSE",
+               "name": "Bubble",
+               "w": 8,
+               "h": 8,
+               "x": 220,
+               "y": 12,
+               "fill": {
+                "hex": "FFFFFF",
+                "opacity": 0.4
+               }
+              },
+              {
+               "type": "ELLIPSE",
+               "name": "Bubble",
+               "w": 6,
+               "h": 6,
+               "x": 270,
+               "y": 26,
+               "fill": {
+                "hex": "FFFFFF",
+                "opacity": 0.4
+               }
+              },
+              {
+               "type": "ELLIPSE",
+               "name": "Bubble",
+               "w": 10,
+               "h": 10,
+               "x": 424,
+               "y": 14,
+               "fill": {
+                "hex": "FFFFFF",
+                "opacity": 0.4
+               }
+              },
+              {
+               "name": "Left Tags",
+               "layout": "H",
+               "gap": 6,
+               "x": 16,
+               "y": 10,
+               "cross": "CENTER",
+               "children": [
+                {
+                 "name": "Pill RARE",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  4,
+                  11,
+                  4,
+                  11
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "FFFFFF",
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "RARE",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "4E9BE8"
+                  }
+                 ]
+                },
+                {
+                 "name": "Pill NEW!",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  4,
+                  11,
+                  4,
+                  11
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "FF7E67",
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "NEW!",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "FFFFFF"
+                  }
+                 ],
+                 "stroke": "FFFFFF",
+                 "strokeW": 2
+                }
+               ]
+              },
+              {
+               "name": "Right Tags",
+               "layout": "H",
+               "gap": 6,
+               "x": 242,
+               "y": 10,
+               "cross": "CENTER",
+               "children": [
+                {
+                 "name": "Pill 4.2 kg",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  4,
+                  11,
+                  4,
+                  11
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "FFFFFF",
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "4.2 kg",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "3D4B5C"
+                  }
+                 ]
+                },
+                {
+                 "name": "Pill PERFECT",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  4,
+                  11,
+                  4,
+                  11
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "FBEAB8",
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "PERFECT",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "9C610C"
+                  }
+                 ],
+                 "stroke": "FFFFFF",
+                 "strokeW": 2
+                },
+                {
+                 "name": "Pill HOTSPOT",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  4,
+                  11,
+                  4,
+                  11
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "FFDCCF",
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "HOTSPOT",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "B8482B"
+                  }
+                 ],
+                 "stroke": "FFFFFF",
+                 "strokeW": 2
+                }
+               ]
+              },
+              {
+               "type": "SVG",
+               "name": "Wave",
+               "svg": "<svg width=\"466\" height=\"16\" viewBox=\"0 0 466 16\" preserveAspectRatio=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 8 Q13 0 26 8 Q39 12 52 8 Q65 0 78 8 Q91 12 104 8 Q117 0 130 8 Q143 12 156 8 Q169 0 182 8 Q195 12 208 8 Q221 0 234 8 Q247 12 260 8 Q273 0 286 8 Q299 12 312 8 Q325 0 338 8 Q351 12 364 8 Q377 0 390 8 Q403 12 416 8 Q429 0 442 8 Q455 12 468 8 V16 H0 Z\" fill=\"#FFF8EC\"/></svg>",
+               "w": 466,
+               "h": 16,
+               "x": 0,
+               "y": 41
+              }
+             ]
+            },
+            {
+             "name": "Body",
+             "layout": "H",
+             "gap": 14,
+             "pad": [
+              10,
+              18,
+              18,
+              18
+             ],
+             "w": 466,
+             "cross": "CENTER",
+             "children": [
+              {
+               "name": "Medallion",
+               "w": 96,
+               "h": 96,
+               "clip": false,
+               "children": [
+                {
+                 "name": "Fish Circle",
+                 "w": 96,
+                 "h": 96,
+                 "x": 0,
+                 "y": 0,
+                 "radius": 999,
+                 "fill": "D3ECFA",
+                 "stroke": "FFFFFF",
+                 "strokeW": 4,
+                 "effects": [
+                  {
+                   "color": "3D4B5C",
+                   "a": 0.1,
+                   "y": 3,
+                   "blur": 8
+                  }
+                 ],
+                 "layout": "H",
+                 "main": "CENTER",
+                 "cross": "CENTER",
+                 "children": [
+                  {
+                   "type": "RECT",
+                   "name": "Img fish/GlowEel",
+                   "w": 78,
+                   "h": 78
+                  }
+                 ]
+                },
+                {
+                 "name": "Mut Circle",
+                 "w": 36,
+                 "h": 36,
+                 "x": -4,
+                 "y": 64,
+                 "radius": 999,
+                 "fill": "D2F0E2",
+                 "stroke": "FFFFFF",
+                 "strokeW": 3,
+                 "effects": [
+                  {
+                   "color": "3D4B5C",
+                   "a": 0.1,
+                   "y": 3,
+                   "blur": 8
+                  }
+                 ],
+                 "layout": "H",
+                 "main": "CENTER",
+                 "cross": "CENTER",
+                 "children": [
+                  {
+                   "type": "RECT",
+                   "name": "Img fish/mut_glowing",
+                   "w": 22,
+                   "h": 22
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "name": "Info",
+               "layout": "V",
+               "gap": 8,
+               "w": 320,
+               "children": [
+                {
+                 "type": "TEXT",
+                 "text": "Glowing Glow Eel",
+                 "font": {
+                  "family": "Fredoka One",
+                  "style": "Regular"
+                 },
+                 "size": 27,
+                 "color": "4E9BE8",
+                 "name": "Fish",
+                 "w": 320
+                },
+                {
+                 "name": "Rewards & Bonuses",
+                 "layout": "H",
+                 "gap": 8,
+                 "cross": "CENTER",
+                 "children": [
+                  {
+                   "name": "Coins",
+                   "layout": "H",
+                   "gap": 8,
+                   "pad": [
+                    5,
+                    12,
+                    5,
+                    8
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": "FBEAB8",
+                   "stroke": "FFFFFF",
+                   "strokeW": 3.5,
+                   "effects": [
+                    {
+                     "color": "3D4B5C",
+                     "a": 0.1,
+                     "y": 3,
+                     "blur": 8
+                    }
+                   ],
+                   "children": [
+                    {
+                     "type": "RECT",
+                     "name": "Img ui/status/coin",
+                     "w": 22,
+                     "h": 22
+                    },
+                    {
+                     "type": "TEXT",
+                     "text": "+468",
+                     "font": {
+                      "family": "Fredoka One",
+                      "style": "Regular"
+                     },
+                     "size": 18,
+                     "color": "3D4B5C",
+                     "name": "Value"
+                    }
+                   ]
+                  },
+                  {
+                   "name": "Gems",
+                   "layout": "H",
+                   "gap": 8,
+                   "pad": [
+                    5,
+                    12,
+                    5,
+                    8
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": "E5DBFA",
+                   "stroke": "FFFFFF",
+                   "strokeW": 3.5,
+                   "effects": [
+                    {
+                     "color": "3D4B5C",
+                     "a": 0.1,
+                     "y": 3,
+                     "blur": 8
+                    }
+                   ],
+                   "children": [
+                    {
+                     "type": "RECT",
+                     "name": "Img ui/status/gem",
+                     "w": 22,
+                     "h": 22
+                    },
+                    {
+                     "type": "TEXT",
+                     "text": "+1",
+                     "font": {
+                      "family": "Fredoka One",
+                      "style": "Regular"
+                     },
+                     "size": 18,
+                     "color": "3D4B5C",
+                     "name": "Value"
+                    }
+                   ]
+                  }
+                 ]
+                },
+                {
+                 "name": "Breakdown",
+                 "layout": "H",
+                 "gap": 5,
+                 "children": [
+                  {
+                   "name": "Pill Glowing x1.8",
+                   "layout": "H",
+                   "gap": 4,
+                   "pad": [
+                    2,
+                    8,
+                    2,
+                    8
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": "D2F0E2",
+                   "children": [
+                    {
+                     "type": "TEXT",
+                     "name": "Label",
+                     "text": "Glowing x1.8",
+                     "font": {
+                      "family": "Nunito",
+                      "style": "ExtraBold"
+                     },
+                     "size": 11,
+                     "color": "237054"
+                    }
+                   ]
+                  },
+                  {
+                   "name": "Pill Manual x1.5",
+                   "layout": "H",
+                   "gap": 4,
+                   "pad": [
+                    2,
+                    8,
+                    2,
+                    8
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": "D3ECFA",
+                   "children": [
+                    {
+                     "type": "TEXT",
+                     "name": "Label",
+                     "text": "Manual x1.5",
+                     "font": {
+                      "family": "Nunito",
+                      "style": "ExtraBold"
+                     },
+                     "size": 11,
+                     "color": "2A638C"
+                    }
+                   ]
+                  },
+                  {
+                   "name": "Pill Perfect +0.25",
+                   "layout": "H",
+                   "gap": 4,
+                   "pad": [
+                    2,
+                    8,
+                    2,
+                    8
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": "FBEAB8",
+                   "children": [
+                    {
+                     "type": "TEXT",
+                     "name": "Label",
+                     "text": "Perfect +0.25",
+                     "font": {
+                      "family": "Nunito",
+                      "style": "ExtraBold"
+                     },
+                     "size": 11,
+                     "color": "9C610C"
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

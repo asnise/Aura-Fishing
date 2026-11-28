@@ -49,6 +49,7 @@ local function build(point: Vector3): BasePart
 	disc.CanQuery = false
 	disc.CanTouch = false
 	disc:SetAttribute("Radius", CFG.Radius)
+	disc:SetAttribute("VFXStartedAt", Workspace:GetServerTimeNow())
 	local att = Instance.new("Attachment")
 	att.Parent = disc
 	local pe = Instance.new("ParticleEmitter")
@@ -61,6 +62,7 @@ local function build(point: Vector3): BasePart
 	pe.Shape = Enum.ParticleEmitterShape.Cylinder
 	pe.EmissionDirection = Enum.NormalId.Right -- disc is rotated: +X = up
 	pe.Parent = att
+	disc:AddTag("FishingHotspotVFX")
 	disc.Parent = folder()
 	return disc
 end

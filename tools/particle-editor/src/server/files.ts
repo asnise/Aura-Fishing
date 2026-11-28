@@ -7,10 +7,12 @@ import { pickFile } from "./dialogs.js";
 const MAX_PROJECT_BYTES = 4 * 1024 * 1024;
 const MAX_TEXTURE_BYTES = 64 * 1024 * 1024;
 const SAVE_CONFLICT = "The project changed on disk. Reopen it or use Save As to keep your edits.";
-const sampleNames = {
-  TidalBloom: "Tidal Bloom",
-  MoonlitRipple: "Moonlit Ripple",
-  NebulaKoi: "Nebula Koi",
+const sampleProjects: Record<string, { name: string; directory?: string }> = {
+  TidalBloom: { name: "Tidal Bloom" },
+  MoonlitRipple: { name: "Moonlit Ripple" },
+  NebulaKoi: { name: "Nebula Koi" },
+  DragonEmperor: { name: "Dragon Emperor" },
+  PerpetualVoidViolet: { name: "Perpetual Void-Violet Surge", directory: "tools/particle-editor/examples" },
 };
 
 const textureTypes: Record<string, string> = {
@@ -162,14 +164,13 @@ export class ProjectFiles {
   async start(file?: string): Promise<void> {
     try {
       if (file) await this.open(file);
-      else if ((await this.samples()).some(sample => sample.id === "TidalBloom")) await this.sample("TidalBloom");
     } catch (error) {
       this.state.error = errorMessage(error);
     }
   }
 
   async samples(): Promise<{ id: string; name: string }[]> {
-    const samples = await Promise.all(Object.entries(sampleNames).map(async ([id, name]) => {
+    const samples = await Promise.all(Object.entries(sampleProjects).map(async ([id, { name }]) => {
       const available = await fileStamp(this.samplePath(id));
       return available === "unavailable" ? null : { id, name };
     }));
@@ -177,7 +178,7 @@ export class ProjectFiles {
   }
 
   async sample(id: string): Promise<FileState> {
-    if (!Object.hasOwn(sampleNames, id)) throw new RequestError(404, "Sample project not found.");
+    if (!Object.hasOwn(sampleProjects, id)) throw new RequestError(404, "Sample project not found.");
     return this.load(this.samplePath(id));
   }
 
@@ -299,7 +300,7 @@ export class ProjectFiles {
   }
 
   private samplePath(id: string): string {
-    return resolve(this.workspace, "assets/vfx/aura", id, "project.json");
+    return resolve(this.workspace, sampleProjects[id].directory ?? "assets/vfx/aura", id, "project.json");
   }
 
   private async load(path: string): Promise<FileState> {

@@ -49,15 +49,31 @@ function Components.Clone(name: string): any
 end
 
 -- Hover / press pop for a Make.MenuTile (baked tiles are plain instances; behaviour is added here).
+-- The scale sits on the Tile and Label, never on the button itself: a UIScale on a UIListLayout child
+-- changes its footprint and pushes the neighbouring buttons around.
 function Components.HookTile(b: GuiButton)
-	local pop = b:FindFirstChild("Pop") :: UIScale?
-	if not pop then
-		pop = Instance.new("UIScale")
-		pop.Name = "Pop"
-		pop.Parent = b
+	local old = b:FindFirstChild("Pop")
+	if old then
+		old:Destroy()
+	end
+	local pops: { UIScale } = {}
+	for _, name in { "Tile", "Label" } do
+		local part = b:FindFirstChild(name) :: GuiObject?
+		if part then
+			if name == "Label" then -- scale around the label's top centre, like the tile
+				part.AnchorPoint = Vector2.new(0.5, 0)
+				part.Position = UDim2.new(0.5, 0, 0, part.Position.Y.Offset)
+			end
+			local pop = Instance.new("UIScale")
+			pop.Name = "Pop"
+			pop.Parent = part
+			table.insert(pops, pop)
+		end
 	end
 	local function to(v: number)
-		TweenService:Create(pop :: UIScale, TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = v }):Play()
+		for _, pop in pops do
+			TweenService:Create(pop, TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = v }):Play()
+		end
 	end
 	b.MouseEnter:Connect(function()
 		to(1.06)

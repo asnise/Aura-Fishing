@@ -1,0 +1,6308 @@
+{
+  "version": 1,
+  "name": "Serpent of the Void",
+  "duration": 8,
+  "loop": true,
+  "scene": {
+    "background": "#0b1422",
+    "glow": "#2b1240",
+    "grid": true,
+    "mannequin": true,
+    "characterYaw": 0,
+    "camera": {
+      "yaw": 0.35,
+      "pitch": 0.25,
+      "zoom": 0.54
+    },
+    "light": {
+      "enabled": true,
+      "color": "#ff3dcd",
+      "brightness": 2.2,
+      "range": 18
+    }
+  },
+  "assets": [
+    {
+      "id": "mA",
+      "name": "v2_07_R1C2.png",
+      "path": "textures/v2_07_R1C2.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "mB",
+      "name": "v2_07_R2C1.png",
+      "path": "textures/v2_07_R2C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "prism",
+      "name": "ASSET_P03_R1C1.png",
+      "path": "textures/ASSET_P03_R1C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "rays",
+      "name": "v2_07_R2C2.png",
+      "path": "textures/v2_07_R2C2.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "ring",
+      "name": "v2_07_R2C3.png",
+      "path": "textures/v2_07_R2C3.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "dial",
+      "name": "33_chronos_dial_ring.png",
+      "path": "textures/33_chronos_dial_ring.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "hour",
+      "name": "34_chronos_hand_hour.png",
+      "path": "textures/34_chronos_hand_hour.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "minute",
+      "name": "35_chronos_hand_minute.png",
+      "path": "textures/35_chronos_hand_minute.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "feather",
+      "name": "v2_00_R2C1.png",
+      "path": "textures/v2_00_R2C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "cross",
+      "name": "v2_04_R2C1.png",
+      "path": "textures/v2_04_R2C1.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "shimmer",
+      "name": "v2_04_R2C2.png",
+      "path": "textures/v2_04_R2C2.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "hoop",
+      "name": "v2_04_R2C3.png",
+      "path": "textures/v2_04_R2C3.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "crescent",
+      "name": "v2_04_R3C2.png",
+      "path": "textures/v2_04_R3C2.png",
+      "matte": "rgba"
+    },
+    {
+      "id": "flow",
+      "name": "PlasmaFlow.png",
+      "path": "textures/PlasmaFlow.png",
+      "matte": "luma"
+    },
+    {
+      "id": "rim",
+      "name": "RimCurrent.png",
+      "path": "textures/RimCurrent.png",
+      "matte": "luma"
+    },
+    {
+      "id": "beamP",
+      "name": "ASSET_P02_R2C1.png",
+      "path": "textures/ASSET_P02_R2C1.png",
+      "matte": "rgba"
+    }
+  ],
+  "layers": [
+    {
+      "id": "f99cb421-0f71-49ad-84bb-c766319cc28d",
+      "name": "Separated Chronos Clock",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        4.2,
+        -1.9
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "character",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "1d444171-67c7-4945-8038-9924f16dbcaf",
+      "name": "Clock | Chronos Glow Halo",
+      "assetId": "feather",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        11,
+        11
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#d070ff",
+      "opacity": 0.32,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "f99cb421-0f71-49ad-84bb-c766319cc28d",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpk0i3pt",
+              "time": 0,
+              "value": 11,
+              "mode": "free",
+              "inSlope": 1.0367,
+              "outSlope": 1.0367,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0i4oq",
+              "time": 0.5,
+              "value": 11.4667,
+              "mode": "free",
+              "inSlope": 0.7331,
+              "outSlope": 0.7331,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0i581",
+              "time": 1,
+              "value": 11.66,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0i6vh",
+              "time": 1.5,
+              "value": 11.4667,
+              "mode": "free",
+              "inSlope": -0.7331,
+              "outSlope": -0.7331,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0i7ng",
+              "time": 2,
+              "value": 11,
+              "mode": "free",
+              "inSlope": -1.0367,
+              "outSlope": -1.0367,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0i8pt",
+              "time": 2.5,
+              "value": 10.5333,
+              "mode": "free",
+              "inSlope": -0.7331,
+              "outSlope": -0.7331,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0i95q",
+              "time": 3,
+              "value": 10.34,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0iavd",
+              "time": 3.5,
+              "value": 10.5333,
+              "mode": "free",
+              "inSlope": 0.7331,
+              "outSlope": 0.7331,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0ibkz",
+              "time": 4,
+              "value": 11,
+              "mode": "free",
+              "inSlope": 1.0367,
+              "outSlope": 1.0367,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0ic52",
+              "time": 4.5,
+              "value": 11.4667,
+              "mode": "free",
+              "inSlope": 0.7331,
+              "outSlope": 0.7331,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0idtb",
+              "time": 5,
+              "value": 11.66,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0ieph",
+              "time": 5.5,
+              "value": 11.4667,
+              "mode": "free",
+              "inSlope": -0.7331,
+              "outSlope": -0.7331,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0if4m",
+              "time": 6,
+              "value": 11,
+              "mode": "free",
+              "inSlope": -1.0367,
+              "outSlope": -1.0367,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0ig4a",
+              "time": 6.5,
+              "value": 10.5333,
+              "mode": "free",
+              "inSlope": -0.7331,
+              "outSlope": -0.7331,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0ihli",
+              "time": 7,
+              "value": 10.34,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0iivi",
+              "time": 7.5,
+              "value": 10.5333,
+              "mode": "free",
+              "inSlope": 0.7331,
+              "outSlope": 0.7331,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0ije2",
+              "time": 8,
+              "value": 11,
+              "mode": "free",
+              "inSlope": 1.0367,
+              "outSlope": 1.0367,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpk0ikj9",
+              "time": 0,
+              "value": 11,
+              "mode": "free",
+              "inSlope": 1.0367,
+              "outSlope": 1.0367,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0iloe",
+              "time": 0.5,
+              "value": 11.4667,
+              "mode": "free",
+              "inSlope": 0.7331,
+              "outSlope": 0.7331,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0im4c",
+              "time": 1,
+              "value": 11.66,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0invm",
+              "time": 1.5,
+              "value": 11.4667,
+              "mode": "free",
+              "inSlope": -0.7331,
+              "outSlope": -0.7331,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0ioas",
+              "time": 2,
+              "value": 11,
+              "mode": "free",
+              "inSlope": -1.0367,
+              "outSlope": -1.0367,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0ipxo",
+              "time": 2.5,
+              "value": 10.5333,
+              "mode": "free",
+              "inSlope": -0.7331,
+              "outSlope": -0.7331,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0iqla",
+              "time": 3,
+              "value": 10.34,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0irfu",
+              "time": 3.5,
+              "value": 10.5333,
+              "mode": "free",
+              "inSlope": 0.7331,
+              "outSlope": 0.7331,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0is5l",
+              "time": 4,
+              "value": 11,
+              "mode": "free",
+              "inSlope": 1.0367,
+              "outSlope": 1.0367,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0itwr",
+              "time": 4.5,
+              "value": 11.4667,
+              "mode": "free",
+              "inSlope": 0.7331,
+              "outSlope": 0.7331,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0iuc4",
+              "time": 5,
+              "value": 11.66,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0iv5s",
+              "time": 5.5,
+              "value": 11.4667,
+              "mode": "free",
+              "inSlope": -0.7331,
+              "outSlope": -0.7331,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0iwr7",
+              "time": 6,
+              "value": 11,
+              "mode": "free",
+              "inSlope": -1.0367,
+              "outSlope": -1.0367,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0ixtg",
+              "time": 6.5,
+              "value": 10.5333,
+              "mode": "free",
+              "inSlope": -0.7331,
+              "outSlope": -0.7331,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0iy3c",
+              "time": 7,
+              "value": 10.34,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0izy9",
+              "time": 7.5,
+              "value": 10.5333,
+              "mode": "free",
+              "inSlope": 0.7331,
+              "outSlope": 0.7331,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0j0ft",
+              "time": 8,
+              "value": 11,
+              "mode": "free",
+              "inSlope": 1.0367,
+              "outSlope": 1.0367,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": -0.25
+      }
+    },
+    {
+      "id": "eefc4dcc-bdd5-4ee7-a6e9-d6916c612e82",
+      "name": "Clock | Chronos Vapor Backing",
+      "assetId": "ring",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        9.8,
+        9.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.46,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "f99cb421-0f71-49ad-84bb-c766319cc28d",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpk0j1lm",
+              "time": 0,
+              "value": 0,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0j2yp",
+              "time": 8,
+              "value": 360,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": -0.15
+      }
+    },
+    {
+      "id": "272afe61-7d16-4e49-9176-136937b22a59",
+      "name": "Clock | Chronos Dial Ring",
+      "assetId": "dial",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        8.8,
+        8.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.94,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "f99cb421-0f71-49ad-84bb-c766319cc28d",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpk0j3mn",
+              "time": 0,
+              "value": 0,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0j41u",
+              "time": 8,
+              "value": -360,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "character",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": -2
+      }
+    },
+    {
+      "id": "7f0adab6-aa71-4a7f-addf-66eb322c67bd",
+      "name": "Clock | Chronos Hour Hand",
+      "assetId": "hour",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        -0.06
+      ],
+      "size": [
+        6.4,
+        6.4
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.98,
+      "blend": "normal",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "f99cb421-0f71-49ad-84bb-c766319cc28d",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpk0j5po",
+              "time": 0,
+              "value": 0,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0j6fu",
+              "time": 8,
+              "value": 360,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "character",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "989947a7-31e2-4879-a5fb-100c2b9789e3",
+      "name": "Clock | Chronos Minute Hand",
+      "assetId": "minute",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        -0.12
+      ],
+      "size": [
+        6.2,
+        6.2
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.98,
+      "blend": "normal",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "f99cb421-0f71-49ad-84bb-c766319cc28d",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpk0j7aw",
+              "time": 0,
+              "value": 0,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0j8ta",
+              "time": 8,
+              "value": 1440,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "character",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 2
+      }
+    },
+    {
+      "id": "0d49c2d0-95dc-44a6-8669-318b8c6181e5",
+      "name": "Temporal Tri-Star Eyes",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        7.7,
+        -3.2
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "character",
+      "tracks": [
+        {
+          "property": "position.y",
+          "keys": [
+            {
+              "id": "mwxkkpk0j9mt",
+              "time": 0,
+              "value": 7.7,
+              "mode": "free",
+              "inSlope": 0.2513,
+              "outSlope": 0.2513,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jar5",
+              "time": 0.5,
+              "value": 7.8131,
+              "mode": "free",
+              "inSlope": 0.1777,
+              "outSlope": 0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jbkb",
+              "time": 1,
+              "value": 7.86,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jceq",
+              "time": 1.5,
+              "value": 7.8131,
+              "mode": "free",
+              "inSlope": -0.1777,
+              "outSlope": -0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jdw0",
+              "time": 2,
+              "value": 7.7,
+              "mode": "free",
+              "inSlope": -0.2513,
+              "outSlope": -0.2513,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0je77",
+              "time": 2.5,
+              "value": 7.5869,
+              "mode": "free",
+              "inSlope": -0.1777,
+              "outSlope": -0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jfgq",
+              "time": 3,
+              "value": 7.54,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jgpl",
+              "time": 3.5,
+              "value": 7.5869,
+              "mode": "free",
+              "inSlope": 0.1777,
+              "outSlope": 0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jh7m",
+              "time": 4,
+              "value": 7.7,
+              "mode": "free",
+              "inSlope": 0.2513,
+              "outSlope": 0.2513,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jik",
+              "time": 4.5,
+              "value": 7.8131,
+              "mode": "free",
+              "inSlope": 0.1777,
+              "outSlope": 0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jjhp",
+              "time": 5,
+              "value": 7.86,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jk62",
+              "time": 5.5,
+              "value": 7.8131,
+              "mode": "free",
+              "inSlope": -0.1777,
+              "outSlope": -0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jlh1",
+              "time": 6,
+              "value": 7.7,
+              "mode": "free",
+              "inSlope": -0.2513,
+              "outSlope": -0.2513,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jm2u",
+              "time": 6.5,
+              "value": 7.5869,
+              "mode": "free",
+              "inSlope": -0.1777,
+              "outSlope": -0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jnc8",
+              "time": 7,
+              "value": 7.54,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jog",
+              "time": 7.5,
+              "value": 7.5869,
+              "mode": "free",
+              "inSlope": 0.1777,
+              "outSlope": 0.1777,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jpm7",
+              "time": 8,
+              "value": 7.7,
+              "mode": "free",
+              "inSlope": 0.2513,
+              "outSlope": 0.2513,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "e9e23244-304d-496f-b33f-384a2fbc5e21",
+      "name": "Center Eye",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        1.3,
+        -0.3
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "0d49c2d0-95dc-44a6-8669-318b8c6181e5",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "position.y",
+          "keys": [
+            {
+              "id": "mwxkkpk1nr96",
+              "time": 0,
+              "value": 1.3,
+              "mode": "free",
+              "inSlope": 0.2827,
+              "outSlope": 0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1ns68",
+              "time": 0.5,
+              "value": 1.4273,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1ntp7",
+              "time": 1,
+              "value": 1.48,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1nu9r",
+              "time": 1.5,
+              "value": 1.4273,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1nvk9",
+              "time": 2,
+              "value": 1.3,
+              "mode": "free",
+              "inSlope": -0.2827,
+              "outSlope": -0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1nwg2",
+              "time": 2.5,
+              "value": 1.1727,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1nxjt",
+              "time": 3,
+              "value": 1.12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1nyo3",
+              "time": 3.5,
+              "value": 1.1727,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1nzzw",
+              "time": 4,
+              "value": 1.3,
+              "mode": "free",
+              "inSlope": 0.2827,
+              "outSlope": 0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1o0ea",
+              "time": 4.5,
+              "value": 1.4273,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1o1m9",
+              "time": 5,
+              "value": 1.48,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1o2o1",
+              "time": 5.5,
+              "value": 1.4273,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1o3ru",
+              "time": 6,
+              "value": 1.3,
+              "mode": "free",
+              "inSlope": -0.2827,
+              "outSlope": -0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1o4nz",
+              "time": 6.5,
+              "value": 1.1727,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1o5x6",
+              "time": 7,
+              "value": 1.12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1o6z2",
+              "time": 7.5,
+              "value": 1.1727,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1o7r6",
+              "time": 8,
+              "value": 1.3,
+              "mode": "free",
+              "inSlope": 0.2827,
+              "outSlope": 0.2827,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "06a2b9c5-2a79-4e71-a697-448bb9e1601f",
+      "name": "Center Eye | Giant Feather Bloom",
+      "assetId": "feather",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        9.4,
+        9.4
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ff78e0",
+      "opacity": 0.38,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "e9e23244-304d-496f-b33f-384a2fbc5e21",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpk0jqf2",
+              "time": 0,
+              "value": 9.4,
+              "mode": "free",
+              "inSlope": 1.1812,
+              "outSlope": 1.1812,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jrt8",
+              "time": 0.5,
+              "value": 9.9317,
+              "mode": "free",
+              "inSlope": 0.8353,
+              "outSlope": 0.8353,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jsl",
+              "time": 1,
+              "value": 10.152,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jt4q",
+              "time": 1.5,
+              "value": 9.9317,
+              "mode": "free",
+              "inSlope": -0.8353,
+              "outSlope": -0.8353,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jumh",
+              "time": 2,
+              "value": 9.4,
+              "mode": "free",
+              "inSlope": -1.1812,
+              "outSlope": -1.1812,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jvxo",
+              "time": 2.5,
+              "value": 8.8683,
+              "mode": "free",
+              "inSlope": -0.8353,
+              "outSlope": -0.8353,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jwcy",
+              "time": 3,
+              "value": 8.648,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jx3i",
+              "time": 3.5,
+              "value": 8.8683,
+              "mode": "free",
+              "inSlope": 0.8353,
+              "outSlope": 0.8353,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jymm",
+              "time": 4,
+              "value": 9.4,
+              "mode": "free",
+              "inSlope": 1.1812,
+              "outSlope": 1.1812,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0jzl",
+              "time": 4.5,
+              "value": 9.9317,
+              "mode": "free",
+              "inSlope": 0.8353,
+              "outSlope": 0.8353,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0k0f7",
+              "time": 5,
+              "value": 10.152,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0k11a",
+              "time": 5.5,
+              "value": 9.9317,
+              "mode": "free",
+              "inSlope": -0.8353,
+              "outSlope": -0.8353,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0k2j4",
+              "time": 6,
+              "value": 9.4,
+              "mode": "free",
+              "inSlope": -1.1812,
+              "outSlope": -1.1812,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0k3y",
+              "time": 6.5,
+              "value": 8.8683,
+              "mode": "free",
+              "inSlope": -0.8353,
+              "outSlope": -0.8353,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0k488",
+              "time": 7,
+              "value": 8.648,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0k5uz",
+              "time": 7.5,
+              "value": 8.8683,
+              "mode": "free",
+              "inSlope": 0.8353,
+              "outSlope": 0.8353,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0k6e5",
+              "time": 8,
+              "value": 9.4,
+              "mode": "free",
+              "inSlope": 1.1812,
+              "outSlope": 1.1812,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpk0k7we",
+              "time": 0,
+              "value": 9.4,
+              "mode": "free",
+              "inSlope": 1.1812,
+              "outSlope": 1.1812,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0k8bw",
+              "time": 0.5,
+              "value": 9.9317,
+              "mode": "free",
+              "inSlope": 0.8353,
+              "outSlope": 0.8353,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0k9z6",
+              "time": 1,
+              "value": 10.152,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0kaov",
+              "time": 1.5,
+              "value": 9.9317,
+              "mode": "free",
+              "inSlope": -0.8353,
+              "outSlope": -0.8353,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0kbxe",
+              "time": 2,
+              "value": 9.4,
+              "mode": "free",
+              "inSlope": -1.1812,
+              "outSlope": -1.1812,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0kcju",
+              "time": 2.5,
+              "value": 8.8683,
+              "mode": "free",
+              "inSlope": -0.8353,
+              "outSlope": -0.8353,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0kdqy",
+              "time": 3,
+              "value": 8.648,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0kem5",
+              "time": 3.5,
+              "value": 8.8683,
+              "mode": "free",
+              "inSlope": 0.8353,
+              "outSlope": 0.8353,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0kf7f",
+              "time": 4,
+              "value": 9.4,
+              "mode": "free",
+              "inSlope": 1.1812,
+              "outSlope": 1.1812,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0kguo",
+              "time": 4.5,
+              "value": 9.9317,
+              "mode": "free",
+              "inSlope": 0.8353,
+              "outSlope": 0.8353,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0khjc",
+              "time": 5,
+              "value": 10.152,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0kims",
+              "time": 5.5,
+              "value": 9.9317,
+              "mode": "free",
+              "inSlope": -0.8353,
+              "outSlope": -0.8353,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0kjpd",
+              "time": 6,
+              "value": 9.4,
+              "mode": "free",
+              "inSlope": -1.1812,
+              "outSlope": -1.1812,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0kk4k",
+              "time": 6.5,
+              "value": 8.8683,
+              "mode": "free",
+              "inSlope": -0.8353,
+              "outSlope": -0.8353,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0kl8k",
+              "time": 7,
+              "value": 8.648,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0kmse",
+              "time": 7.5,
+              "value": 8.8683,
+              "mode": "free",
+              "inSlope": 0.8353,
+              "outSlope": 0.8353,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0kn5",
+              "time": 8,
+              "value": 9.4,
+              "mode": "free",
+              "inSlope": 1.1812,
+              "outSlope": 1.1812,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": -0.2
+      }
+    },
+    {
+      "id": "331607fc-5aaf-48be-89b7-2f43e94107c2",
+      "name": "Center Eye | Celestial Eye Ring",
+      "assetId": "hoop",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        4.6,
+        4.6
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.86,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "e9e23244-304d-496f-b33f-384a2fbc5e21",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpk0kokk",
+              "time": 0,
+              "value": 0,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0kps7",
+              "time": 8,
+              "value": -360,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.08
+      }
+    },
+    {
+      "id": "8204c172-1e71-445c-a9cc-e110e53a8738",
+      "name": "Center Eye | Celestial Star Cross",
+      "assetId": "cross",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        5.4,
+        5.4
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.96,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "e9e23244-304d-496f-b33f-384a2fbc5e21",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpk0kqjp",
+              "time": 0,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": 0.8906,
+              "outSlope": 0.8906,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0krmi",
+              "time": 0.3333333333333333,
+              "value": 5.6673,
+              "mode": "free",
+              "inSlope": 0.6298,
+              "outSlope": 0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0ksxl",
+              "time": 0.6666666666666666,
+              "value": 5.778,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0kton",
+              "time": 1,
+              "value": 5.6673,
+              "mode": "free",
+              "inSlope": -0.6298,
+              "outSlope": -0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0kuhv",
+              "time": 1.3333333333333333,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": -0.8906,
+              "outSlope": -0.8906,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0kvy7",
+              "time": 1.6666666666666667,
+              "value": 5.1327,
+              "mode": "free",
+              "inSlope": -0.6298,
+              "outSlope": -0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0kwrr",
+              "time": 2,
+              "value": 5.022,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0kxsd",
+              "time": 2.3333333333333335,
+              "value": 5.1327,
+              "mode": "free",
+              "inSlope": 0.6298,
+              "outSlope": 0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0ky86",
+              "time": 2.6666666666666665,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": 0.8906,
+              "outSlope": 0.8906,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0kzp8",
+              "time": 3,
+              "value": 5.6673,
+              "mode": "free",
+              "inSlope": 0.6298,
+              "outSlope": 0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0l07m",
+              "time": 3.3333333333333335,
+              "value": 5.778,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0l1nh",
+              "time": 3.6666666666666665,
+              "value": 5.6673,
+              "mode": "free",
+              "inSlope": -0.6298,
+              "outSlope": -0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0l2ke",
+              "time": 4,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": -0.8906,
+              "outSlope": -0.8906,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0l32o",
+              "time": 4.333333333333333,
+              "value": 5.1327,
+              "mode": "free",
+              "inSlope": -0.6298,
+              "outSlope": -0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0l41g",
+              "time": 4.666666666666667,
+              "value": 5.022,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0l5he",
+              "time": 5,
+              "value": 5.1327,
+              "mode": "free",
+              "inSlope": 0.6298,
+              "outSlope": 0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0l6tz",
+              "time": 5.333333333333333,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": 0.8906,
+              "outSlope": 0.8906,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0l743",
+              "time": 5.666666666666667,
+              "value": 5.6673,
+              "mode": "free",
+              "inSlope": 0.6298,
+              "outSlope": 0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0l8f0",
+              "time": 6,
+              "value": 5.778,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0l9i0",
+              "time": 6.333333333333333,
+              "value": 5.6673,
+              "mode": "free",
+              "inSlope": -0.6298,
+              "outSlope": -0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0laga",
+              "time": 6.666666666666667,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": -0.8906,
+              "outSlope": -0.8906,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0lby0",
+              "time": 7,
+              "value": 5.1327,
+              "mode": "free",
+              "inSlope": -0.6298,
+              "outSlope": -0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0lc3a",
+              "time": 7.333333333333333,
+              "value": 5.022,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0lde5",
+              "time": 7.666666666666667,
+              "value": 5.1327,
+              "mode": "free",
+              "inSlope": 0.6298,
+              "outSlope": 0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0lepv",
+              "time": 8,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": 0.8906,
+              "outSlope": 0.8906,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpk0lfrw",
+              "time": 0,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": 0.8906,
+              "outSlope": 0.8906,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk0lgzg",
+              "time": 0.3333333333333333,
+              "value": 5.6673,
+              "mode": "free",
+              "inSlope": 0.6298,
+              "outSlope": 0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1lhk1",
+              "time": 0.6666666666666666,
+              "value": 5.778,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1liyq",
+              "time": 1,
+              "value": 5.6673,
+              "mode": "free",
+              "inSlope": -0.6298,
+              "outSlope": -0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1lj3i",
+              "time": 1.3333333333333333,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": -0.8906,
+              "outSlope": -0.8906,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1lkpx",
+              "time": 1.6666666666666667,
+              "value": 5.1327,
+              "mode": "free",
+              "inSlope": -0.6298,
+              "outSlope": -0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1lleo",
+              "time": 2,
+              "value": 5.022,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1lml0",
+              "time": 2.3333333333333335,
+              "value": 5.1327,
+              "mode": "free",
+              "inSlope": 0.6298,
+              "outSlope": 0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1lnj8",
+              "time": 2.6666666666666665,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": 0.8906,
+              "outSlope": 0.8906,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1lo69",
+              "time": 3,
+              "value": 5.6673,
+              "mode": "free",
+              "inSlope": 0.6298,
+              "outSlope": 0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1lp4k",
+              "time": 3.3333333333333335,
+              "value": 5.778,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1lqbu",
+              "time": 3.6666666666666665,
+              "value": 5.6673,
+              "mode": "free",
+              "inSlope": -0.6298,
+              "outSlope": -0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1lrhg",
+              "time": 4,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": -0.8906,
+              "outSlope": -0.8906,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1ls69",
+              "time": 4.333333333333333,
+              "value": 5.1327,
+              "mode": "free",
+              "inSlope": -0.6298,
+              "outSlope": -0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1lt5a",
+              "time": 4.666666666666667,
+              "value": 5.022,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1lukb",
+              "time": 5,
+              "value": 5.1327,
+              "mode": "free",
+              "inSlope": 0.6298,
+              "outSlope": 0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1lvnk",
+              "time": 5.333333333333333,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": 0.8906,
+              "outSlope": 0.8906,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1lwpb",
+              "time": 5.666666666666667,
+              "value": 5.6673,
+              "mode": "free",
+              "inSlope": 0.6298,
+              "outSlope": 0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1lx4p",
+              "time": 6,
+              "value": 5.778,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1lyiq",
+              "time": 6.333333333333333,
+              "value": 5.6673,
+              "mode": "free",
+              "inSlope": -0.6298,
+              "outSlope": -0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1lzkb",
+              "time": 6.666666666666667,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": -0.8906,
+              "outSlope": -0.8906,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1m0er",
+              "time": 7,
+              "value": 5.1327,
+              "mode": "free",
+              "inSlope": -0.6298,
+              "outSlope": -0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1m14u",
+              "time": 7.333333333333333,
+              "value": 5.022,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1m2ab",
+              "time": 7.666666666666667,
+              "value": 5.1327,
+              "mode": "free",
+              "inSlope": 0.6298,
+              "outSlope": 0.6298,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1m3z3",
+              "time": 8,
+              "value": 5.4,
+              "mode": "free",
+              "inSlope": 0.8906,
+              "outSlope": 0.8906,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.14
+      }
+    },
+    {
+      "id": "03944ada-4a75-457d-9f16-5d461d7076e6",
+      "name": "Center Eye | Prism X Shimmer",
+      "assetId": "shimmer",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        4.2,
+        4.2
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.72,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "e9e23244-304d-496f-b33f-384a2fbc5e21",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpk1m4o6",
+              "time": 0,
+              "value": 4.441,
+              "mode": "free",
+              "inSlope": 0.5516,
+              "outSlope": 0.5516,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1m5si",
+              "time": 0.3333333333333333,
+              "value": 4.536,
+              "mode": "free",
+              "inSlope": -0.0116,
+              "outSlope": -0.0116,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1m6ce",
+              "time": 0.6666666666666666,
+              "value": 4.4341,
+              "mode": "free",
+              "inSlope": -0.5679,
+              "outSlope": -0.5679,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1m77",
+              "time": 1,
+              "value": 4.1951,
+              "mode": "free",
+              "inSlope": -0.7916,
+              "outSlope": -0.7916,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1m8lk",
+              "time": 1.3333333333333333,
+              "value": 3.959,
+              "mode": "free",
+              "inSlope": -0.5516,
+              "outSlope": -0.5516,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1m95s",
+              "time": 1.6666666666666667,
+              "value": 3.864,
+              "mode": "free",
+              "inSlope": 0.0116,
+              "outSlope": 0.0116,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1maok",
+              "time": 2,
+              "value": 3.9659,
+              "mode": "free",
+              "inSlope": 0.5679,
+              "outSlope": 0.5679,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1mb7k",
+              "time": 2.3333333333333335,
+              "value": 4.2049,
+              "mode": "free",
+              "inSlope": 0.7916,
+              "outSlope": 0.7916,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1mc94",
+              "time": 2.6666666666666665,
+              "value": 4.441,
+              "mode": "free",
+              "inSlope": 0.5516,
+              "outSlope": 0.5516,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1mdkj",
+              "time": 3,
+              "value": 4.536,
+              "mode": "free",
+              "inSlope": -0.0116,
+              "outSlope": -0.0116,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1mey",
+              "time": 3.3333333333333335,
+              "value": 4.4341,
+              "mode": "free",
+              "inSlope": -0.5679,
+              "outSlope": -0.5679,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1mf9h",
+              "time": 3.6666666666666665,
+              "value": 4.1951,
+              "mode": "free",
+              "inSlope": -0.7916,
+              "outSlope": -0.7916,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1mg7h",
+              "time": 4,
+              "value": 3.959,
+              "mode": "free",
+              "inSlope": -0.5516,
+              "outSlope": -0.5516,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1mh7d",
+              "time": 4.333333333333333,
+              "value": 3.864,
+              "mode": "free",
+              "inSlope": 0.0116,
+              "outSlope": 0.0116,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1milw",
+              "time": 4.666666666666667,
+              "value": 3.9659,
+              "mode": "free",
+              "inSlope": 0.5679,
+              "outSlope": 0.5679,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1mjy5",
+              "time": 5,
+              "value": 4.2049,
+              "mode": "free",
+              "inSlope": 0.7916,
+              "outSlope": 0.7916,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1mkkl",
+              "time": 5.333333333333333,
+              "value": 4.441,
+              "mode": "free",
+              "inSlope": 0.5516,
+              "outSlope": 0.5516,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1ml8r",
+              "time": 5.666666666666667,
+              "value": 4.536,
+              "mode": "free",
+              "inSlope": -0.0116,
+              "outSlope": -0.0116,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1mmco",
+              "time": 6,
+              "value": 4.4341,
+              "mode": "free",
+              "inSlope": -0.5679,
+              "outSlope": -0.5679,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1mna0",
+              "time": 6.333333333333333,
+              "value": 4.1951,
+              "mode": "free",
+              "inSlope": -0.7916,
+              "outSlope": -0.7916,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1mocg",
+              "time": 6.666666666666667,
+              "value": 3.959,
+              "mode": "free",
+              "inSlope": -0.5516,
+              "outSlope": -0.5516,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1mpt9",
+              "time": 7,
+              "value": 3.864,
+              "mode": "free",
+              "inSlope": 0.0116,
+              "outSlope": 0.0116,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1mqhq",
+              "time": 7.333333333333333,
+              "value": 3.9659,
+              "mode": "free",
+              "inSlope": 0.5679,
+              "outSlope": 0.5679,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1mrw5",
+              "time": 7.666666666666667,
+              "value": 4.2049,
+              "mode": "free",
+              "inSlope": 0.7916,
+              "outSlope": 0.7916,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1msfe",
+              "time": 8,
+              "value": 4.441,
+              "mode": "free",
+              "inSlope": 0.5516,
+              "outSlope": 0.5516,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpk1mti3",
+              "time": 0,
+              "value": 4.441,
+              "mode": "free",
+              "inSlope": 0.5516,
+              "outSlope": 0.5516,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1mukv",
+              "time": 0.3333333333333333,
+              "value": 4.536,
+              "mode": "free",
+              "inSlope": -0.0116,
+              "outSlope": -0.0116,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1mv4m",
+              "time": 0.6666666666666666,
+              "value": 4.4341,
+              "mode": "free",
+              "inSlope": -0.5679,
+              "outSlope": -0.5679,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1mwf2",
+              "time": 1,
+              "value": 4.1951,
+              "mode": "free",
+              "inSlope": -0.7916,
+              "outSlope": -0.7916,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1mx3b",
+              "time": 1.3333333333333333,
+              "value": 3.959,
+              "mode": "free",
+              "inSlope": -0.5516,
+              "outSlope": -0.5516,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1myum",
+              "time": 1.6666666666666667,
+              "value": 3.864,
+              "mode": "free",
+              "inSlope": 0.0116,
+              "outSlope": 0.0116,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1mz6f",
+              "time": 2,
+              "value": 3.9659,
+              "mode": "free",
+              "inSlope": 0.5679,
+              "outSlope": 0.5679,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1n0tl",
+              "time": 2.3333333333333335,
+              "value": 4.2049,
+              "mode": "free",
+              "inSlope": 0.7916,
+              "outSlope": 0.7916,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1n19j",
+              "time": 2.6666666666666665,
+              "value": 4.441,
+              "mode": "free",
+              "inSlope": 0.5516,
+              "outSlope": 0.5516,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1n2pq",
+              "time": 3,
+              "value": 4.536,
+              "mode": "free",
+              "inSlope": -0.0116,
+              "outSlope": -0.0116,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1n35t",
+              "time": 3.3333333333333335,
+              "value": 4.4341,
+              "mode": "free",
+              "inSlope": -0.5679,
+              "outSlope": -0.5679,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1n422",
+              "time": 3.6666666666666665,
+              "value": 4.1951,
+              "mode": "free",
+              "inSlope": -0.7916,
+              "outSlope": -0.7916,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1n58o",
+              "time": 4,
+              "value": 3.959,
+              "mode": "free",
+              "inSlope": -0.5516,
+              "outSlope": -0.5516,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1n65c",
+              "time": 4.333333333333333,
+              "value": 3.864,
+              "mode": "free",
+              "inSlope": 0.0116,
+              "outSlope": 0.0116,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1n7u5",
+              "time": 4.666666666666667,
+              "value": 3.9659,
+              "mode": "free",
+              "inSlope": 0.5679,
+              "outSlope": 0.5679,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1n8cw",
+              "time": 5,
+              "value": 4.2049,
+              "mode": "free",
+              "inSlope": 0.7916,
+              "outSlope": 0.7916,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1n91r",
+              "time": 5.333333333333333,
+              "value": 4.441,
+              "mode": "free",
+              "inSlope": 0.5516,
+              "outSlope": 0.5516,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1naht",
+              "time": 5.666666666666667,
+              "value": 4.536,
+              "mode": "free",
+              "inSlope": -0.0116,
+              "outSlope": -0.0116,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1nb3b",
+              "time": 6,
+              "value": 4.4341,
+              "mode": "free",
+              "inSlope": -0.5679,
+              "outSlope": -0.5679,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1ncip",
+              "time": 6.333333333333333,
+              "value": 4.1951,
+              "mode": "free",
+              "inSlope": -0.7916,
+              "outSlope": -0.7916,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1ndbg",
+              "time": 6.666666666666667,
+              "value": 3.959,
+              "mode": "free",
+              "inSlope": -0.5516,
+              "outSlope": -0.5516,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1ne7x",
+              "time": 7,
+              "value": 3.864,
+              "mode": "free",
+              "inSlope": 0.0116,
+              "outSlope": 0.0116,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1nf2b",
+              "time": 7.333333333333333,
+              "value": 3.9659,
+              "mode": "free",
+              "inSlope": 0.5679,
+              "outSlope": 0.5679,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1ngzo",
+              "time": 7.666666666666667,
+              "value": 4.2049,
+              "mode": "free",
+              "inSlope": 0.7916,
+              "outSlope": 0.7916,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1nhhy",
+              "time": 8,
+              "value": 4.441,
+              "mode": "free",
+              "inSlope": 0.5516,
+              "outSlope": 0.5516,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpk1ni76",
+              "time": 0,
+              "value": 0,
+              "mode": "free",
+              "inSlope": 9.4248,
+              "outSlope": 9.4248,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1nj56",
+              "time": 1,
+              "value": 8.4853,
+              "mode": "free",
+              "inSlope": 6.6643,
+              "outSlope": 6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1nkid",
+              "time": 2,
+              "value": 12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1nl3a",
+              "time": 3,
+              "value": 8.4853,
+              "mode": "free",
+              "inSlope": -6.6643,
+              "outSlope": -6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1nmna",
+              "time": 4,
+              "value": 0,
+              "mode": "free",
+              "inSlope": -9.4248,
+              "outSlope": -9.4248,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1nnp6",
+              "time": 5,
+              "value": -8.4853,
+              "mode": "free",
+              "inSlope": -6.6643,
+              "outSlope": -6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1no9i",
+              "time": 6,
+              "value": -12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1np3e",
+              "time": 7,
+              "value": -8.4853,
+              "mode": "free",
+              "inSlope": 6.6643,
+              "outSlope": 6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1nq87",
+              "time": 8,
+              "value": 0,
+              "mode": "free",
+              "inSlope": 9.4248,
+              "outSlope": 9.4248,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.18
+      }
+    },
+    {
+      "id": "2acc57b0-592c-4218-a1c1-969526dfbe41",
+      "name": "Left Eye",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        -4.5,
+        -0.3,
+        0.3
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "0d49c2d0-95dc-44a6-8669-318b8c6181e5",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "position.y",
+          "keys": [
+            {
+              "id": "mwxkkpk2rb2m",
+              "time": 0,
+              "value": -0.12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2rcow",
+              "time": 0.5,
+              "value": -0.1727,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2rdti",
+              "time": 1,
+              "value": -0.3,
+              "mode": "free",
+              "inSlope": -0.2827,
+              "outSlope": -0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2reim",
+              "time": 1.5,
+              "value": -0.4273,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2rf6i",
+              "time": 2,
+              "value": -0.48,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2rg82",
+              "time": 2.5,
+              "value": -0.4273,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2rh36",
+              "time": 3,
+              "value": -0.3,
+              "mode": "free",
+              "inSlope": 0.2827,
+              "outSlope": 0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2rivr",
+              "time": 3.5,
+              "value": -0.1727,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2rj16",
+              "time": 4,
+              "value": -0.12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2rkch",
+              "time": 4.5,
+              "value": -0.1727,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2rlxd",
+              "time": 5,
+              "value": -0.3,
+              "mode": "free",
+              "inSlope": -0.2827,
+              "outSlope": -0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2rm7q",
+              "time": 5.5,
+              "value": -0.4273,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2rns",
+              "time": 6,
+              "value": -0.48,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2rokh",
+              "time": 6.5,
+              "value": -0.4273,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2rpou",
+              "time": 7,
+              "value": -0.3,
+              "mode": "free",
+              "inSlope": 0.2827,
+              "outSlope": 0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2rq7n",
+              "time": 7.5,
+              "value": -0.1727,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2rrg6",
+              "time": 8,
+              "value": -0.12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "9b65dbca-b0d3-4cbf-a41b-bf53220e7f51",
+      "name": "Left Eye | Celestial Eye Ring",
+      "assetId": "crescent",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.6799999999999997,
+        3.6799999999999997
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 89.5353906273091,
+      "color": "#ffffff",
+      "opacity": 0.86,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "2acc57b0-592c-4218-a1c1-969526dfbe41",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpk1o86v",
+              "time": 0,
+              "value": 89.5353906273091,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1o9lf",
+              "time": 8,
+              "value": 449.5353906273091,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.08
+      }
+    },
+    {
+      "id": "f7d7b4b1-dfba-4afc-a6ff-0a27e73094f0",
+      "name": "Left Eye | Celestial Star Cross",
+      "assetId": "cross",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        4.32,
+        4.32
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.96,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "2acc57b0-592c-4218-a1c1-969526dfbe41",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpk1oauk",
+              "time": 0,
+              "value": 4.6224,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1ob8o",
+              "time": 0.3333333333333333,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1octm",
+              "time": 0.6666666666666666,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": -0.7125,
+              "outSlope": -0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1odi6",
+              "time": 1,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1oeux",
+              "time": 1.3333333333333333,
+              "value": 4.0176,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1ofxq",
+              "time": 1.6666666666666667,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1ogm4",
+              "time": 2,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": 0.7125,
+              "outSlope": 0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1oh2r",
+              "time": 2.3333333333333335,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1oi1d",
+              "time": 2.6666666666666665,
+              "value": 4.6224,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1ojd",
+              "time": 3,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1okwh",
+              "time": 3.3333333333333335,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": -0.7125,
+              "outSlope": -0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1olcm",
+              "time": 3.6666666666666665,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1ombc",
+              "time": 4,
+              "value": 4.0176,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1on1y",
+              "time": 4.333333333333333,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1oont",
+              "time": 4.666666666666667,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": 0.7125,
+              "outSlope": 0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1opnr",
+              "time": 5,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1oqks",
+              "time": 5.333333333333333,
+              "value": 4.6224,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1or1y",
+              "time": 5.666666666666667,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1os9w",
+              "time": 6,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": -0.7125,
+              "outSlope": -0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1otx",
+              "time": 6.333333333333333,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1ou4o",
+              "time": 6.666666666666667,
+              "value": 4.0176,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1ovta",
+              "time": 7,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1owv9",
+              "time": 7.333333333333333,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": 0.7125,
+              "outSlope": 0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk1oxf4",
+              "time": 7.666666666666667,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2oymq",
+              "time": 8,
+              "value": 4.6224,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpk2oz7u",
+              "time": 0,
+              "value": 4.6224,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2p09",
+              "time": 0.3333333333333333,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2p1tk",
+              "time": 0.6666666666666666,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": -0.7125,
+              "outSlope": -0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2p21h",
+              "time": 1,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2p3sd",
+              "time": 1.3333333333333333,
+              "value": 4.0176,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2p41p",
+              "time": 1.6666666666666667,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2p5et",
+              "time": 2,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": 0.7125,
+              "outSlope": 0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2p6y6",
+              "time": 2.3333333333333335,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2p7ax",
+              "time": 2.6666666666666665,
+              "value": 4.6224,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2p8sv",
+              "time": 3,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2p96j",
+              "time": 3.3333333333333335,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": -0.7125,
+              "outSlope": -0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2pam9",
+              "time": 3.6666666666666665,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2pbe0",
+              "time": 4,
+              "value": 4.0176,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2pc6t",
+              "time": 4.333333333333333,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2pdrp",
+              "time": 4.666666666666667,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": 0.7125,
+              "outSlope": 0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2petw",
+              "time": 5,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2pfgc",
+              "time": 5.333333333333333,
+              "value": 4.6224,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2pgb8",
+              "time": 5.666666666666667,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2phxp",
+              "time": 6,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": -0.7125,
+              "outSlope": -0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2pizr",
+              "time": 6.333333333333333,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2pjgk",
+              "time": 6.666666666666667,
+              "value": 4.0176,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2pkmz",
+              "time": 7,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2pl88",
+              "time": 7.333333333333333,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": 0.7125,
+              "outSlope": 0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2pmn9",
+              "time": 7.666666666666667,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2pnt0",
+              "time": 8,
+              "value": 4.6224,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.14
+      }
+    },
+    {
+      "id": "23b916bf-2adc-4a58-b7ef-fb2fd6dbe6c2",
+      "name": "Left Eye | Prism X Shimmer",
+      "assetId": "shimmer",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.3600000000000003,
+        3.3600000000000003
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.72,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "2acc57b0-592c-4218-a1c1-969526dfbe41",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpk2pora",
+              "time": 0,
+              "value": 3.5473,
+              "mode": "free",
+              "inSlope": -0.4543,
+              "outSlope": -0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2ppvu",
+              "time": 0.3333333333333333,
+              "value": 3.3561,
+              "mode": "free",
+              "inSlope": -0.6333,
+              "outSlope": -0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2pq52",
+              "time": 0.6666666666666666,
+              "value": 3.1672,
+              "mode": "free",
+              "inSlope": -0.4413,
+              "outSlope": -0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2prvu",
+              "time": 1,
+              "value": 3.0912,
+              "mode": "free",
+              "inSlope": 0.0092,
+              "outSlope": 0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2pse7",
+              "time": 1.3333333333333333,
+              "value": 3.1727,
+              "mode": "free",
+              "inSlope": 0.4543,
+              "outSlope": 0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2ptqe",
+              "time": 1.6666666666666667,
+              "value": 3.3639,
+              "mode": "free",
+              "inSlope": 0.6333,
+              "outSlope": 0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2pux7",
+              "time": 2,
+              "value": 3.5528,
+              "mode": "free",
+              "inSlope": 0.4413,
+              "outSlope": 0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2pv40",
+              "time": 2.3333333333333335,
+              "value": 3.6288,
+              "mode": "free",
+              "inSlope": -0.0092,
+              "outSlope": -0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2pwpy",
+              "time": 2.6666666666666665,
+              "value": 3.5473,
+              "mode": "free",
+              "inSlope": -0.4543,
+              "outSlope": -0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2pxwu",
+              "time": 3,
+              "value": 3.3561,
+              "mode": "free",
+              "inSlope": -0.6333,
+              "outSlope": -0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2pymm",
+              "time": 3.3333333333333335,
+              "value": 3.1672,
+              "mode": "free",
+              "inSlope": -0.4413,
+              "outSlope": -0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2pz58",
+              "time": 3.6666666666666665,
+              "value": 3.0912,
+              "mode": "free",
+              "inSlope": 0.0092,
+              "outSlope": 0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2q07f",
+              "time": 4,
+              "value": 3.1727,
+              "mode": "free",
+              "inSlope": 0.4543,
+              "outSlope": 0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2q1vf",
+              "time": 4.333333333333333,
+              "value": 3.3639,
+              "mode": "free",
+              "inSlope": 0.6333,
+              "outSlope": 0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2q2wf",
+              "time": 4.666666666666667,
+              "value": 3.5528,
+              "mode": "free",
+              "inSlope": 0.4413,
+              "outSlope": 0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2q3uw",
+              "time": 5,
+              "value": 3.6288,
+              "mode": "free",
+              "inSlope": -0.0092,
+              "outSlope": -0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2q4j2",
+              "time": 5.333333333333333,
+              "value": 3.5473,
+              "mode": "free",
+              "inSlope": -0.4543,
+              "outSlope": -0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2q570",
+              "time": 5.666666666666667,
+              "value": 3.3561,
+              "mode": "free",
+              "inSlope": -0.6333,
+              "outSlope": -0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2q6bl",
+              "time": 6,
+              "value": 3.1672,
+              "mode": "free",
+              "inSlope": -0.4413,
+              "outSlope": -0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2q718",
+              "time": 6.333333333333333,
+              "value": 3.0912,
+              "mode": "free",
+              "inSlope": 0.0092,
+              "outSlope": 0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2q8sh",
+              "time": 6.666666666666667,
+              "value": 3.1727,
+              "mode": "free",
+              "inSlope": 0.4543,
+              "outSlope": 0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2q9x2",
+              "time": 7,
+              "value": 3.3639,
+              "mode": "free",
+              "inSlope": 0.6333,
+              "outSlope": 0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qagl",
+              "time": 7.333333333333333,
+              "value": 3.5528,
+              "mode": "free",
+              "inSlope": 0.4413,
+              "outSlope": 0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qbjj",
+              "time": 7.666666666666667,
+              "value": 3.6288,
+              "mode": "free",
+              "inSlope": -0.0092,
+              "outSlope": -0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qcxc",
+              "time": 8,
+              "value": 3.5473,
+              "mode": "free",
+              "inSlope": -0.4543,
+              "outSlope": -0.4543,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpk2qdy8",
+              "time": 0,
+              "value": 3.5473,
+              "mode": "free",
+              "inSlope": -0.4543,
+              "outSlope": -0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qeu4",
+              "time": 0.3333333333333333,
+              "value": 3.3561,
+              "mode": "free",
+              "inSlope": -0.6333,
+              "outSlope": -0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qfls",
+              "time": 0.6666666666666666,
+              "value": 3.1672,
+              "mode": "free",
+              "inSlope": -0.4413,
+              "outSlope": -0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qgq7",
+              "time": 1,
+              "value": 3.0912,
+              "mode": "free",
+              "inSlope": 0.0092,
+              "outSlope": 0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qhsk",
+              "time": 1.3333333333333333,
+              "value": 3.1727,
+              "mode": "free",
+              "inSlope": 0.4543,
+              "outSlope": 0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qiks",
+              "time": 1.6666666666666667,
+              "value": 3.3639,
+              "mode": "free",
+              "inSlope": 0.6333,
+              "outSlope": 0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qjvo",
+              "time": 2,
+              "value": 3.5528,
+              "mode": "free",
+              "inSlope": 0.4413,
+              "outSlope": 0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qk6v",
+              "time": 2.3333333333333335,
+              "value": 3.6288,
+              "mode": "free",
+              "inSlope": -0.0092,
+              "outSlope": -0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qlej",
+              "time": 2.6666666666666665,
+              "value": 3.5473,
+              "mode": "free",
+              "inSlope": -0.4543,
+              "outSlope": -0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qmuv",
+              "time": 3,
+              "value": 3.3561,
+              "mode": "free",
+              "inSlope": -0.6333,
+              "outSlope": -0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qnip",
+              "time": 3.3333333333333335,
+              "value": 3.1672,
+              "mode": "free",
+              "inSlope": -0.4413,
+              "outSlope": -0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qo41",
+              "time": 3.6666666666666665,
+              "value": 3.0912,
+              "mode": "free",
+              "inSlope": 0.0092,
+              "outSlope": 0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qpku",
+              "time": 4,
+              "value": 3.1727,
+              "mode": "free",
+              "inSlope": 0.4543,
+              "outSlope": 0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qq7c",
+              "time": 4.333333333333333,
+              "value": 3.3639,
+              "mode": "free",
+              "inSlope": 0.6333,
+              "outSlope": 0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qrwk",
+              "time": 4.666666666666667,
+              "value": 3.5528,
+              "mode": "free",
+              "inSlope": 0.4413,
+              "outSlope": 0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qsil",
+              "time": 5,
+              "value": 3.6288,
+              "mode": "free",
+              "inSlope": -0.0092,
+              "outSlope": -0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qtwc",
+              "time": 5.333333333333333,
+              "value": 3.5473,
+              "mode": "free",
+              "inSlope": -0.4543,
+              "outSlope": -0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qu20",
+              "time": 5.666666666666667,
+              "value": 3.3561,
+              "mode": "free",
+              "inSlope": -0.6333,
+              "outSlope": -0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qvhv",
+              "time": 6,
+              "value": 3.1672,
+              "mode": "free",
+              "inSlope": -0.4413,
+              "outSlope": -0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qw8h",
+              "time": 6.333333333333333,
+              "value": 3.0912,
+              "mode": "free",
+              "inSlope": 0.0092,
+              "outSlope": 0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qxdf",
+              "time": 6.666666666666667,
+              "value": 3.1727,
+              "mode": "free",
+              "inSlope": 0.4543,
+              "outSlope": 0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qy3d",
+              "time": 7,
+              "value": 3.3639,
+              "mode": "free",
+              "inSlope": 0.6333,
+              "outSlope": 0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2qzf5",
+              "time": 7.333333333333333,
+              "value": 3.5528,
+              "mode": "free",
+              "inSlope": 0.4413,
+              "outSlope": 0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2r05n",
+              "time": 7.666666666666667,
+              "value": 3.6288,
+              "mode": "free",
+              "inSlope": -0.0092,
+              "outSlope": -0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2r11w",
+              "time": 8,
+              "value": 3.5473,
+              "mode": "free",
+              "inSlope": -0.4543,
+              "outSlope": -0.4543,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpk2r23a",
+              "time": 0,
+              "value": 12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2r3v9",
+              "time": 1,
+              "value": 8.4853,
+              "mode": "free",
+              "inSlope": -6.6643,
+              "outSlope": -6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2r4fz",
+              "time": 2,
+              "value": 0,
+              "mode": "free",
+              "inSlope": -9.4248,
+              "outSlope": -9.4248,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2r5og",
+              "time": 3,
+              "value": -8.4853,
+              "mode": "free",
+              "inSlope": -6.6643,
+              "outSlope": -6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2r68m",
+              "time": 4,
+              "value": -12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2r7xy",
+              "time": 5,
+              "value": -8.4853,
+              "mode": "free",
+              "inSlope": 6.6643,
+              "outSlope": 6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2r8f0",
+              "time": 6,
+              "value": 0,
+              "mode": "free",
+              "inSlope": 9.4248,
+              "outSlope": 9.4248,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2r934",
+              "time": 7,
+              "value": 8.4853,
+              "mode": "free",
+              "inSlope": 6.6643,
+              "outSlope": 6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2ra48",
+              "time": 8,
+              "value": 12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.18
+      }
+    },
+    {
+      "id": "c0181f25-6cb3-4ad8-8ab0-c309450119d8",
+      "name": "Right Eye",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        4.5,
+        -0.3,
+        0.3
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "0d49c2d0-95dc-44a6-8669-318b8c6181e5",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "position.y",
+          "keys": [
+            {
+              "id": "mwxkkpk3uvk3",
+              "time": 0,
+              "value": -0.3,
+              "mode": "free",
+              "inSlope": -0.2827,
+              "outSlope": -0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3uwbq",
+              "time": 0.5,
+              "value": -0.4273,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3uxpn",
+              "time": 1,
+              "value": -0.48,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3uyp1",
+              "time": 1.5,
+              "value": -0.4273,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3uzo9",
+              "time": 2,
+              "value": -0.3,
+              "mode": "free",
+              "inSlope": 0.2827,
+              "outSlope": 0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3v01z",
+              "time": 2.5,
+              "value": -0.1727,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3v1di",
+              "time": 3,
+              "value": -0.12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3v2p7",
+              "time": 3.5,
+              "value": -0.1727,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3v3cm",
+              "time": 4,
+              "value": -0.3,
+              "mode": "free",
+              "inSlope": -0.2827,
+              "outSlope": -0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3v4kx",
+              "time": 4.5,
+              "value": -0.4273,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3v5om",
+              "time": 5,
+              "value": -0.48,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3v62j",
+              "time": 5.5,
+              "value": -0.4273,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3v737",
+              "time": 6,
+              "value": -0.3,
+              "mode": "free",
+              "inSlope": 0.2827,
+              "outSlope": 0.2827,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3v8x5",
+              "time": 6.5,
+              "value": -0.1727,
+              "mode": "free",
+              "inSlope": 0.1999,
+              "outSlope": 0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3v963",
+              "time": 7,
+              "value": -0.12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3vash",
+              "time": 7.5,
+              "value": -0.1727,
+              "mode": "free",
+              "inSlope": -0.1999,
+              "outSlope": -0.1999,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3vblm",
+              "time": 8,
+              "value": -0.3,
+              "mode": "free",
+              "inSlope": -0.2827,
+              "outSlope": -0.2827,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "43216e70-e808-47e2-8a25-67d6aa4fff9b",
+      "name": "Right Eye | Celestial Eye Ring",
+      "assetId": "crescent",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.6799999999999997,
+        3.6799999999999997
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 179.0707812546182,
+      "color": "#ffffff",
+      "opacity": 0.86,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "c0181f25-6cb3-4ad8-8ab0-c309450119d8",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpk2rstc",
+              "time": 0,
+              "value": 179.0707812546182,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk2rtt",
+              "time": 8,
+              "value": -180.9292187453818,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.08
+      }
+    },
+    {
+      "id": "9866a38d-8813-4630-934d-9b12eeaf0cd6",
+      "name": "Right Eye | Celestial Star Cross",
+      "assetId": "cross",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        4.32,
+        4.32
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.96,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "c0181f25-6cb3-4ad8-8ab0-c309450119d8",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpk3rum2",
+              "time": 0,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": -0.7125,
+              "outSlope": -0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3rvcs",
+              "time": 0.3333333333333333,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3rwbx",
+              "time": 0.6666666666666666,
+              "value": 4.0176,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3rxc1",
+              "time": 1,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3ryuy",
+              "time": 1.3333333333333333,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": 0.7125,
+              "outSlope": 0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3rzdi",
+              "time": 1.6666666666666667,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3s0gb",
+              "time": 2,
+              "value": 4.6224,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3s1ki",
+              "time": 2.3333333333333335,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3s2vb",
+              "time": 2.6666666666666665,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": -0.7125,
+              "outSlope": -0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3s3u3",
+              "time": 3,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3s4e1",
+              "time": 3.3333333333333335,
+              "value": 4.0176,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3s5w1",
+              "time": 3.6666666666666665,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3s6fb",
+              "time": 4,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": 0.7125,
+              "outSlope": 0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3s7cm",
+              "time": 4.333333333333333,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3s8pn",
+              "time": 4.666666666666667,
+              "value": 4.6224,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3s9yc",
+              "time": 5,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3sa10",
+              "time": 5.333333333333333,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": -0.7125,
+              "outSlope": -0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3sbtq",
+              "time": 5.666666666666667,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3scvs",
+              "time": 6,
+              "value": 4.0176,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3sd1b",
+              "time": 6.333333333333333,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3seua",
+              "time": 6.666666666666667,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": 0.7125,
+              "outSlope": 0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3sfsg",
+              "time": 7,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3sgfy",
+              "time": 7.333333333333333,
+              "value": 4.6224,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3shga",
+              "time": 7.666666666666667,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3sizz",
+              "time": 8,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": -0.7125,
+              "outSlope": -0.7125,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpk3sjwp",
+              "time": 0,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": -0.7125,
+              "outSlope": -0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3skpg",
+              "time": 0.3333333333333333,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3sl3b",
+              "time": 0.6666666666666666,
+              "value": 4.0176,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3smst",
+              "time": 1,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3snz4",
+              "time": 1.3333333333333333,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": 0.7125,
+              "outSlope": 0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3solm",
+              "time": 1.6666666666666667,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3spfs",
+              "time": 2,
+              "value": 4.6224,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3sqq3",
+              "time": 2.3333333333333335,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3srzl",
+              "time": 2.6666666666666665,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": -0.7125,
+              "outSlope": -0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3ssom",
+              "time": 3,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3str3",
+              "time": 3.3333333333333335,
+              "value": 4.0176,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3sub6",
+              "time": 3.6666666666666665,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3svw9",
+              "time": 4,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": 0.7125,
+              "outSlope": 0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3swnh",
+              "time": 4.333333333333333,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3sxif",
+              "time": 4.666666666666667,
+              "value": 4.6224,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3sylv",
+              "time": 5,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3szx",
+              "time": 5.333333333333333,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": -0.7125,
+              "outSlope": -0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3t01v",
+              "time": 5.666666666666667,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3t1vb",
+              "time": 6,
+              "value": 4.0176,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3t2dq",
+              "time": 6.333333333333333,
+              "value": 4.1062,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3t3g2",
+              "time": 6.666666666666667,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": 0.7125,
+              "outSlope": 0.7125,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3t4ap",
+              "time": 7,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": 0.5038,
+              "outSlope": 0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3t5w3",
+              "time": 7.333333333333333,
+              "value": 4.6224,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3t6n2",
+              "time": 7.666666666666667,
+              "value": 4.5338,
+              "mode": "free",
+              "inSlope": -0.5038,
+              "outSlope": -0.5038,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3t79s",
+              "time": 8,
+              "value": 4.32,
+              "mode": "free",
+              "inSlope": -0.7125,
+              "outSlope": -0.7125,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.14
+      }
+    },
+    {
+      "id": "817997f2-ae26-4abe-8f19-c93c64aad09e",
+      "name": "Right Eye | Prism X Shimmer",
+      "assetId": "shimmer",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.3600000000000003,
+        3.3600000000000003
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.72,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "c0181f25-6cb3-4ad8-8ab0-c309450119d8",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "size.w",
+          "keys": [
+            {
+              "id": "mwxkkpk3t8aw",
+              "time": 0,
+              "value": 3.1672,
+              "mode": "free",
+              "inSlope": -0.4413,
+              "outSlope": -0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3t9m4",
+              "time": 0.3333333333333333,
+              "value": 3.0912,
+              "mode": "free",
+              "inSlope": 0.0092,
+              "outSlope": 0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3taag",
+              "time": 0.6666666666666666,
+              "value": 3.1727,
+              "mode": "free",
+              "inSlope": 0.4543,
+              "outSlope": 0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3tbn0",
+              "time": 1,
+              "value": 3.3639,
+              "mode": "free",
+              "inSlope": 0.6333,
+              "outSlope": 0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3tcf0",
+              "time": 1.3333333333333333,
+              "value": 3.5528,
+              "mode": "free",
+              "inSlope": 0.4413,
+              "outSlope": 0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3tdrj",
+              "time": 1.6666666666666667,
+              "value": 3.6288,
+              "mode": "free",
+              "inSlope": -0.0092,
+              "outSlope": -0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3te44",
+              "time": 2,
+              "value": 3.5473,
+              "mode": "free",
+              "inSlope": -0.4543,
+              "outSlope": -0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3tffc",
+              "time": 2.3333333333333335,
+              "value": 3.3561,
+              "mode": "free",
+              "inSlope": -0.6333,
+              "outSlope": -0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3tghd",
+              "time": 2.6666666666666665,
+              "value": 3.1672,
+              "mode": "free",
+              "inSlope": -0.4413,
+              "outSlope": -0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3thqc",
+              "time": 3,
+              "value": 3.0912,
+              "mode": "free",
+              "inSlope": 0.0092,
+              "outSlope": 0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3ti7o",
+              "time": 3.3333333333333335,
+              "value": 3.1727,
+              "mode": "free",
+              "inSlope": 0.4543,
+              "outSlope": 0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3tj2z",
+              "time": 3.6666666666666665,
+              "value": 3.3639,
+              "mode": "free",
+              "inSlope": 0.6333,
+              "outSlope": 0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3tknw",
+              "time": 4,
+              "value": 3.5528,
+              "mode": "free",
+              "inSlope": 0.4413,
+              "outSlope": 0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3tlbk",
+              "time": 4.333333333333333,
+              "value": 3.6288,
+              "mode": "free",
+              "inSlope": -0.0092,
+              "outSlope": -0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3tmvb",
+              "time": 4.666666666666667,
+              "value": 3.5473,
+              "mode": "free",
+              "inSlope": -0.4543,
+              "outSlope": -0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3tns5",
+              "time": 5,
+              "value": 3.3561,
+              "mode": "free",
+              "inSlope": -0.6333,
+              "outSlope": -0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3ton9",
+              "time": 5.333333333333333,
+              "value": 3.1672,
+              "mode": "free",
+              "inSlope": -0.4413,
+              "outSlope": -0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3tpby",
+              "time": 5.666666666666667,
+              "value": 3.0912,
+              "mode": "free",
+              "inSlope": 0.0092,
+              "outSlope": 0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3tqv7",
+              "time": 6,
+              "value": 3.1727,
+              "mode": "free",
+              "inSlope": 0.4543,
+              "outSlope": 0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3trwv",
+              "time": 6.333333333333333,
+              "value": 3.3639,
+              "mode": "free",
+              "inSlope": 0.6333,
+              "outSlope": 0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3ts7i",
+              "time": 6.666666666666667,
+              "value": 3.5528,
+              "mode": "free",
+              "inSlope": 0.4413,
+              "outSlope": 0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3ttx8",
+              "time": 7,
+              "value": 3.6288,
+              "mode": "free",
+              "inSlope": -0.0092,
+              "outSlope": -0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3tuli",
+              "time": 7.333333333333333,
+              "value": 3.5473,
+              "mode": "free",
+              "inSlope": -0.4543,
+              "outSlope": -0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3tvt9",
+              "time": 7.666666666666667,
+              "value": 3.3561,
+              "mode": "free",
+              "inSlope": -0.6333,
+              "outSlope": -0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3twr3",
+              "time": 8,
+              "value": 3.1672,
+              "mode": "free",
+              "inSlope": -0.4413,
+              "outSlope": -0.4413,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "size.h",
+          "keys": [
+            {
+              "id": "mwxkkpk3txbc",
+              "time": 0,
+              "value": 3.1672,
+              "mode": "free",
+              "inSlope": -0.4413,
+              "outSlope": -0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3tyt4",
+              "time": 0.3333333333333333,
+              "value": 3.0912,
+              "mode": "free",
+              "inSlope": 0.0092,
+              "outSlope": 0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3tzs3",
+              "time": 0.6666666666666666,
+              "value": 3.1727,
+              "mode": "free",
+              "inSlope": 0.4543,
+              "outSlope": 0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3u07x",
+              "time": 1,
+              "value": 3.3639,
+              "mode": "free",
+              "inSlope": 0.6333,
+              "outSlope": 0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3u1vh",
+              "time": 1.3333333333333333,
+              "value": 3.5528,
+              "mode": "free",
+              "inSlope": 0.4413,
+              "outSlope": 0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3u2kw",
+              "time": 1.6666666666666667,
+              "value": 3.6288,
+              "mode": "free",
+              "inSlope": -0.0092,
+              "outSlope": -0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3u3o8",
+              "time": 2,
+              "value": 3.5473,
+              "mode": "free",
+              "inSlope": -0.4543,
+              "outSlope": -0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3u4kc",
+              "time": 2.3333333333333335,
+              "value": 3.3561,
+              "mode": "free",
+              "inSlope": -0.6333,
+              "outSlope": -0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3u513",
+              "time": 2.6666666666666665,
+              "value": 3.1672,
+              "mode": "free",
+              "inSlope": -0.4413,
+              "outSlope": -0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3u6ip",
+              "time": 3,
+              "value": 3.0912,
+              "mode": "free",
+              "inSlope": 0.0092,
+              "outSlope": 0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3u720",
+              "time": 3.3333333333333335,
+              "value": 3.1727,
+              "mode": "free",
+              "inSlope": 0.4543,
+              "outSlope": 0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3u810",
+              "time": 3.6666666666666665,
+              "value": 3.3639,
+              "mode": "free",
+              "inSlope": 0.6333,
+              "outSlope": 0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3u94q",
+              "time": 4,
+              "value": 3.5528,
+              "mode": "free",
+              "inSlope": 0.4413,
+              "outSlope": 0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3uacs",
+              "time": 4.333333333333333,
+              "value": 3.6288,
+              "mode": "free",
+              "inSlope": -0.0092,
+              "outSlope": -0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3ub7r",
+              "time": 4.666666666666667,
+              "value": 3.5473,
+              "mode": "free",
+              "inSlope": -0.4543,
+              "outSlope": -0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3uc5x",
+              "time": 5,
+              "value": 3.3561,
+              "mode": "free",
+              "inSlope": -0.6333,
+              "outSlope": -0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3udqi",
+              "time": 5.333333333333333,
+              "value": 3.1672,
+              "mode": "free",
+              "inSlope": -0.4413,
+              "outSlope": -0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3ueg4",
+              "time": 5.666666666666667,
+              "value": 3.0912,
+              "mode": "free",
+              "inSlope": 0.0092,
+              "outSlope": 0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3uffd",
+              "time": 6,
+              "value": 3.1727,
+              "mode": "free",
+              "inSlope": 0.4543,
+              "outSlope": 0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3ugc1",
+              "time": 6.333333333333333,
+              "value": 3.3639,
+              "mode": "free",
+              "inSlope": 0.6333,
+              "outSlope": 0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3uhmh",
+              "time": 6.666666666666667,
+              "value": 3.5528,
+              "mode": "free",
+              "inSlope": 0.4413,
+              "outSlope": 0.4413,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3ui5",
+              "time": 7,
+              "value": 3.6288,
+              "mode": "free",
+              "inSlope": -0.0092,
+              "outSlope": -0.0092,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3uje9",
+              "time": 7.333333333333333,
+              "value": 3.5473,
+              "mode": "free",
+              "inSlope": -0.4543,
+              "outSlope": -0.4543,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3ukll",
+              "time": 7.666666666666667,
+              "value": 3.3561,
+              "mode": "free",
+              "inSlope": -0.6333,
+              "outSlope": -0.6333,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3ul3p",
+              "time": 8,
+              "value": 3.1672,
+              "mode": "free",
+              "inSlope": -0.4413,
+              "outSlope": -0.4413,
+              "broken": false
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpk3um9r",
+              "time": 0,
+              "value": 0,
+              "mode": "free",
+              "inSlope": -9.4248,
+              "outSlope": -9.4248,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3unk",
+              "time": 1,
+              "value": -8.4853,
+              "mode": "free",
+              "inSlope": -6.6643,
+              "outSlope": -6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3uogp",
+              "time": 2,
+              "value": -12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3up7j",
+              "time": 3,
+              "value": -8.4853,
+              "mode": "free",
+              "inSlope": 6.6643,
+              "outSlope": 6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3uqsy",
+              "time": 4,
+              "value": 0,
+              "mode": "free",
+              "inSlope": 9.4248,
+              "outSlope": 9.4248,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3uruq",
+              "time": 5,
+              "value": 8.4853,
+              "mode": "free",
+              "inSlope": 6.6643,
+              "outSlope": 6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3usmn",
+              "time": 6,
+              "value": 12,
+              "mode": "free",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3utz1",
+              "time": 7,
+              "value": 8.4853,
+              "mode": "free",
+              "inSlope": -6.6643,
+              "outSlope": -6.6643,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3uuyi",
+              "time": 8,
+              "value": 0,
+              "mode": "free",
+              "inSlope": -9.4248,
+              "outSlope": -9.4248,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.18
+      }
+    },
+    {
+      "id": "4dfd0727-1844-4788-96da-2eddebaa470f",
+      "name": "Void Temporal Body Shroud",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3,
+        0
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "character",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "8d092d4f-9682-42d7-9075-e3cbd54040de",
+      "name": "Core | Temporal Eclipse Rays",
+      "assetId": "rays",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        8.6,
+        8.6
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.56,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "4dfd0727-1844-4788-96da-2eddebaa470f",
+      "follow": "world",
+      "tracks": [
+        {
+          "property": "rotation",
+          "keys": [
+            {
+              "id": "mwxkkpk3vcjr",
+              "time": 0,
+              "value": 0,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            },
+            {
+              "id": "mwxkkpk3vd1l",
+              "time": 8,
+              "value": 360,
+              "mode": "linear",
+              "inSlope": 0,
+              "outSlope": 0,
+              "broken": false
+            }
+          ]
+        }
+      ],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0.04
+      }
+    },
+    {
+      "id": "8ae92695-0112-4754-b130-cb66f109c733",
+      "name": "Shroud | Volumetric Cloud A",
+      "assetId": "mA",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.9,
+        3.9
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.56,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "4dfd0727-1844-4788-96da-2eddebaa470f",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 2.3,
+        "lifetime": 1.95,
+        "speed": 0.85,
+        "spread": 130,
+        "radius": 1.46,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": 18,
+        "sizeEnd": 1.48,
+        "seed": 1301,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "0a1ded43-735c-4fb9-9bab-58b1692df657",
+      "name": "Shroud | Volumetric Cloud B",
+      "assetId": "mB",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.75,
+        3.75
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.5,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "4dfd0727-1844-4788-96da-2eddebaa470f",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 2.116,
+        "lifetime": 2.0475,
+        "speed": 0.85,
+        "spread": 135,
+        "radius": 1.5768,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": -16,
+        "sizeEnd": 1.5392000000000001,
+        "seed": 1318,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "9d24803f-eae2-4d78-9772-2d779345268a",
+      "name": "Shroud | Prism Distortion Veil",
+      "assetId": "prism",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        3.7,
+        3.7
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.42,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "4dfd0727-1844-4788-96da-2eddebaa470f",
+      "follow": "world",
+      "tracks": [],
+      "kind": "emitter",
+      "emitter": {
+        "rate": 1.8,
+        "lifetime": 1.9,
+        "speed": 0.85,
+        "spread": 135,
+        "radius": 1.52,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "drag": 0.25,
+        "spin": 16,
+        "sizeEnd": 1.46,
+        "seed": 1311,
+        "randomFrame": false,
+        "radial": true,
+        "prewarm": true,
+        "burst": 0
+      }
+    },
+    {
+      "id": "ff0744f9-0e27-4111-a286-6c25600c52d6",
+      "name": "Temporal Orbital Ribbons",
+      "assetId": null,
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 1,
+      "blend": "screen",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": null,
+      "follow": "world",
+      "tracks": [],
+      "kind": "sprite",
+      "sprite": {
+        "plane": "billboard",
+        "tilt": 0,
+        "spin": 0,
+        "scaleStart": 1,
+        "scaleEnd": 1,
+        "depthBias": 0
+      }
+    },
+    {
+      "id": "22147717-504f-4226-aa4c-6ece99f12d41",
+      "name": "Orbit | Temporal Magenta Trail",
+      "assetId": "flow",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3.2,
+        0
+      ],
+      "size": [
+        1,
+        1.55
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ff78dc",
+      "opacity": 0.84,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "ff0744f9-0e27-4111-a286-6c25600c52d6",
+      "follow": "world",
+      "tracks": [],
+      "kind": "ribbon",
+      "ribbon": {
+        "plane": "upright",
+        "radius": 4.6,
+        "tilt": 16,
+        "arc": 315,
+        "speed": 45,
+        "phase": 0,
+        "scroll": 2,
+        "taper": true
+      }
+    },
+    {
+      "id": "20856326-4fd6-4388-b1a4-d457fb654c28",
+      "name": "Orbit | Chronos Cyan Rim",
+      "assetId": "rim",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        3.6,
+        0
+      ],
+      "size": [
+        1,
+        1.2
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#5adcff",
+      "opacity": 0.76,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "ff0744f9-0e27-4111-a286-6c25600c52d6",
+      "follow": "world",
+      "tracks": [],
+      "kind": "ribbon",
+      "ribbon": {
+        "plane": "upright",
+        "radius": 5.3,
+        "tilt": -20,
+        "arc": 285,
+        "speed": -45,
+        "phase": 160,
+        "scroll": -2,
+        "taper": true
+      }
+    },
+    {
+      "id": "8a0e2dd9-bf42-4670-a2df-7cdfac53af0a",
+      "name": "Orbit | Prismatic Time Current",
+      "assetId": "beamP",
+      "visible": true,
+      "tier": 1,
+      "position": [
+        0,
+        4.1,
+        0
+      ],
+      "size": [
+        1,
+        1.25
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation": 0,
+      "color": "#ffffff",
+      "opacity": 0.68,
+      "blend": "add",
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "crop": null,
+        "margin": 0,
+        "gap": 0,
+        "first": 0,
+        "last": 0,
+        "fps": 14,
+        "mode": "loop",
+        "reverse": false,
+        "normalize": false
+      },
+      "timing": {
+        "start": 0,
+        "duration": 8,
+        "speed": 1,
+        "offset": 0,
+        "fadeIn": 0,
+        "fadeOut": 0
+      },
+      "parent": "ff0744f9-0e27-4111-a286-6c25600c52d6",
+      "follow": "world",
+      "tracks": [],
+      "kind": "ribbon",
+      "ribbon": {
+        "plane": "upright",
+        "radius": 5.9,
+        "tilt": 27,
+        "arc": 250,
+        "speed": 45,
+        "phase": 240,
+        "scroll": 1.5,
+        "taper": true
+      }
+    }
+  ]
+}

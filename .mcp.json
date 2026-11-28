@@ -2,7 +2,10 @@
   "mcpServers": {
     "Roblox_Studio": {
       "command": "cmd.exe",
-      "args": ["/c", "C:\\Users\\User\\AppData\\Local\\Roblox\\mcp.bat"]
+      "args": [
+        "/c",
+        "C:\\Users\\User\\AppData\\Local\\Roblox\\mcp.bat"
+      ]
     },
     "FigmaRoblox": {
       "command": "node",
@@ -16,6 +19,16 @@
       "args": [
         "D:\\Roblox Project\\Aura Fishing\\tools\\studio-mcp\\dist\\server.js",
         "--port=3060"
+      ]
+    },
+    "Blockbench": {
+      "type": "http",
+      "url": "http://localhost:3010/bb-mcp"
+    },
+    "ParticleEditor": {
+      "command": "node",
+      "args": [
+        "D:\\Roblox Project\\Aura Fishing\tools\\particle-editor\\scripts\\mcp.mjs"
       ]
     }
   }

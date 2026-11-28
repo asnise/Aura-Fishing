@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "kind": "mcp-tools",
-  "updatedAt": "2026-11-23T17:40:06.603Z",
+  "updatedAt": "2026-11-28T17:08:47.523Z",
   "totals": {
-    "calls": 253,
-    "ok": 241,
+    "calls": 276,
+    "ok": 264,
     "errors": 12
   },
   "byAgent": {
     "mcp:codex-motion-verification": 1,
     "mcp:codex-live-figma": 3,
-    "mcp:claude-code": 79,
+    "mcp:claude-code": 102,
     "mcp:codex-mcp-client": 170
   },
   "items": {
@@ -29,31 +29,31 @@
       }
     },
     "join_channel": {
-      "calls": 16,
-      "ok": 16,
+      "calls": 17,
+      "ok": 17,
       "errors": 0,
-      "totalMs": 150,
+      "totalMs": 154,
       "avgMs": 9,
       "maxMs": 39,
       "firstUsed": "2026-11-20T18:11:48.690Z",
-      "lastUsed": "2026-11-23T17:38:32.534Z",
+      "lastUsed": "2026-11-28T16:48:22.751Z",
       "byAgent": {
         "mcp:codex-live-figma": 1,
-        "mcp:claude-code": 8,
+        "mcp:claude-code": 9,
         "mcp:codex-mcp-client": 7
       }
     },
     "get_node_info": {
-      "calls": 8,
-      "ok": 8,
+      "calls": 13,
+      "ok": 13,
       "errors": 0,
-      "totalMs": 316,
-      "avgMs": 40,
+      "totalMs": 418,
+      "avgMs": 32,
       "maxMs": 104,
       "firstUsed": "2026-11-22T14:18:17.570Z",
-      "lastUsed": "2026-11-22T19:34:40.637Z",
+      "lastUsed": "2026-11-28T16:48:48.213Z",
       "byAgent": {
-        "mcp:claude-code": 7,
+        "mcp:claude-code": 12,
         "mcp:codex-mcp-client": 1
       }
     },
@@ -71,16 +71,16 @@
       }
     },
     "export_node_as_image": {
-      "calls": 20,
-      "ok": 20,
+      "calls": 31,
+      "ok": 31,
       "errors": 0,
-      "totalMs": 1890,
-      "avgMs": 95,
-      "maxMs": 184,
+      "totalMs": 4458,
+      "avgMs": 144,
+      "maxMs": 441,
       "firstUsed": "2026-11-22T14:21:24.353Z",
-      "lastUsed": "2026-11-23T15:44:38.588Z",
+      "lastUsed": "2026-11-28T17:08:47.523Z",
       "byAgent": {
-        "mcp:claude-code": 20
+        "mcp:claude-code": 31
       }
     },
     "batch_commands": {
@@ -99,16 +99,16 @@
       "lastError": "[{\"type\":\"text\",\"text\":\"Error running batch: Request to Figma timed out\"}]"
     },
     "find_nodes": {
-      "calls": 32,
-      "ok": 31,
+      "calls": 37,
+      "ok": 36,
       "errors": 1,
-      "totalMs": 8197,
-      "avgMs": 264,
-      "maxMs": 916,
+      "totalMs": 11375,
+      "avgMs": 316,
+      "maxMs": 1420,
       "firstUsed": "2026-11-22T14:48:20.405Z",
-      "lastUsed": "2026-11-23T14:54:02.459Z",
+      "lastUsed": "2026-11-28T17:02:17.594Z",
       "byAgent": {
-        "mcp:claude-code": 11,
+        "mcp:claude-code": 16,
         "mcp:codex-mcp-client": 21
       },
       "lastError": "[{\"type\":\"text\",\"text\":\"Error finding nodes: find_nodes needs at least one of: name, type, text\"}]"
@@ -127,16 +127,16 @@
       }
     },
     "get_nodes_info": {
-      "calls": 83,
-      "ok": 81,
+      "calls": 84,
+      "ok": 82,
       "errors": 2,
-      "totalMs": 6216,
-      "avgMs": 77,
+      "totalMs": 6229,
+      "avgMs": 76,
       "maxMs": 577,
       "firstUsed": "2026-11-22T14:51:15.251Z",
-      "lastUsed": "2026-11-23T15:44:38.391Z",
+      "lastUsed": "2026-11-28T17:02:21.386Z",
       "byAgent": {
-        "mcp:claude-code": 3,
+        "mcp:claude-code": 4,
         "mcp:codex-mcp-client": 80
       },
       "lastError": "[{\"type\":\"text\",\"text\":\"Error getting nodes info: Must join a channel before sending commands\"}]"

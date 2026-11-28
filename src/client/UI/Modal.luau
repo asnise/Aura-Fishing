@@ -30,6 +30,13 @@ local function ensure()
 		Confirm = Baked.Find(g, "Window/Footer/Confirm"),
 	}
 	New.FitWindow(refs.Window, Vector2.new(600, 349))
+	-- same Back Screen Overlay as the Depth popup
+	g.IgnoreGuiInset = true
+	local dim = g:FindFirstChild("Dim")
+	if dim then
+		dim.BackgroundColor3 = Color3.new(0, 0, 0)
+		dim.BackgroundTransparency = 0.35
+	end
 	refs.Cancel.Activated:Connect(function()
 		local cb = pendingCancel
 		Modal.Close()

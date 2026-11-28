@@ -85,6 +85,23 @@
         },
         "camera": {
           "$ref": "#/$defs/camera"
+        },
+        "light": {
+          "type": "object",
+          "description": "In-game PointLight on the player.",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "color": { "$ref": "#/$defs/color" },
+            "brightness": { "type": "number", "minimum": 0, "maximum": 20 },
+            "range": { "type": "number", "minimum": 1, "maximum": 60 }
+          }
+        },
+        "characterYaw": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360,
+          "default": 0,
+          "description": "Editor preview only: the direction the reference mannequin faces (degrees about Y)."
         }
       }
     },
@@ -248,13 +265,24 @@
         "plane": {
           "enum": [
             "billboard",
-            "ground"
+            "ground",
+            "character"
           ]
+        },
+        "tilt": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
         },
         "scaleStart": {
           "type": "number",
           "minimum": 0,
           "maximum": 30
+        },
+        "spin": {
+          "type": "number",
+          "minimum": -3600,
+          "maximum": 3600
         },
         "scaleEnd": {
           "type": "number",
@@ -337,6 +365,9 @@
         "radial": {
           "type": "boolean"
         },
+        "prewarm": {
+          "type": "boolean"
+        },
         "burst": {
           "type": "integer",
           "minimum": 0,
@@ -347,6 +378,12 @@
     "ribbon": {
       "type": "object",
       "properties": {
+        "plane": {
+          "enum": [
+            "upright",
+            "ground"
+          ]
+        },
         "radius": {
           "type": "number",
           "minimum": 0.001,
@@ -485,6 +522,110 @@
         },
         "ribbon": {
           "$ref": "#/$defs/ribbon"
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/track"
+          },
+          "description": "Keyframe tracks, one per property (position.x, size.w, rotation, opacity, sprite.tilt, emitter.rate ...)."
+        },
+        "parent": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ID of the parent layer. position is an offset from the parent, rotated by the parent's rotation about Y; rotation adds to the parent's; a hidden parent hides its children. A layer without a texture works as a group. No loops."
+        },
+        "follow": {
+          "enum": [
+            "world",
+            "character"
+          ],
+          "default": "world",
+          "description": "character: the layer's offset and rotation turn with the player's facing, so a group of billboards stays behind the player. Use it on a group (a layer without a texture)."
+        }
+      }
+    },
+    "key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "time",
+        "value"
+      ],
+      "description": "One keyframe. time is project seconds. Slopes (value units per second) are used when mode is free; broken=false mirrors them.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "time": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600
+        },
+        "value": {
+          "type": "number"
+        },
+        "mode": {
+          "enum": [
+            "auto",
+            "linear",
+            "step",
+            "free"
+          ],
+          "default": "auto"
+        },
+        "inSlope": {
+          "type": "number",
+          "default": 0
+        },
+        "outSlope": {
+          "type": "number",
+          "default": 0
+        },
+        "broken": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "track": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "property",
+        "keys"
+      ],
+      "description": "Keyframes for one animatable layer property. The value before the first and after the last key is held. Position, size, rotation and opacity animate in the game; the other properties are previewed in the editor.",
+      "properties": {
+        "property": {
+          "enum": [
+            "position.x",
+            "position.y",
+            "position.z",
+            "size.w",
+            "size.h",
+            "rotation",
+            "opacity",
+            "sprite.tilt",
+            "emitter.rate",
+            "emitter.speed",
+            "emitter.spread",
+            "emitter.radius",
+            "emitter.gravity",
+            "ribbon.radius",
+            "ribbon.tilt",
+            "ribbon.arc",
+            "ribbon.phase"
+          ]
+        },
+        "keys": {
+          "type": "array",
+          "maxItems": 512,
+          "items": {
+            "$ref": "#/$defs/key"
+          }
         }
       }
     }

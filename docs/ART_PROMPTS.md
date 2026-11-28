@@ -35,6 +35,7 @@
 | 17 | `17_inventory_tabs` | Inventory side-tab icons (+ Bag Upgrade) | `assets/art/ui/tabs/` |
 | 18 | `18_mastery_icons` | Mastery track icons (full-colour set) | `assets/art/ui/mastery/` |
 | 19 | `19_shop_packs_2` | [P2] Robux bundle pack art (starter-style offers, 9 new packs) | `assets/art/ui/shop/` |
+| 20 | `20_shop_packs_big` | [P2] Big-spender store art (gem tiers XL/Mega/Ultra, daily boost, Whale Pack; cells 6-9 spare for coin packs) | `assets/art/ui/shop/` |
 
 ---
 
@@ -505,6 +506,31 @@ text, letters, numbers, watermark, signature, black outline, photorealistic, noi
 **Prompt**
 ```text
 Game asset sprite sheet for a cozy pastel fishing game (Cozy Lake style). Square 1:1 image split into a perfect 3x3 grid of 9 equal square cells, separated by clean, straight, evenly spaced pure white gutters. Every cell has a flat solid pure white (#FFFFFF) background and contains exactly ONE centered object that fills about 70% of the cell and never touches or crosses the cell edges. Art style: soft cel-shaded 3D cartoon, chunky rounded friendly shapes, gentle top-left lighting with one soft highlight, outlines in a slightly darker shade of each object's own color (never black), soft pastel palette (mint #7FD3B0, coral #FF9E80, sky blue #9AD4F5, warm gold #F2B544, lavender #B79CF2, cream #FFF8EC, slate #3D4B5C for small details). Same camera angle, scale and lighting in all 9 cells so they look like one matching set. No text, no letters, no numbers, no watermark, no frames, no cell borders, no background scenery, no cast shadow on the white background. Set note: Bundle pictures for store offers. Each is a small themed bundle that reads as a gift pack at 150px; richer packs look bigger and glow slightly more. Same camera angle as the starter bundle. The 9 cells, in reading order left to right, top to bottom: Cell 1 (top-left): a cream tackle satchel with a gold buckle, a mint fishing rod poking out and a small coral worm bait tin beside it. Cell 2 (top-center): a lavender glowing magic orb on a small gold stand with three faceted gems floating around it and a soft sparkle. Cell 3 (top-right): a mint four-leaf clover charm on a gold chain lying on top of a small cream coin pouch. Cell 4 (middle-left): a navy-blue diving helmet with a round glass window, a coral lantern fish charm and two lavender pearls beside it. Cell 5 (center): a lustrous pink-lavender pearl in an open cream clam, with a mint lightning bolt and a tiny gold up arrow. Cell 6 (middle-right): a small round glass fish bowl with a cute sky-blue fish, a mint seaweed sprig and a few gold pebbles. Cell 7 (bottom-left): a coiled teal sea dragon figurine with a gold crest curled around a lavender wave crystal. Cell 8 (bottom-center): a gold star medal with a mint ribbon on top of a stack of three small coral books. Cell 9 (bottom-right): a big gold-trimmed wooden treasure chest with a lavender gem on the lid, slightly open with a warm glow and two sparkles.
+```
+**Negative**
+```text
+text, letters, numbers, watermark, signature, black outline, photorealistic, noisy texture, gradient background, colored background, scenery, multiple objects in one cell, objects crossing cell borders, uneven grid, 4x4 grid, 2x2 grid, cropped objects
+```
+
+---
+
+## 20. `20_shop_packs_big` — [P2] Big-spender store art (gem tiers XL/Mega/Ultra, daily boost, Whale Pack; cells 6-9 spare for coin packs)
+
+| Cell | Position | File | Content |
+|---|---|---|---|
+| 1 | top-left | `gems_xl.png` | a big heap of faceted lavender gems on a small cream velvet cushion with a soft glow |
+| 2 | top-center | `gems_mega.png` | an open wooden treasure chest with gold trim overflowing with faceted lavender gems, gems spilling over the front, strong soft glow and two sparkles |
+| 3 | top-right | `gems_ultra.png` | a towering mountain of faceted lavender gems with a small gold crown on the top, radiant soft glow rays and several sparkles |
+| 4 | middle-left | `boost_daily.png` | a shiny gold fish coin and a lustrous pink-lavender pearl side by side with a warm gold lightning bolt and a mint lightning bolt in front, a small cream hourglass behind them |
+| 5 | center | `pack_whale.png` | a chubby friendly gold and sky-blue whale carrying a gold-trimmed treasure chest on its back, lavender gems and pearls floating around it, glowing slightly |
+| 6 | middle-right | `coins_xl.png` | a big wooden crate overflowing with shiny gold fish coins on a cream cushion, soft glow |
+| 7 | bottom-left | `coins_mega.png` | a gold-trimmed treasure chest overflowing with shiny gold fish coins, coins spilling over the front, strong soft glow |
+| 8 | bottom-center | `coins_ultra.png` | a towering mountain of shiny gold fish coins with a small gold crown on top, radiant soft glow rays and sparkles |
+| 9 | bottom-right | `boost_weekly.png` | a cream calendar page with a gold star and a warm gold lightning bolt, with a shiny gold fish coin and a lustrous pink-lavender pearl in front |
+
+**Prompt**
+```text
+Game asset sprite sheet for a cozy pastel fishing game (Cozy Lake style). Square 1:1 image split into a perfect 3x3 grid of 9 equal square cells, separated by clean, straight, evenly spaced pure white gutters. Every cell has a flat solid pure white (#FFFFFF) background and contains exactly ONE centered object that fills about 70% of the cell and never touches or crosses the cell edges. Art style: soft cel-shaded 3D cartoon, chunky rounded friendly shapes, gentle top-left lighting with one soft highlight, outlines in a slightly darker shade of each object's own color (never black), soft pastel palette (mint #7FD3B0, coral #FF9E80, sky blue #9AD4F5, warm gold #F2B544, lavender #B79CF2, cream #FFF8EC, slate #3D4B5C for small details). Same camera angle, scale and lighting in all 9 cells so they look like one matching set. No text, no letters, no numbers, no watermark, no frames, no cell borders, no background scenery, no cast shadow on the white background. Set note: Store product pictures, richer than sheet 12 and 19. Bigger tiers look visibly bigger, shinier and glow more, same camera angle. Gems are always faceted lavender, coins are gold fish coins. The 9 cells, in reading order left to right, top to bottom: Cell 1 (top-left): a big heap of faceted lavender gems on a small cream velvet cushion with a soft glow. Cell 2 (top-center): an open wooden treasure chest with gold trim overflowing with faceted lavender gems, gems spilling over the front, strong soft glow and two sparkles. Cell 3 (top-right): a towering mountain of faceted lavender gems with a small gold crown on the top, radiant soft glow rays and several sparkles. Cell 4 (middle-left): a shiny gold fish coin and a lustrous pink-lavender pearl side by side with a warm gold lightning bolt and a mint lightning bolt in front, a small cream hourglass behind them. Cell 5 (center): a chubby friendly gold and sky-blue whale carrying a gold-trimmed treasure chest on its back, lavender gems and pearls floating around it, glowing slightly. Cell 6 (middle-right): a big wooden crate overflowing with shiny gold fish coins on a cream cushion, soft glow. Cell 7 (bottom-left): a gold-trimmed treasure chest overflowing with shiny gold fish coins, coins spilling over the front, strong soft glow. Cell 8 (bottom-center): a towering mountain of shiny gold fish coins with a small gold crown on top, radiant soft glow rays and sparkles. Cell 9 (bottom-right): a cream calendar page with a gold star and a warm gold lightning bolt, with a shiny gold fish coin and a lustrous pink-lavender pearl in front.
 ```
 **Negative**
 ```text

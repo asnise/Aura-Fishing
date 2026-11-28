@@ -7,6 +7,7 @@ local Controllers = script.Parent:WaitForChild("Controllers")
 
 local ORDER: { ModuleScript } = {
 	Controllers.DataController,
+	Controllers.TimeController,
 	Controllers.SoundController,
 	Controllers.HUDController,
 	Controllers.FishingController,
@@ -27,9 +28,12 @@ local ORDER: { ModuleScript } = {
 	Controllers.AuraFXController,
 	Controllers.TitleController,
 	Controllers.HotFishController,
+	Controllers.HotspotVFX,
 	Controllers.TideEventController,
 	Controllers.DevController,
 	Controllers.BoundaryController,
+	Controllers.MenuPresenceController,
+	Controllers.ShowcaseController,
 }
 
 for _, module in ORDER do

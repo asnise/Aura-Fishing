@@ -42,6 +42,8 @@ local GameConfig = {
 	-- Manual vs Auto (GDD 3.3)
 	ManualMultiplier = 1.5,
 	PerfectCatchBonus = 0.25, -- extra multiplier if the fish never left the catch bar
+	CatchCardLockSeconds = 1.5, -- after a catch card appears, input that would dismiss it (a new cast) is ignored this long
+	Showcase = { Seconds = 20, Distance = 70, CooldownSeconds = 180 }, -- show-off card (ShowcaseService): how long it stays, how far others see it, cooldown per item after showing it
 	AutoCycleTime = 14, -- seconds per auto catch, reduced by AutoSpeed
 	AutoGemMultiplier = 0.5, -- Auto catches give this share of rarity Gems (fraction = chance of +1)
 	AutoTreasureMultiplier = 0.5, -- Auto catches roll treasure chests at this share of the chance

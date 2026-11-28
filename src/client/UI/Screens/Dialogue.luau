@@ -7,7 +7,7 @@
 --     Box       cream panel 900x190 (r40, 96% opaque) at the bottom-left of Root; Shadow (9-slice, draws
 --               the panel), Content (padding) > Line (wrapped text, typewriter), Hint (hidden)
 --     Speaker   mint pill on the box's top edge (x 60): Name
---     Choices   Choice1..Choice4: pill buttons 340x64 (Icon 34 + Label), stacked upwards from above the
+--     Choices   Choice1..Choice3: pill buttons 340x64 (Icon 34 + Label), stacked upwards from above the
 --               box's right side (Figma x 900 / y 290 + 370 on the 1280 frame)
 --     Close     round 64px panel button on the box's top-right corner
 
@@ -21,7 +21,7 @@ local BOX = Vector2.new(900, 190)
 local BOX_Y = ROOT.Y - BOX.Y -- 370
 local CHOICE_W, CHOICE_H, CHOICE_STEP = 340, 64, 80
 local CHOICE_X = 710 -- Figma 900 - box x 190
-Screen.MaxChoices = 4
+Screen.MaxChoices = 3 -- hard limit for every NPC (Registry checks Config/Dialogues)
 
 local function choice(root: Frame, i: number)
 	-- Choice1 sits lowest (Figma y 370 = 130 above the box top), the rest stack upwards

@@ -66,14 +66,8 @@ local ctx = {
 	end,
 	back = function()
 		GachaPageController.Close()
-		-- stacked on a window (Events / Inventory / Aura Dex): closing shows it again; otherwise go to Events
-		if #MenuManager.OpenList("Main") > 0 then
-			return
-		end
-		local ev = (HUD :: any).EventsRequested
-		if ev then
-			ev:Fire()
-		end
+		-- stacked on a window (Events / Inventory / Aura Dex): MenuManager shows it again. Opened from the Altar or the
+		-- Auras button there is nothing under it, so just close: never jump to the Events hub.
 	end,
 	refresh = function()
 		GachaPageController.Refresh()

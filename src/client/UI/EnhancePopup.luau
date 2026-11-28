@@ -8,13 +8,16 @@
 -- Phones / short screens: compact mode (smaller header, shorter footer, the table scrolls after 3 rows) so the
 -- window is never scaled down to a sliver.
 -- Opened from the item card's ENHANCE button (UI/ItemDetail); confirm runs the server action there.
---   EnhancePopup.Open({ Name, Icon, State = Enhance.State(...) }, function() ... end)
+--   EnhancePopup.Open({ Name, Icon, Get = function() return Enhance.State(item), profile end }, function() return ok end)
+-- The popup stays open after ENHANCE: it re-reads Get() once the new level has synced and shows the next level,
+-- and ENHANCE is disabled (greyed) while the player cannot pay. It closes itself at max level or if the item is gone.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Registry = require(Shared.Registry)
 local Format = require(Shared.Util.Format)
+local DataController = require(script.Parent.Parent.Controllers.DataController)
 
 local New = require(script.Parent.New)
 local Window = require(script.Parent.Window)
@@ -24,7 +27,11 @@ local EnhancePopup = {}
 
 local gui: ScreenGui? = nil
 local refs: any = nil
-local pending: (() -> ())? = nil
+local current: { Get: () -> (any, any), Confirm: () -> any, Name: string, Icon: string }? = nil
+local syncConn: any = nil
+local enhancing = false
+local canAfford = false
+local render
 
 -- Colors matching Cozy Lake tokens
 local WHITE = Color3.new(1, 1, 1)
@@ -111,7 +118,11 @@ end
 
 local shell: any = nil
 local function close()
-	pending = nil
+	current = nil
+	if syncConn then
+		syncConn:Disconnect()
+		syncConn = nil
+	end
 	if shell then
 		shell.Close()
 	end
@@ -467,7 +478,7 @@ local function ensure()
 	local cancel = New.Button({
 		Name = "Cancel",
 		Size = UDim2.new(1, -134, 0, 52),
-		Text = "Cancel",
+		Text = "Close",
 		TextSize = 20,
 		LayoutOrder = 1,
 		Parent = footer,
@@ -523,10 +534,26 @@ local function ensure()
 
 	cancel.Activated:Connect(close)
 	buy.Activated:Connect(function()
-		local cb = pending
-		close()
-		if cb then
-			cb()
+		if enhancing or not current or not canAfford then
+			return
+		end
+		enhancing = true
+		local job = current
+		local before = job.Get()
+		local startLevel = before and before.Level
+		job.Confirm()
+		-- wait for the profile sync that carries the new level (or give up after 1.5 s)
+		local started = os.clock()
+		while current == job and os.clock() - started < 1.5 do
+			local now = job.Get()
+			if not now or now.Level ~= startLevel then
+				break
+			end
+			task.wait(0.05)
+		end
+		enhancing = false
+		if current == job then
+			render()
 		end
 	end)
 
@@ -712,13 +739,17 @@ local function statTableRow(key: string, a: number, b: number, order: number, is
 	return rowContainer
 end
 
--- info = { Name, Icon, State = Enhance.State(...) } (State.Coins must be set: not maxed)
-function EnhancePopup.Open(info: { [string]: any }, onConfirm: () -> ())
-	local state = info.State
-	if not state or not state.Coins or not state.NextStats then
+-- Draws the current level of the item behind current.Get(); closes when it is maxed or gone.
+function render()
+	local info = current
+	if not info then
 		return
 	end
-	ensure()
+	local state, profile = info.Get()
+	if not state or not state.Coins or not state.NextStats then
+		close()
+		return
+	end
 	New.SetImageKey(refs.Img, info.Icon)
 	refs.Title.Text = `Enhance {info.Name}`
 	refs.From.Text = `+{state.Level}`
@@ -816,8 +847,28 @@ function EnhancePopup.Open(info: { [string]: any }, onConfirm: () -> ())
 	refs.Buy.Size = UDim2.fromOffset(118, if compact then 44 else 48)
 
 	refs.Price.Text = short(state.Coins)
-	pending = onConfirm
-	shell.Open()
+	canAfford = profile ~= nil and profile.Coins >= state.Coins and (state.Pearls == nil or profile.Pearls >= state.Pearls)
+	New.SetButtonColor(refs.Buy, if canAfford then T.Gold else T.Disabled)
+	refs.Price.TextColor3 = if canAfford then T.OnAccent else T.DisabledText
+end
+
+-- info = { Name, Icon, Get = () -> (Enhance.State?, profile) }; onConfirm runs the server action
+function EnhancePopup.Open(info: { [string]: any }, onConfirm: () -> any)
+	ensure()
+	if syncConn then
+		syncConn:Disconnect()
+	end
+	current = { Get = info.Get, Confirm = onConfirm, Name = info.Name, Icon = info.Icon }
+	-- coins can change while the popup is open (sold a fish, caught one): keep the button state honest
+	syncConn = DataController.Changed:Connect(function()
+		if current and not enhancing then
+			render()
+		end
+	end)
+	render()
+	if current and not shell.IsOpen() then
+		shell.Open()
+	end
 end
 
 function EnhancePopup.IsOpen(): boolean

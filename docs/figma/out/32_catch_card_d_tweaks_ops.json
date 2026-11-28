@@ -1,0 +1,1910 @@
+[
+ {
+  "pageId": "3465:14993",
+  "replaceName": "04C · Catch Card — D + Item Slot (3 tweaks)",
+  "tree": {
+   "type": "SECTION",
+   "name": "04C · Catch Card — D + Item Slot (3 tweaks)",
+   "x": 4500,
+   "y": 10580,
+   "w": 1944,
+   "h": 668,
+   "fill": {
+    "var": "cozy/sand"
+   },
+   "children": [
+    {
+     "type": "TEXT",
+     "text": "04C · Catch Card — Sky Ribbon + Item Slot",
+     "textStyle": "Aura Fishing/Display",
+     "color": {
+      "var": "cozy/text"
+     },
+     "name": "Board Title",
+     "x": 40,
+     "y": 28
+    },
+    {
+     "type": "TEXT",
+     "text": "Base D (Sky Ribbon Toast) + Item Slot fish card + stroke-free Cozy Lake pills + current Rarity Tag placed on cream.",
+     "textStyle": "Aura Fishing/Body",
+     "color": {
+      "var": "cozy/subtext"
+     },
+     "name": "Board Desc",
+     "x": 40,
+     "y": 82,
+     "w": 1864
+    },
+    {
+     "name": "D1 - Rarity Above Name + Pastel Rewards",
+     "layout": "V",
+     "gap": 8,
+     "x": 40,
+     "y": 136,
+     "w": 600,
+     "children": [
+      {
+       "type": "TEXT",
+       "text": "D1. Rarity Above Name + Pastel Rewards",
+       "textStyle": "Aura Fishing/Title",
+       "color": {
+        "var": "cozy/text"
+       },
+       "name": "Option Title"
+      },
+      {
+       "type": "TEXT",
+       "text": "Tag Rare + Manual above fish name on cream; weight + NEW + bonuses in sky ribbon; butter & lilac reward pills.",
+       "textStyle": "Aura Fishing/Body",
+       "color": {
+        "var": "cozy/subtext"
+       },
+       "name": "Option Desc",
+       "w": 600
+      },
+      {
+       "name": "Stage",
+       "w": 600,
+       "h": 420,
+       "radius": 20,
+       "clip": true,
+       "fill": {
+        "grad": [
+         "D7F2FC",
+         "9AD4F5"
+        ],
+        "angle": 180
+       },
+       "stroke": {
+        "var": "cozy/track"
+       },
+       "strokeW": 2,
+       "children": [
+        {
+         "type": "RECT",
+         "name": "Water",
+         "w": 600,
+         "h": 189,
+         "x": 0,
+         "y": 231,
+         "fill": {
+          "hex": "7FC3EE",
+          "opacity": 0.42
+         }
+        },
+        {
+         "type": "ELLIPSE",
+         "name": "Island",
+         "w": 432,
+         "h": 90,
+         "x": 84,
+         "y": 193,
+         "fill": {
+          "hex": "7FD3B0",
+          "opacity": 0.48
+         }
+        },
+        {
+         "name": "Catch Card D1",
+         "w": 510,
+         "h": 264,
+         "x": 45,
+         "y": 78,
+         "radius": 42,
+         "fill": {
+          "hex": "FFFFFF",
+          "opacity": 0.58
+         },
+         "stroke": "FFFFFF",
+         "strokeW": 2,
+         "effects": [
+          {
+           "color": "3D4B5C",
+           "a": 0.16,
+           "y": 10,
+           "blur": 28
+          }
+         ],
+         "children": [
+          {
+           "name": "Card",
+           "layout": "V",
+           "gap": 0,
+           "w": 486,
+           "h": 240,
+           "x": 12,
+           "y": 12,
+           "radius": 30,
+           "clip": true,
+           "fill": {
+            "var": "cozy/panel"
+           },
+           "children": [
+            {
+             "name": "Sky Ribbon",
+             "w": 486,
+             "h": 54,
+             "fill": {
+              "grad": [
+               "A9DCF7",
+               "7FC3EE"
+              ],
+              "angle": 90
+             },
+             "children": [
+              {
+               "type": "ELLIPSE",
+               "name": "Bubble",
+               "w": 8,
+               "h": 8,
+               "x": 178,
+               "y": 12,
+               "fill": {
+                "hex": "FFFFFF",
+                "opacity": 0.4
+               }
+              },
+              {
+               "type": "ELLIPSE",
+               "name": "Bubble",
+               "w": 6,
+               "h": 6,
+               "x": 232,
+               "y": 26,
+               "fill": {
+                "hex": "FFFFFF",
+                "opacity": 0.4
+               }
+              },
+              {
+               "type": "ELLIPSE",
+               "name": "Bubble",
+               "w": 10,
+               "h": 10,
+               "x": 446,
+               "y": 14,
+               "fill": {
+                "hex": "FFFFFF",
+                "opacity": 0.4
+               }
+              },
+              {
+               "name": "Left Tags",
+               "layout": "H",
+               "gap": 6,
+               "x": 16,
+               "y": 10,
+               "cross": "CENTER",
+               "children": [
+                {
+                 "type": "SVG",
+                 "name": "Sun",
+                 "svg": "<svg width=\"64\" height=\"64\" viewBox=\"0 0 64 64\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(0 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(45 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(90 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(135 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(180 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(225 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(270 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(315 32 32)\"/><circle cx=\"32\" cy=\"32\" r=\"15\" fill=\"#FFC93D\"/><circle cx=\"27\" cy=\"27\" r=\"5\" fill=\"#FFE59A\"/></svg>",
+                 "w": 24,
+                 "h": 24
+                },
+                {
+                 "name": "Badge 4.2 kg",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  3,
+                  10,
+                  4,
+                  10
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": {
+                  "var": "cozy/panel"
+                 },
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "4.2 kg",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "3D4B5C"
+                  }
+                 ]
+                },
+                {
+                 "name": "Badge NEW!",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  3,
+                  10,
+                  4,
+                  10
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": {
+                  "var": "cozy/coral"
+                 },
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "NEW!",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "FFFFFF"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "name": "Right Tags",
+               "layout": "H",
+               "gap": 6,
+               "x": 316,
+               "y": 10,
+               "cross": "CENTER",
+               "children": [
+                {
+                 "name": "Badge PERFECT",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  3,
+                  10,
+                  4,
+                  10
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": {
+                  "var": "cozy/gold"
+                 },
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "PERFECT",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "FFFFFF"
+                  }
+                 ]
+                },
+                {
+                 "name": "Badge HOTSPOT",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  3,
+                  10,
+                  4,
+                  10
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": {
+                  "var": "cozy/gold"
+                 },
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "HOTSPOT",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "FFFFFF"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "type": "SVG",
+               "name": "Wave",
+               "svg": "<svg width=\"486\" height=\"16\" viewBox=\"0 0 486 16\" preserveAspectRatio=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 8 Q13 0 26 8 Q39 13 52 8 Q65 0 78 8 Q91 13 104 8 Q117 0 130 8 Q143 13 156 8 Q169 0 182 8 Q195 13 208 8 Q221 0 234 8 Q247 13 260 8 Q273 0 286 8 Q299 13 312 8 Q325 0 338 8 Q351 13 364 8 Q377 0 390 8 Q403 13 416 8 Q429 0 442 8 Q455 13 468 8 Q481 0 494 8 V16 H0 Z\" fill=\"#FFF8EC\"/></svg>",
+               "w": 486,
+               "h": 16,
+               "x": 0,
+               "y": 39
+              }
+             ]
+            },
+            {
+             "name": "Body",
+             "layout": "H",
+             "gap": 16,
+             "pad": [
+              8,
+              18,
+              16,
+              18
+             ],
+             "w": 486,
+             "cross": "CENTER",
+             "children": [
+              {
+               "name": "Item Slot",
+               "w": 104,
+               "h": 104,
+               "clip": false,
+               "children": [
+                {
+                 "name": "Slot",
+                 "w": 104,
+                 "h": 104,
+                 "x": 0,
+                 "y": 0,
+                 "radius": 24,
+                 "clip": true,
+                 "fill": "FFFFFF",
+                 "stroke": {
+                  "var": "cozy/track"
+                 },
+                 "strokeW": 2,
+                 "effects": [
+                  {
+                   "color": "3D4B5C",
+                   "a": 0.08,
+                   "y": 4,
+                   "blur": 10
+                  }
+                 ],
+                 "children": [
+                  {
+                   "type": "RECT",
+                   "name": "Img fish/GlowEel",
+                   "w": 83,
+                   "h": 83,
+                   "x": 10,
+                   "y": 10
+                  },
+                  {
+                   "type": "SVG",
+                   "name": "Rarity Corner",
+                   "w": 35,
+                   "h": 35,
+                   "x": 0,
+                   "y": 0,
+                   "svg": "<svg width=\"35\" height=\"35\" viewBox=\"0 0 34 34\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0H34L0 34Z\" fill=\"#5AA9F0\"/></svg>"
+                  }
+                 ]
+                },
+                {
+                 "type": "RECT",
+                 "name": "Img fish/mut_glowing",
+                 "w": 31,
+                 "h": 31,
+                 "x": 7,
+                 "y": 66
+                }
+               ]
+              },
+              {
+               "name": "Info",
+               "layout": "V",
+               "gap": 7,
+               "w": 330,
+               "children": [
+                {
+                 "name": "Top Tags",
+                 "layout": "H",
+                 "gap": 6,
+                 "cross": "CENTER",
+                 "children": [
+                  {
+                   "type": "INSTANCE",
+                   "ref": "3487:4328",
+                   "variant": "Rarity=Rare",
+                   "name": "Tag Rare"
+                  },
+                  {
+                   "name": "Badge Manual",
+                   "layout": "H",
+                   "gap": 4,
+                   "pad": [
+                    3,
+                    10,
+                    4,
+                    10
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": {
+                    "var": "cozy/sky"
+                   },
+                   "children": [
+                    {
+                     "type": "TEXT",
+                     "name": "Label",
+                     "text": "Manual",
+                     "font": {
+                      "family": "Nunito",
+                      "style": "ExtraBold"
+                     },
+                     "size": 11,
+                     "color": "FFFFFF"
+                    }
+                   ]
+                  }
+                 ]
+                },
+                {
+                 "type": "TEXT",
+                 "text": "Glowing Glow Eel",
+                 "font": {
+                  "family": "Fredoka One",
+                  "style": "Regular"
+                 },
+                 "size": 27,
+                 "color": "5AA9F0",
+                 "name": "Fish",
+                 "w": 330
+                },
+                {
+                 "name": "Rewards",
+                 "layout": "H",
+                 "gap": 8,
+                 "children": [
+                  {
+                   "name": "Coins",
+                   "layout": "H",
+                   "gap": 8,
+                   "pad": [
+                    6,
+                    14,
+                    6,
+                    10
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": "FBEAB8",
+                   "effects": [
+                    {
+                     "color": "3D4B5C",
+                     "a": 0.08,
+                     "y": 2,
+                     "blur": 6
+                    }
+                   ],
+                   "children": [
+                    {
+                     "type": "RECT",
+                     "name": "Img ui/status/coin",
+                     "w": 22,
+                     "h": 22
+                    },
+                    {
+                     "type": "TEXT",
+                     "text": "+468",
+                     "font": {
+                      "family": "Fredoka One",
+                      "style": "Regular"
+                     },
+                     "size": 18,
+                     "color": "3D4B5C",
+                     "name": "Value"
+                    }
+                   ]
+                  },
+                  {
+                   "name": "Gems",
+                   "layout": "H",
+                   "gap": 8,
+                   "pad": [
+                    6,
+                    14,
+                    6,
+                    10
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": "E5DBFA",
+                   "effects": [
+                    {
+                     "color": "3D4B5C",
+                     "a": 0.08,
+                     "y": 2,
+                     "blur": 6
+                    }
+                   ],
+                   "children": [
+                    {
+                     "type": "RECT",
+                     "name": "Img ui/status/gem",
+                     "w": 22,
+                     "h": 22
+                    },
+                    {
+                     "type": "TEXT",
+                     "text": "+1",
+                     "font": {
+                      "family": "Fredoka One",
+                      "style": "Regular"
+                     },
+                     "size": 18,
+                     "color": "3D4B5C",
+                     "name": "Value"
+                    }
+                   ]
+                  }
+                 ]
+                },
+                {
+                 "name": "Breakdown",
+                 "layout": "H",
+                 "gap": 5,
+                 "children": [
+                  {
+                   "name": "Badge Glowing x1.8",
+                   "layout": "H",
+                   "gap": 4,
+                   "pad": [
+                    2,
+                    8,
+                    3,
+                    8
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": "3CC4B0",
+                   "children": [
+                    {
+                     "type": "TEXT",
+                     "name": "Label",
+                     "text": "Glowing x1.8",
+                     "font": {
+                      "family": "Nunito",
+                      "style": "ExtraBold"
+                     },
+                     "size": 11,
+                     "color": "FFFFFF"
+                    }
+                   ]
+                  },
+                  {
+                   "name": "Badge Manual x1.5",
+                   "layout": "H",
+                   "gap": 4,
+                   "pad": [
+                    2,
+                    8,
+                    3,
+                    8
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": {
+                    "var": "cozy/sky"
+                   },
+                   "children": [
+                    {
+                     "type": "TEXT",
+                     "name": "Label",
+                     "text": "Manual x1.5",
+                     "font": {
+                      "family": "Nunito",
+                      "style": "ExtraBold"
+                     },
+                     "size": 11,
+                     "color": "FFFFFF"
+                    }
+                   ]
+                  },
+                  {
+                   "name": "Badge Perfect +0.25",
+                   "layout": "H",
+                   "gap": 4,
+                   "pad": [
+                    2,
+                    8,
+                    3,
+                    8
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": {
+                    "var": "cozy/gold"
+                   },
+                   "children": [
+                    {
+                     "type": "TEXT",
+                     "name": "Label",
+                     "text": "Perfect +0.25",
+                     "font": {
+                      "family": "Nunito",
+                      "style": "ExtraBold"
+                     },
+                     "size": 11,
+                     "color": "FFFFFF"
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "D2 - NEW on Item Slot + Standard Chips",
+     "layout": "V",
+     "gap": 8,
+     "x": 672,
+     "y": 136,
+     "w": 600,
+     "children": [
+      {
+       "type": "TEXT",
+       "text": "D2. NEW on Item Slot + Standard Chips",
+       "textStyle": "Aura Fishing/Title",
+       "color": {
+        "var": "cozy/text"
+       },
+       "name": "Option Title"
+      },
+      {
+       "type": "TEXT",
+       "text": "NEW badge sits on the Item Slot corner (like Inventory); standard CurrencyChip borders for Coins & Gems.",
+       "textStyle": "Aura Fishing/Body",
+       "color": {
+        "var": "cozy/subtext"
+       },
+       "name": "Option Desc",
+       "w": 600
+      },
+      {
+       "name": "Stage",
+       "w": 600,
+       "h": 420,
+       "radius": 20,
+       "clip": true,
+       "fill": {
+        "grad": [
+         "D7F2FC",
+         "9AD4F5"
+        ],
+        "angle": 180
+       },
+       "stroke": {
+        "var": "cozy/track"
+       },
+       "strokeW": 2,
+       "children": [
+        {
+         "type": "RECT",
+         "name": "Water",
+         "w": 600,
+         "h": 189,
+         "x": 0,
+         "y": 231,
+         "fill": {
+          "hex": "7FC3EE",
+          "opacity": 0.42
+         }
+        },
+        {
+         "type": "ELLIPSE",
+         "name": "Island",
+         "w": 432,
+         "h": 90,
+         "x": 84,
+         "y": 193,
+         "fill": {
+          "hex": "7FD3B0",
+          "opacity": 0.48
+         }
+        },
+        {
+         "name": "Catch Card D2",
+         "w": 510,
+         "h": 264,
+         "x": 45,
+         "y": 78,
+         "radius": 42,
+         "fill": {
+          "hex": "FFFFFF",
+          "opacity": 0.58
+         },
+         "stroke": "FFFFFF",
+         "strokeW": 2,
+         "effects": [
+          {
+           "color": "3D4B5C",
+           "a": 0.16,
+           "y": 10,
+           "blur": 28
+          }
+         ],
+         "children": [
+          {
+           "name": "Card",
+           "layout": "V",
+           "gap": 0,
+           "w": 486,
+           "h": 240,
+           "x": 12,
+           "y": 12,
+           "radius": 30,
+           "clip": true,
+           "fill": {
+            "var": "cozy/panel"
+           },
+           "children": [
+            {
+             "name": "Sky Ribbon",
+             "w": 486,
+             "h": 54,
+             "fill": {
+              "grad": [
+               "A9DCF7",
+               "7FC3EE"
+              ],
+              "angle": 90
+             },
+             "children": [
+              {
+               "type": "ELLIPSE",
+               "name": "Bubble",
+               "w": 8,
+               "h": 8,
+               "x": 148,
+               "y": 12,
+               "fill": {
+                "hex": "FFFFFF",
+                "opacity": 0.4
+               }
+              },
+              {
+               "type": "ELLIPSE",
+               "name": "Bubble",
+               "w": 6,
+               "h": 6,
+               "x": 210,
+               "y": 26,
+               "fill": {
+                "hex": "FFFFFF",
+                "opacity": 0.4
+               }
+              },
+              {
+               "type": "ELLIPSE",
+               "name": "Bubble",
+               "w": 10,
+               "h": 10,
+               "x": 446,
+               "y": 14,
+               "fill": {
+                "hex": "FFFFFF",
+                "opacity": 0.4
+               }
+              },
+              {
+               "name": "Left Sun",
+               "layout": "H",
+               "gap": 6,
+               "x": 16,
+               "y": 10,
+               "cross": "CENTER",
+               "children": [
+                {
+                 "type": "SVG",
+                 "name": "Sun",
+                 "svg": "<svg width=\"64\" height=\"64\" viewBox=\"0 0 64 64\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(0 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(45 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(90 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(135 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(180 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(225 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(270 32 32)\"/><rect x=\"29\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#FFD45C\" transform=\"rotate(315 32 32)\"/><circle cx=\"32\" cy=\"32\" r=\"15\" fill=\"#FFC93D\"/><circle cx=\"27\" cy=\"27\" r=\"5\" fill=\"#FFE59A\"/></svg>",
+                 "w": 24,
+                 "h": 24
+                },
+                {
+                 "name": "Badge 4.2 kg",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  3,
+                  10,
+                  4,
+                  10
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": {
+                  "var": "cozy/panel"
+                 },
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "4.2 kg",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "3D4B5C"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "name": "Right Tags",
+               "layout": "H",
+               "gap": 6,
+               "x": 316,
+               "y": 10,
+               "cross": "CENTER",
+               "children": [
+                {
+                 "name": "Badge PERFECT",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  3,
+                  10,
+                  4,
+                  10
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": {
+                  "var": "cozy/gold"
+                 },
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "PERFECT",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "FFFFFF"
+                  }
+                 ]
+                },
+                {
+                 "name": "Badge HOTSPOT",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  3,
+                  10,
+                  4,
+                  10
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": {
+                  "var": "cozy/gold"
+                 },
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "HOTSPOT",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "FFFFFF"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "type": "SVG",
+               "name": "Wave",
+               "svg": "<svg width=\"486\" height=\"16\" viewBox=\"0 0 486 16\" preserveAspectRatio=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 8 Q13 0 26 8 Q39 13 52 8 Q65 0 78 8 Q91 13 104 8 Q117 0 130 8 Q143 13 156 8 Q169 0 182 8 Q195 13 208 8 Q221 0 234 8 Q247 13 260 8 Q273 0 286 8 Q299 13 312 8 Q325 0 338 8 Q351 13 364 8 Q377 0 390 8 Q403 13 416 8 Q429 0 442 8 Q455 13 468 8 Q481 0 494 8 V16 H0 Z\" fill=\"#FFF8EC\"/></svg>",
+               "w": 486,
+               "h": 16,
+               "x": 0,
+               "y": 39
+              }
+             ]
+            },
+            {
+             "name": "Body",
+             "layout": "H",
+             "gap": 16,
+             "pad": [
+              8,
+              18,
+              16,
+              18
+             ],
+             "w": 486,
+             "cross": "CENTER",
+             "children": [
+              {
+               "name": "Item Slot",
+               "w": 104,
+               "h": 104,
+               "clip": false,
+               "children": [
+                {
+                 "name": "Slot",
+                 "w": 104,
+                 "h": 104,
+                 "x": 0,
+                 "y": 0,
+                 "radius": 24,
+                 "clip": true,
+                 "fill": "FFFFFF",
+                 "stroke": {
+                  "var": "cozy/track"
+                 },
+                 "strokeW": 2,
+                 "effects": [
+                  {
+                   "color": "3D4B5C",
+                   "a": 0.08,
+                   "y": 4,
+                   "blur": 10
+                  }
+                 ],
+                 "children": [
+                  {
+                   "type": "RECT",
+                   "name": "Img fish/GlowEel",
+                   "w": 83,
+                   "h": 83,
+                   "x": 10,
+                   "y": 10
+                  },
+                  {
+                   "type": "SVG",
+                   "name": "Rarity Corner",
+                   "w": 35,
+                   "h": 35,
+                   "x": 0,
+                   "y": 0,
+                   "svg": "<svg width=\"35\" height=\"35\" viewBox=\"0 0 34 34\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0H34L0 34Z\" fill=\"#5AA9F0\"/></svg>"
+                  }
+                 ]
+                },
+                {
+                 "type": "RECT",
+                 "name": "Img fish/mut_glowing",
+                 "w": 31,
+                 "h": 31,
+                 "x": 7,
+                 "y": 66
+                },
+                {
+                 "name": "New",
+                 "layout": "H",
+                 "pad": [
+                  3,
+                  10,
+                  3,
+                  10
+                 ],
+                 "radius": 999,
+                 "fill": {
+                  "var": "cozy/coral"
+                 },
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "text": "NEW!",
+                   "textStyle": "Aura Fishing/Caption",
+                   "color": {
+                    "var": "cozy/on-accent"
+                   },
+                   "name": "Label"
+                  }
+                 ],
+                 "x": -6,
+                 "y": -8
+                }
+               ]
+              },
+              {
+               "name": "Info",
+               "layout": "V",
+               "gap": 7,
+               "w": 330,
+               "children": [
+                {
+                 "name": "Top Tags",
+                 "layout": "H",
+                 "gap": 6,
+                 "cross": "CENTER",
+                 "children": [
+                  {
+                   "type": "INSTANCE",
+                   "ref": "3487:4328",
+                   "variant": "Rarity=Rare",
+                   "name": "Tag Rare"
+                  },
+                  {
+                   "name": "Badge Manual",
+                   "layout": "H",
+                   "gap": 4,
+                   "pad": [
+                    3,
+                    10,
+                    4,
+                    10
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": {
+                    "var": "cozy/sky"
+                   },
+                   "children": [
+                    {
+                     "type": "TEXT",
+                     "name": "Label",
+                     "text": "Manual",
+                     "font": {
+                      "family": "Nunito",
+                      "style": "ExtraBold"
+                     },
+                     "size": 11,
+                     "color": "FFFFFF"
+                    }
+                   ]
+                  }
+                 ]
+                },
+                {
+                 "type": "TEXT",
+                 "text": "Glowing Glow Eel",
+                 "font": {
+                  "family": "Fredoka One",
+                  "style": "Regular"
+                 },
+                 "size": 27,
+                 "color": "5AA9F0",
+                 "name": "Fish",
+                 "w": 330
+                },
+                {
+                 "name": "Rewards",
+                 "layout": "H",
+                 "gap": 8,
+                 "children": [
+                  {
+                   "name": "Coins",
+                   "layout": "H",
+                   "gap": 8,
+                   "pad": [
+                    6,
+                    14,
+                    6,
+                    10
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": {
+                    "var": "cozy/panel"
+                   },
+                   "stroke": {
+                    "var": "cozy/track"
+                   },
+                   "strokeW": 2,
+                   "children": [
+                    {
+                     "type": "RECT",
+                     "name": "Img ui/status/coin",
+                     "w": 22,
+                     "h": 22
+                    },
+                    {
+                     "type": "TEXT",
+                     "text": "+468",
+                     "font": {
+                      "family": "Fredoka One",
+                      "style": "Regular"
+                     },
+                     "size": 18,
+                     "color": "3D4B5C",
+                     "name": "Value"
+                    }
+                   ]
+                  },
+                  {
+                   "name": "Gems",
+                   "layout": "H",
+                   "gap": 8,
+                   "pad": [
+                    6,
+                    14,
+                    6,
+                    10
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": {
+                    "var": "cozy/panel"
+                   },
+                   "stroke": {
+                    "var": "cozy/track"
+                   },
+                   "strokeW": 2,
+                   "children": [
+                    {
+                     "type": "RECT",
+                     "name": "Img ui/status/gem",
+                     "w": 22,
+                     "h": 22
+                    },
+                    {
+                     "type": "TEXT",
+                     "text": "+1",
+                     "font": {
+                      "family": "Fredoka One",
+                      "style": "Regular"
+                     },
+                     "size": 18,
+                     "color": "3D4B5C",
+                     "name": "Value"
+                    }
+                   ]
+                  }
+                 ]
+                },
+                {
+                 "name": "Breakdown",
+                 "layout": "H",
+                 "gap": 5,
+                 "children": [
+                  {
+                   "name": "Badge Glowing x1.8",
+                   "layout": "H",
+                   "gap": 4,
+                   "pad": [
+                    2,
+                    8,
+                    3,
+                    8
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": "3CC4B0",
+                   "children": [
+                    {
+                     "type": "TEXT",
+                     "name": "Label",
+                     "text": "Glowing x1.8",
+                     "font": {
+                      "family": "Nunito",
+                      "style": "ExtraBold"
+                     },
+                     "size": 11,
+                     "color": "FFFFFF"
+                    }
+                   ]
+                  },
+                  {
+                   "name": "Badge Manual x1.5",
+                   "layout": "H",
+                   "gap": 4,
+                   "pad": [
+                    2,
+                    8,
+                    3,
+                    8
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": {
+                    "var": "cozy/sky"
+                   },
+                   "children": [
+                    {
+                     "type": "TEXT",
+                     "name": "Label",
+                     "text": "Manual x1.5",
+                     "font": {
+                      "family": "Nunito",
+                      "style": "ExtraBold"
+                     },
+                     "size": 11,
+                     "color": "FFFFFF"
+                    }
+                   ]
+                  },
+                  {
+                   "name": "Badge Perfect +0.25",
+                   "layout": "H",
+                   "gap": 4,
+                   "pad": [
+                    2,
+                    8,
+                    3,
+                    8
+                   ],
+                   "cross": "CENTER",
+                   "radius": 999,
+                   "fill": {
+                    "var": "cozy/gold"
+                   },
+                   "children": [
+                    {
+                     "type": "TEXT",
+                     "name": "Label",
+                     "text": "Perfect +0.25",
+                     "font": {
+                      "family": "Nunito",
+                      "style": "ExtraBold"
+                     },
+                     "size": 11,
+                     "color": "FFFFFF"
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "D3 - Overlapping Item Slot (Main Menu Avatar)",
+     "layout": "V",
+     "gap": 8,
+     "x": 1304,
+     "y": 136,
+     "w": 600,
+     "children": [
+      {
+       "type": "TEXT",
+       "text": "D3. Overlapping Item Slot (Main Menu Avatar)",
+       "textStyle": "Aura Fishing/Title",
+       "color": {
+        "var": "cozy/text"
+       },
+       "name": "Option Title"
+      },
+      {
+       "type": "TEXT",
+       "text": "Item Slot bridges the scalloped sky wave; Rare + NEW + Manual stay grouped together above the fish name.",
+       "textStyle": "Aura Fishing/Body",
+       "color": {
+        "var": "cozy/subtext"
+       },
+       "name": "Option Desc",
+       "w": 600
+      },
+      {
+       "name": "Stage",
+       "w": 600,
+       "h": 420,
+       "radius": 20,
+       "clip": true,
+       "fill": {
+        "grad": [
+         "D7F2FC",
+         "9AD4F5"
+        ],
+        "angle": 180
+       },
+       "stroke": {
+        "var": "cozy/track"
+       },
+       "strokeW": 2,
+       "children": [
+        {
+         "type": "RECT",
+         "name": "Water",
+         "w": 600,
+         "h": 189,
+         "x": 0,
+         "y": 231,
+         "fill": {
+          "hex": "7FC3EE",
+          "opacity": 0.42
+         }
+        },
+        {
+         "type": "ELLIPSE",
+         "name": "Island",
+         "w": 432,
+         "h": 90,
+         "x": 84,
+         "y": 193,
+         "fill": {
+          "hex": "7FD3B0",
+          "opacity": 0.48
+         }
+        },
+        {
+         "name": "Catch Card D3",
+         "w": 516,
+         "h": 256,
+         "x": 42,
+         "y": 82,
+         "radius": 42,
+         "fill": {
+          "hex": "FFFFFF",
+          "opacity": 0.58
+         },
+         "stroke": "FFFFFF",
+         "strokeW": 2,
+         "effects": [
+          {
+           "color": "3D4B5C",
+           "a": 0.16,
+           "y": 10,
+           "blur": 28
+          }
+         ],
+         "children": [
+          {
+           "name": "Card",
+           "w": 492,
+           "h": 232,
+           "x": 12,
+           "y": 12,
+           "radius": 30,
+           "clip": true,
+           "fill": {
+            "var": "cozy/panel"
+           },
+           "children": [
+            {
+             "name": "Sky Ribbon",
+             "w": 492,
+             "h": 56,
+             "x": 0,
+             "y": 0,
+             "fill": {
+              "grad": [
+               "A9DCF7",
+               "7FC3EE"
+              ],
+              "angle": 90
+             },
+             "children": [
+              {
+               "type": "ELLIPSE",
+               "name": "Bubble",
+               "w": 10,
+               "h": 10,
+               "x": 146,
+               "y": 14,
+               "fill": {
+                "hex": "FFFFFF",
+                "opacity": 0.4
+               }
+              },
+              {
+               "type": "ELLIPSE",
+               "name": "Bubble",
+               "w": 6,
+               "h": 6,
+               "x": 200,
+               "y": 30,
+               "fill": {
+                "hex": "FFFFFF",
+                "opacity": 0.4
+               }
+              },
+              {
+               "type": "ELLIPSE",
+               "name": "Bubble",
+               "w": 10,
+               "h": 10,
+               "x": 456,
+               "y": 16,
+               "fill": {
+                "hex": "FFFFFF",
+                "opacity": 0.4
+               }
+              },
+              {
+               "type": "SVG",
+               "name": "Sparkle",
+               "svg": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z\" fill=\"#FFE59A\"/></svg>",
+               "w": 16,
+               "h": 16,
+               "x": 166,
+               "y": 14
+              },
+              {
+               "name": "Sky Right Tags",
+               "layout": "H",
+               "gap": 6,
+               "x": 258,
+               "y": 11,
+               "cross": "CENTER",
+               "children": [
+                {
+                 "name": "Badge 4.2 kg",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  3,
+                  10,
+                  4,
+                  10
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": {
+                  "var": "cozy/panel"
+                 },
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "4.2 kg",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "3D4B5C"
+                  }
+                 ]
+                },
+                {
+                 "name": "Badge PERFECT",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  3,
+                  10,
+                  4,
+                  10
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": {
+                  "var": "cozy/gold"
+                 },
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "PERFECT",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "FFFFFF"
+                  }
+                 ]
+                },
+                {
+                 "name": "Badge HOTSPOT",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  3,
+                  10,
+                  4,
+                  10
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": {
+                  "var": "cozy/gold"
+                 },
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "HOTSPOT",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "FFFFFF"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "type": "SVG",
+               "name": "Wave",
+               "svg": "<svg width=\"492\" height=\"16\" viewBox=\"0 0 492 16\" preserveAspectRatio=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 8 Q13 0 26 8 Q39 13 52 8 Q65 0 78 8 Q91 13 104 8 Q117 0 130 8 Q143 13 156 8 Q169 0 182 8 Q195 13 208 8 Q221 0 234 8 Q247 13 260 8 Q273 0 286 8 Q299 13 312 8 Q325 0 338 8 Q351 13 364 8 Q377 0 390 8 Q403 13 416 8 Q429 0 442 8 Q455 13 468 8 Q481 0 494 8 V16 H0 Z\" fill=\"#FFF8EC\"/></svg>",
+               "w": 492,
+               "h": 16,
+               "x": 0,
+               "y": 41
+              }
+             ]
+            },
+            {
+             "name": "Item Slot",
+             "w": 112,
+             "h": 112,
+             "clip": false,
+             "children": [
+              {
+               "name": "Slot",
+               "w": 112,
+               "h": 112,
+               "x": 0,
+               "y": 0,
+               "radius": 25,
+               "clip": true,
+               "fill": "FFFFFF",
+               "stroke": {
+                "var": "cozy/track"
+               },
+               "strokeW": 2,
+               "effects": [
+                {
+                 "color": "3D4B5C",
+                 "a": 0.08,
+                 "y": 4,
+                 "blur": 10
+                }
+               ],
+               "children": [
+                {
+                 "type": "RECT",
+                 "name": "Img fish/GlowEel",
+                 "w": 89,
+                 "h": 89,
+                 "x": 11,
+                 "y": 11
+                },
+                {
+                 "type": "SVG",
+                 "name": "Rarity Corner",
+                 "w": 38,
+                 "h": 38,
+                 "x": 0,
+                 "y": 0,
+                 "svg": "<svg width=\"38\" height=\"38\" viewBox=\"0 0 34 34\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0H34L0 34Z\" fill=\"#5AA9F0\"/></svg>"
+                }
+               ]
+              },
+              {
+               "type": "RECT",
+               "name": "Img fish/mut_glowing",
+               "w": 33,
+               "h": 33,
+               "x": 8,
+               "y": 71
+              }
+             ],
+             "x": 18,
+             "y": 22
+            },
+            {
+             "name": "Info",
+             "layout": "V",
+             "gap": 7,
+             "w": 330,
+             "x": 146,
+             "y": 62,
+             "children": [
+              {
+               "name": "Tags",
+               "layout": "H",
+               "gap": 6,
+               "cross": "CENTER",
+               "children": [
+                {
+                 "type": "INSTANCE",
+                 "ref": "3487:4328",
+                 "variant": "Rarity=Rare",
+                 "name": "Tag Rare"
+                },
+                {
+                 "name": "Badge NEW!",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  3,
+                  10,
+                  4,
+                  10
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": {
+                  "var": "cozy/coral"
+                 },
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "NEW!",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "FFFFFF"
+                  }
+                 ]
+                },
+                {
+                 "name": "Badge Manual",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  3,
+                  10,
+                  4,
+                  10
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": {
+                  "var": "cozy/sky"
+                 },
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "Manual",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "FFFFFF"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "type": "TEXT",
+               "text": "Glowing Glow Eel",
+               "font": {
+                "family": "Fredoka One",
+                "style": "Regular"
+               },
+               "size": 27,
+               "color": "5AA9F0",
+               "name": "Fish",
+               "w": 330
+              },
+              {
+               "name": "Rewards",
+               "layout": "H",
+               "gap": 8,
+               "children": [
+                {
+                 "name": "Coins",
+                 "layout": "H",
+                 "gap": 8,
+                 "pad": [
+                  6,
+                  14,
+                  6,
+                  10
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "FBEAB8",
+                 "effects": [
+                  {
+                   "color": "3D4B5C",
+                   "a": 0.08,
+                   "y": 2,
+                   "blur": 6
+                  }
+                 ],
+                 "children": [
+                  {
+                   "type": "RECT",
+                   "name": "Img ui/status/coin",
+                   "w": 22,
+                   "h": 22
+                  },
+                  {
+                   "type": "TEXT",
+                   "text": "+468",
+                   "font": {
+                    "family": "Fredoka One",
+                    "style": "Regular"
+                   },
+                   "size": 18,
+                   "color": "3D4B5C",
+                   "name": "Value"
+                  }
+                 ]
+                },
+                {
+                 "name": "Gems",
+                 "layout": "H",
+                 "gap": 8,
+                 "pad": [
+                  6,
+                  14,
+                  6,
+                  10
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "E5DBFA",
+                 "effects": [
+                  {
+                   "color": "3D4B5C",
+                   "a": 0.08,
+                   "y": 2,
+                   "blur": 6
+                  }
+                 ],
+                 "children": [
+                  {
+                   "type": "RECT",
+                   "name": "Img ui/status/gem",
+                   "w": 22,
+                   "h": 22
+                  },
+                  {
+                   "type": "TEXT",
+                   "text": "+1",
+                   "font": {
+                    "family": "Fredoka One",
+                    "style": "Regular"
+                   },
+                   "size": 18,
+                   "color": "3D4B5C",
+                   "name": "Value"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "name": "Breakdown",
+               "layout": "H",
+               "gap": 5,
+               "children": [
+                {
+                 "name": "Badge Glowing x1.8",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  2,
+                  8,
+                  3,
+                  8
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": "3CC4B0",
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "Glowing x1.8",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "FFFFFF"
+                  }
+                 ]
+                },
+                {
+                 "name": "Badge Manual x1.5",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  2,
+                  8,
+                  3,
+                  8
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": {
+                  "var": "cozy/sky"
+                 },
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "Manual x1.5",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "FFFFFF"
+                  }
+                 ]
+                },
+                {
+                 "name": "Badge Perfect +0.25",
+                 "layout": "H",
+                 "gap": 4,
+                 "pad": [
+                  2,
+                  8,
+                  3,
+                  8
+                 ],
+                 "cross": "CENTER",
+                 "radius": 999,
+                 "fill": {
+                  "var": "cozy/gold"
+                 },
+                 "children": [
+                  {
+                   "type": "TEXT",
+                   "name": "Label",
+                   "text": "Perfect +0.25",
+                   "font": {
+                    "family": "Nunito",
+                    "style": "ExtraBold"
+                   },
+                   "size": 11,
+                   "color": "FFFFFF"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

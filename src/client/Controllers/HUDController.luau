@@ -28,6 +28,7 @@ local HUDScreen = require(script.Parent.Parent.UI.Screens.HUD)
 local Modal = require(script.Parent.Parent.UI.Modal)
 local MakeTile = (require(script.Parent.Parent.UI.Screens:WaitForChild("Components")) :: any).Make.MenuTile
 local CastPopup = require(script.Parent.Parent.UI.CastPopup) -- Depth popup
+local DepthLabel = require(ReplicatedStorage:WaitForChild("Shared").Util.DepthLabel)
 local DataController = require(script.Parent.DataController)
 local SoundController = require(script.Parent.SoundController)
 
@@ -63,6 +64,7 @@ HUD.TargetDepth = 10
 local refs: { [string]: any } = {}
 local notifyHolder: Frame
 local catchCard: GuiObject? = nil
+local catchUnlockAt = 0 -- os.clock() when the shown catch card may be dismissed by input
 
 -- Notifications ------------------------------------------------------------
 
@@ -99,6 +101,11 @@ function HUD.Notify(text: string, color: Color3?)
 	end)
 end
 
+-- True while a freshly shown catch card ignores dismissing input (long enough to read what was caught).
+function HUD.CatchLocked(): boolean
+	return catchCard ~= nil and os.clock() < catchUnlockAt
+end
+
 function HUD.HideCatch()
 	if catchCard then
 		catchCard:Destroy()
@@ -112,17 +119,15 @@ function HUD.ShowCatch(result: any)
 	local rarity = Registry.Rarities[fish.Rarity]
 	local mut = entry.Mutation and Registry.Mutations[entry.Mutation]
 
-	-- Figma 04 · Catch Result (Components prefab "CatchCard")
+	-- Figma 04G/04H Option D (Components prefab "CatchCard")
 	HUD.HideCatch()
-	local card = Components.Clone("CatchCard")
-	catchCard = card
+	local root = Components.Clone("CatchCard")
+	catchCard = root
+	catchUnlockAt = os.clock() + Registry.GameConfig.CatchCardLockSeconds
 	-- the Components sheet stores samples at 0,0 in their grid cell: place the clone at screen centre
-	card.AnchorPoint = Vector2.new(0.5, 0.5)
-	card.Position = UDim2.fromScale(0.5, 0.5)
-	card.Parent = HUD.Gui
-	New.FitToScreen(card)
-	New.Pop(card) -- built already shown: no Enabled/Visible change to trigger it
-	New.ApplyImages(card)
+	root.AnchorPoint = Vector2.new(0.5, 0.5)
+	root.Position = UDim2.fromScale(0.5, 0.5)
+	root.Parent = HUD.Gui
 
 	SoundController.Play("ui_open")
 	if rarity.Tier >= 3 then
@@ -130,44 +135,79 @@ function HUD.ShowCatch(result: any)
 	else
 		SoundController.Play("catch")
 	end
-	local tags = card.Tags
-	tags.Rarity.Text = string.upper(rarity.Name)
-	tags.Rarity.BackgroundColor3 = rarity.Color
-	tags.New.Visible = result.New == true
-	tags.Mutation.Visible = mut ~= nil
+
+	local card = root.Card
+	local sky = card.SkyHeader
+	local body = card.Body
+	local idRow = body.IdentityRow
+
+	sky.New.Visible = result.New == true
+	sky.MutationBadge.Visible = mut ~= nil
 	if mut then
-		New.SetImageKey(tags.Mutation, "fish/mut_" .. string.lower(entry.Mutation), mut.Color)
+		sky.MutationBadge.BackgroundColor3 = mut.Color:Lerp(Color3.new(1, 1, 1), 0.72)
+		New.SetImageKey(sky.MutationBadge.Icon, "fish/mut_" .. string.lower(entry.Mutation), mut.Color)
 	end
-	New.SetImageKey(card.Picture, "fish/" .. entry.Fish, rarity.Color, string.sub(fish.Name, 1, 1))
-	card.FishName.Text = (if mut then mut.Name .. " " else "") .. fish.Name
-	card.FishName.TextColor3 = rarity.Color
-	local meta = { { Text = `{entry.Weight} kg` }, { Text = result.Mode, Color = T.Sky } }
-	if result.Perfect then
-		table.insert(meta, { Text = "PERFECT", Color = T.Gold })
+	New.SetImageKey(sky.Picture, "fish/" .. entry.Fish, rarity.Color, string.sub(fish.Name, 1, 1))
+
+	idRow.Rarity.Text = string.upper(rarity.Name)
+	idRow.Rarity.BackgroundColor3 = rarity.Color
+	idRow.Weight.Text = `{entry.Weight} kg`
+	idRow.Hotspot.Visible = result.Hotspot == true
+
+	local fullName = (if mut then mut.Name .. " " else "") .. fish.Name
+	local nameSize = New.FigmaSize(T.Font, if #fullName > 22 then 28 else 32)
+	body.FishName.Text = fullName
+	body.FishName.TextColor3 = rarity.Color
+	body.FishName.TextSize = nameSize
+	local sizeCap = body.FishName:FindFirstChildOfClass("UITextSizeConstraint")
+	if sizeCap then
+		sizeCap.MaxTextSize = nameSize
 	end
-	if result.Hotspot then
-		table.insert(meta, { Text = "HOTSPOT", Color = T.Gold })
-	end
-	New.SetBadges(card.Meta, meta)
-	New.FormatCurrencyChip(card.Rewards.Coins, 20)
-	New.FormatCurrencyChip(card.Rewards.Gems, 20)
-	card.Rewards.Coins.Value.Text = `+{Format.Number(result.Value)}`
-	card.Rewards.Gems.Visible = result.Gems > 0
-	card.Rewards.Gems.Value.Text = `+{result.Gems}`
-	-- why it's worth that much: mutation, manual and perfect multipliers (GameConfig / Mutations)
-	local breakdown = {}
+
+	local rewards = body.Rewards
+	New.FormatCurrencyChip(rewards.Coins, 20)
+	New.FormatCurrencyChip(rewards.Gems, 20)
+	rewards.Coins.Value.Text = `+{Format.Number(result.Value)}`
+	rewards.Gems.Visible = (result.Gems or 0) > 0
+	rewards.Gems.Value.Text = `+{result.Gems}`
+
+	-- Zero-duplicate bonus strip: each multiplier/mode source appears once
+	local bonuses = {}
 	if mut then
-		table.insert(breakdown, { Text = `{mut.Name} x{mut.ValueMultiplier}`, Color = mut.Color })
+		table.insert(bonuses, { Text = `{mut.Name} x{mut.ValueMultiplier}`, Color = mut.Color })
 	end
 	if result.Mode == "Manual" then
-		table.insert(breakdown, { Text = `Manual x{Registry.GameConfig.ManualMultiplier}`, Color = T.Sky })
+		table.insert(bonuses, { Text = `Manual x{Registry.GameConfig.ManualMultiplier}`, Color = T.Sky })
+	elseif result.Mode then
+		table.insert(bonuses, { Text = result.Mode, Color = T.Sky })
 	end
 	if result.Perfect then
-		table.insert(breakdown, { Text = `Perfect +{Registry.GameConfig.PerfectCatchBonus}`, Color = T.Gold })
+		table.insert(bonuses, { Text = `Perfect +{Registry.GameConfig.PerfectCatchBonus}`, Color = T.Gold })
 	end
-	New.SetBadges(card.Breakdown, breakdown)
-	card.Breakdown.Visible = #breakdown > 0
-	card.Size = UDim2.fromOffset(400, if #breakdown > 0 then 404 else 375)
+	if (result.Streak or 0) > 0 and (result.StreakBonus or 0) > 0 then
+		table.insert(bonuses, { Text = `Streak x{result.Streak} +{math.round(result.StreakBonus * 100)}%`, Color = T.Accent })
+	end
+	if (result.Hot or 1) > 1 then
+		table.insert(bonuses, { Text = `HOT x{result.Hot}`, Color = Color3.fromRGB(255, 122, 89) })
+	end
+	New.SetBadges(body.Bonuses, bonuses)
+	body.Bonuses.Visible = #bonuses > 0
+
+	local function syncGlassSize()
+		local scObj = root:FindFirstChildOfClass("UIScale")
+		local sc = if scObj and scObj.Scale > 0 then scObj.Scale else 1
+		local h = math.round(card.AbsoluteSize.Y / sc) + 24
+		if h > 24 then
+			root.Size = UDim2.fromOffset(424, h)
+		end
+	end
+	syncGlassSize()
+	card:GetPropertyChangedSignal("AbsoluteSize"):Connect(syncGlassSize)
+
+	New.FitToScreen(root)
+	New.Pop(root) -- built already shown: no Enabled/Visible change to trigger it
+	New.ApplyImages(root)
+
 	if result.Kept == false then
 		HUD.Notify("Bag full - the fish was released. Sell or open items!", T.Bad)
 	end
@@ -179,7 +219,7 @@ function HUD.ShowCatch(result: any)
 		HUD.Notify(`LEVEL UP! +{result.LevelsGained * Registry.GameConfig.GemsPerLevel} gems`, T.Gem)
 	end
 	task.delay(2.6, function()
-		if catchCard == card then
+		if catchCard == root then
 			HUD.HideCatch()
 		end
 	end)
@@ -233,13 +273,13 @@ function HUD.RefreshDepthButton()
 		HUD.TargetDepth = profile.Settings.TargetDepth or HUD.TargetDepth
 	end
 	HUD.TargetDepth = math.clamp(HUD.TargetDepth, 0, HUD.MaxDepth())
-	refs.DepthValue.Text = `{HUD.TargetDepth}m`
+	refs.DepthValue.Text = DepthLabel.Format(HUD.TargetDepth)
 end
 
 -- Sets the target depth (HUD button and Depth popup): clamped to the line, saved shortly after the last change.
 function HUD.SetDepth(value: number)
 	HUD.TargetDepth = math.clamp(math.round(value), 0, HUD.MaxDepth())
-	refs.DepthValue.Text = `{HUD.TargetDepth}m`
+	refs.DepthValue.Text = DepthLabel.Format(HUD.TargetDepth)
 	depthDirty += 1
 	local mine = depthDirty
 	task.delay(0.6, function()
@@ -569,6 +609,8 @@ function HUD.Init()
 	refs.Auto = find("Actions/Auto")
 	local sell = find("Actions/Sell")
 	local autoOn = false
+	local autoCycle: { Cycle: number, StartedAt: number }? = nil
+	local setAutoRing = HUDScreen.AttachCycleRing(refs.Auto, T.Good)
 	refs.Auto.Activated:Connect(function()
 		if HUD.WaterLocked and not autoOn then
 			HUD.Notify("Go to the water to fish", T.Bad)
@@ -576,6 +618,22 @@ function HUD.Init()
 		end
 		autoOn = not autoOn
 		HUD.AutoToggled:Fire(autoOn)
+	end)
+	-- FishingController passes the server's { Cycle, StartedAt } at the start of every auto cycle (nil = stopped)
+	function HUD.SetAutoCycle(info: any?)
+		autoCycle = if info and info.Cycle and info.StartedAt then { Cycle = info.Cycle, StartedAt = info.StartedAt } else nil
+		if not autoCycle then
+			setAutoRing(nil)
+		end
+	end
+	game:GetService("RunService").RenderStepped:Connect(function()
+		local c = autoCycle
+		if c and autoOn then
+			setAutoRing((workspace:GetServerTimeNow() - c.StartedAt) / math.max(c.Cycle, 0.1))
+		elseif c then
+			autoCycle = nil
+			setAutoRing(nil)
+		end
 	end)
 	function HUD.SetAuto(on: boolean)
 		autoOn = on
@@ -696,12 +754,15 @@ function HUD.Init()
 		scales[c] = c:FindFirstChild("Scale") or New("UIScale", { Name = "Scale", Parent = c })
 	end
 	local menuList = menu:FindFirstChildOfClass("UIListLayout")
+	local laying, lastCompact = false, false
 	local function layout()
 		local size = gui.AbsoluteSize
-		if size.X <= 0 or size.Y <= 0 then
+		if laying or size.X <= 0 or size.Y <= 0 then
 			return
 		end
-		local compact = size.Y < 500
+		laying = true
+		local compact = if lastCompact then size.Y < 540 else size.Y < 500 -- dead band: no flip-flop on the border
+		lastCompact = compact
 		local scale = math.clamp(math.min(size.Y / 620, size.X / 1100), 0.6, 1)
 		for _, c in clusters do
 			scales[c].Scale = scale
@@ -718,7 +779,9 @@ function HUD.Init()
 		if compact then
 			menuList.FillDirection = Enum.FillDirection.Horizontal
 			menu.AnchorPoint = Vector2.new(1, 0)
-			menu.Position = UDim2.new(1, -12, 0, 8)
+			-- near the top edge with a little breathing room: the HUD starts below the Roblox top bar, so lift the row by that inset
+			local inset = game:GetService("GuiService"):GetGuiInset()
+			menu.Position = UDim2.new(1, -12, 0, 18 - inset.Y)
 			menu.Size = UDim2.fromOffset(count * 80 + (count - 1) * 10, 88)
 		else
 			menuList.FillDirection = Enum.FillDirection.Vertical
@@ -738,6 +801,7 @@ function HUD.Init()
 		refs.Status.Position = UDim2.new(0.5, 0, 1, -math.floor(70 * scale) - 16 - math.floor(20 * scale))
 		-- mobile CAST: left of and slightly above the Roblox jump button (Figma HUD 3760:5656)
 		refs.Cast.Position = UDim2.new(1, -math.floor(172 * scale), 1, -math.floor(78 * scale))
+		laying = false
 	end
 	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
 	task.defer(layout)

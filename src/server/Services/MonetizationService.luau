@@ -276,8 +276,14 @@ function MonetizationService.Init()
 
 	MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(player, passId, purchased)
 		local key = passByRobloxId[passId]
-		if purchased and key and DataService.WaitFor(player) then
-			MonetizationService.SetPass(player, key, "Owned")
+		local data = if purchased and key then DataService.WaitFor(player) else nil
+		if data and key then
+			if data.DevMutedPasses then
+				data.DevMutedPasses[key] = nil -- a real buy overrides the Dev "revoke pass" mute
+			end
+			-- A Studio purchase is simulated (Roblox never reports it as owned): save it as "Dev" so a live server
+			-- does not revoke it on the next join (refreshPasses only revokes "Owned").
+			MonetizationService.SetPass(player, key, if RunService:IsStudio() then "Dev" else "Owned")
 			notify(player, `Thanks! {Products.Passes[key].Name} is now active.`, GOOD)
 		end
 	end)

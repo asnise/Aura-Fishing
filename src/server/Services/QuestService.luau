@@ -27,6 +27,13 @@ local rng = Random.new()
 
 local function refreshUnclaimed(data: any)
 	local any = false
+	for id in Registry.QuestMilestones do
+		local e = data.Quests.Milestones and data.Quests.Milestones[id]
+		local progress = if e then e.Progress else Quests.DoneCount(data.Quests)
+		if not (e and e.Claimed) and #data.Quests.List > 0 and progress >= #data.Quests.List then
+			any = true
+		end
+	end
 	for _, e in data.Quests.List do
 		local q = Registry.Quests[e.Id]
 		if q and not e.Claimed and e.Progress >= q.Target then
@@ -72,9 +79,31 @@ local function ensureDay(player: Player, data: any): boolean
 	end
 	data.Quests.Day = today
 	data.Quests.List = roll(data)
+	data.Quests.Milestones = {}
 	data.Quests.Unclaimed = false
 	DataService.MarkDirty(player)
 	return true
+end
+
+-- Milestone value: "QuestsDone" milestones gain +1 every time a quest of today's list completes.
+local function milestoneAdd(player: Player, data: any, kind: string)
+	data.Quests.Milestones = data.Quests.Milestones or {}
+	local target = #data.Quests.List
+	for id, m in Registry.QuestMilestones do
+		if m.Kind == kind then
+			local e = data.Quests.Milestones[id]
+			if not e then
+				e = { Progress = 0, Claimed = false }
+				data.Quests.Milestones[id] = e
+			end
+			if e.Progress < target then
+				e.Progress += 1
+				if e.Progress >= target then
+					Remotes.Event("Notify"):FireClient(player, `{m.Text} done: {m.Sub} - claim your reward!`, Color3.fromRGB(79, 175, 138))
+				end
+			end
+		end
+	end
 end
 
 -- Adds progress to every unclaimed quest of `kind` that `match` accepts.
@@ -96,6 +125,7 @@ local function progress(player: Player, kind: string, amount: number, match: ((a
 				changed = true
 				if e.Progress >= q.Target then
 					QuestService.Completed:Fire(player, e.Id)
+					milestoneAdd(player, data, "QuestsDone")
 					Remotes.Event("Notify"):FireClient(player, `Quest done: {Quests.Text(e.Id)} — claim your reward!`, Color3.fromRGB(79, 175, 138))
 				end
 			end
@@ -111,12 +141,39 @@ function QuestService.Add(player: Player, kind: string, amount: number)
 	progress(player, kind, amount)
 end
 
+function QuestService.ClaimMilestone(player: Player, data: any, id: string): (boolean, string, any)
+	local m = Registry.QuestMilestones[id]
+	local e = data.Quests.Milestones and data.Quests.Milestones[id]
+	if not m then
+		return false, "Unknown quest", Quests.State(data)
+	end
+	if e and e.Claimed then
+		return false, "Already claimed", Quests.State(data)
+	end
+	if not e then
+		e = { Progress = Quests.DoneCount(data.Quests), Claimed = false } -- quests finished before the milestone existed
+		data.Quests.Milestones = data.Quests.Milestones or {}
+		data.Quests.Milestones[id] = e
+	end
+	if e.Progress < #data.Quests.List then
+		return false, "Not finished yet", Quests.State(data)
+	end
+	e.Claimed = true
+	data.Gems += m.RewardGems
+	refreshUnclaimed(data)
+	DataService.MarkDirty(player)
+	return true, `+{m.RewardGems} Gems`, Quests.State(data)
+end
+
 function QuestService.Claim(player: Player, index: any): (boolean, string, any)
 	local data = DataService.Get(player)
 	if not data then
 		return false, "Invalid request", nil
 	end
 	ensureDay(player, data)
+	if type(index) == "string" then
+		return QuestService.ClaimMilestone(player, data, index)
+	end
 	local e = if type(index) == "number" then data.Quests.List[index] else nil
 	local q = e and Registry.Quests[e.Id]
 	if not e or not q then

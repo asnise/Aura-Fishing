@@ -1,0 +1,26 @@
+{
+  "boundary": {
+    "sha256": "f2d55134d3d261814330b88ac548e535ea1eba38132477452bd72ab83fe3240c",
+    "operation": "operations/45bdd7ce-062b-4f0b-8369-b7df8b0180d6",
+    "assetId": "75217985056244",
+    "moderation": "Reviewing"
+  },
+  "caustics": {
+    "sha256": "28facedb79b3e8c9a045ee180aa0920f306704e5807d42626bb8a8828f08db88",
+    "operation": "operations/7d96d5a3-df16-4fc6-83b3-ae82bf7d99ea",
+    "assetId": "116185018146908",
+    "moderation": "Reviewing"
+  },
+  "bubble": {
+    "sha256": "2f9ddd13cd5753564d7017c4459514719701cfe988aaa3cdc8d4eeab4a62cc42",
+    "operation": "operations/99ae2d46-14e4-4aad-ba49-9b58331e6e98",
+    "assetId": "77774827884340",
+    "moderation": "Reviewing"
+  },
+  "spark": {
+    "sha256": "5ed80fa7106446d814d8f1695519e78de7629045adafc752d081b85ba30eb273",
+    "operation": "operations/e8f16067-c0ea-431b-b22b-5e7cdc0ae4a2",
+    "assetId": "116962863041003",
+    "moderation": "Reviewing"
+  }
+}

@@ -30,13 +30,39 @@ def arg(name):
 
 
 def request(method, url, key, body=None, headers=None):
-    req = urllib.request.Request(url, data=body, method=method, headers={"x-api-key": key, **(headers or {})})
+    for attempt in range(3):  # network hiccups (SSL EOF) are retried; HTTP errors are not
+        req = urllib.request.Request(url, data=body, method=method, headers={"x-api-key": key, **(headers or {})})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode("utf-8", "replace")[:300]
+            raise RuntimeError(f"HTTP {e.code}: {detail}") from None
+        except urllib.error.URLError:
+            if attempt == 2:
+                raise
+            time.sleep(3)
+
+
+def post_with_curl(path, meta, key):
+    """Same upload through curl (Windows' own TLS). The key goes in on stdin, never on the command line."""
+    import subprocess
+    import tempfile
+
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
+        json.dump(meta, f)
     try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return json.loads(r.read().decode("utf-8"))
-    except urllib.error.HTTPError as e:
-        detail = e.read().decode("utf-8", "replace")[:300]
-        raise RuntimeError(f"HTTP {e.code}: {detail}") from None
+        cmd = ["curl.exe" if os.name == "nt" else "curl", "-sS", "--max-time", "120", "-K", "-", API + "assets",
+               "-F", f"request=<{f.name};type=application/json", "-F", f"fileContent=@{path};type=image/png"]
+        r = subprocess.run(cmd, input=f'header = "x-api-key: {key}"\n', capture_output=True, text=True)
+    finally:
+        os.unlink(f.name)
+    if r.returncode != 0:
+        raise RuntimeError(f"curl failed: {r.stderr.strip()[:200]}")
+    try:
+        return json.loads(r.stdout)
+    except ValueError:
+        raise RuntimeError(f"curl got a non-JSON reply: {r.stdout[:200]}") from None
 
 
 def upload(path, name, creator, key):
@@ -54,7 +80,13 @@ def upload(path, name, creator, key):
         f"--{boundary}\r\nContent-Disposition: form-data; name=\"fileContent\"; filename=\"{os.path.basename(path)}\"\r\n"
         f"Content-Type: {ctype}\r\n\r\n"
     ).encode() + data + f"\r\n--{boundary}--\r\n".encode()
-    op = request("POST", API + "assets", key, body, {"Content-Type": f"multipart/form-data; boundary={boundary}"})
+    try:
+        op = request("POST", API + "assets", key, body, {"Content-Type": f"multipart/form-data; boundary={boundary}"})
+    except urllib.error.URLError as e:  # Python's SSL stack fails on some networks (SSL EOF): retry with curl
+        print(f"    python SSL failed ({e.reason}); retrying with curl")
+        op = post_with_curl(path, meta, key)
+    if "path" not in op and not op.get("done"):  # an error reply (bad key / permissions), not an operation
+        raise RuntimeError(f"HTTP 403: {json.dumps(op)[:300]}")
     for _ in range(60):
         if op.get("done"):
             res = op.get("response", {})
