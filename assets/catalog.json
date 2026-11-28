@@ -131,6 +131,34 @@
     "Game Menus (Cozy Lake) › 12 · Main Menu"
    ]
   },
+  "shape_wave_catch": {
+   "file": "assets/ui-global/shape_wave_catch.png",
+   "figma": "3823:3820",
+   "size": [
+    800,
+    44
+   ],
+   "tintable": true,
+   "note": "Catch Card sky header wavy bottom edge (8 crests across 400px, tint = panel colour #FFF8EC).",
+   "rbxassetid": "rbxassetid://86953391714601",
+   "used_by": [
+    "04G/04H/04I · Catch Card (Option D)"
+   ]
+  },
+  "icon_sparkle": {
+   "file": "assets/ui-global/icon_sparkle.png",
+   "figma": "3823:3825",
+   "size": [
+    128,
+    128
+   ],
+   "tintable": true,
+   "note": "4-point diamond sparkle in Catch Card sky header (tint = white or soft yellow #FFE59A).",
+   "rbxassetid": "rbxassetid://118255712484302",
+   "used_by": [
+    "04G/04H/04I · Catch Card (Option D)"
+   ]
+  },
   "fx_rays": {
    "file": "assets/ui-global/fx_rays.png",
    "figma": "3493:22460",
@@ -1061,7 +1089,7 @@
     512,
     512
    ],
-   "rbxassetid": "rbxassetid://118756615792393",
+   "rbxassetid": "rbxassetid://110375880421204",
    "used_by": [
     "Components board › Img fish/NagaHatchling",
     "Game Menus (Cozy Lake) › 13 · Inventory"
@@ -2832,6 +2860,222 @@
    ],
    "global": false,
    "rbxassetid": "rbxassetid://138860484872786"
+  },
+  "ui/shop/boost_daily": {
+   "file": "assets/art/ui/shop/boost_daily.png",
+   "sheet": "",
+   "desc": "",
+   "size": [
+    512,
+    512
+   ],
+   "used_by": [],
+   "global": false,
+   "rbxassetid": "rbxassetid://90609518274044"
+  },
+  "ui/shop/boost_weekly": {
+   "file": "assets/art/ui/shop/boost_weekly.png",
+   "sheet": "",
+   "desc": "",
+   "size": [
+    512,
+    512
+   ],
+   "used_by": [],
+   "global": false,
+   "rbxassetid": ""
+  },
+  "ui/shop/coins_mega": {
+   "file": "assets/art/ui/shop/coins_mega.png",
+   "sheet": "",
+   "desc": "",
+   "size": [
+    512,
+    512
+   ],
+   "used_by": [],
+   "global": false,
+   "rbxassetid": ""
+  },
+  "ui/shop/coins_ultra": {
+   "file": "assets/art/ui/shop/coins_ultra.png",
+   "sheet": "",
+   "desc": "",
+   "size": [
+    512,
+    512
+   ],
+   "used_by": [],
+   "global": false,
+   "rbxassetid": ""
+  },
+  "ui/shop/coins_xl": {
+   "file": "assets/art/ui/shop/coins_xl.png",
+   "sheet": "",
+   "desc": "",
+   "size": [
+    512,
+    512
+   ],
+   "used_by": [],
+   "global": false,
+   "rbxassetid": ""
+  },
+  "ui/shop/gems_mega": {
+   "file": "assets/art/ui/shop/gems_mega.png",
+   "sheet": "",
+   "desc": "",
+   "size": [
+    512,
+    512
+   ],
+   "used_by": [],
+   "global": false,
+   "rbxassetid": "rbxassetid://102798388710482"
+  },
+  "ui/shop/gems_ultra": {
+   "file": "assets/art/ui/shop/gems_ultra.png",
+   "sheet": "",
+   "desc": "",
+   "size": [
+    512,
+    512
+   ],
+   "used_by": [],
+   "global": false,
+   "rbxassetid": "rbxassetid://91915601738556"
+  },
+  "ui/shop/gems_xl": {
+   "file": "assets/art/ui/shop/gems_xl.png",
+   "sheet": "",
+   "desc": "",
+   "size": [
+    512,
+    512
+   ],
+   "used_by": [],
+   "global": false,
+   "rbxassetid": "rbxassetid://107873992505648"
+  },
+  "ui/shop/pack_angler": {
+   "file": "assets/art/ui/shop/pack_angler.png",
+   "sheet": "",
+   "desc": "",
+   "size": [
+    512,
+    512
+   ],
+   "used_by": [],
+   "global": false,
+   "rbxassetid": "rbxassetid://131502491609893"
+  },
+  "ui/shop/pack_aquarium": {
+   "file": "assets/art/ui/shop/pack_aquarium.png",
+   "sheet": "",
+   "desc": "",
+   "size": [
+    512,
+    512
+   ],
+   "used_by": [],
+   "global": false,
+   "rbxassetid": "rbxassetid://97343778739157"
+  },
+  "ui/shop/pack_aura_roller": {
+   "file": "assets/art/ui/shop/pack_aura_roller.png",
+   "sheet": "",
+   "desc": "",
+   "size": [
+    512,
+    512
+   ],
+   "used_by": [],
+   "global": false,
+   "rbxassetid": "rbxassetid://114526823168579"
+  },
+  "ui/shop/pack_deep_sea": {
+   "file": "assets/art/ui/shop/pack_deep_sea.png",
+   "sheet": "",
+   "desc": "",
+   "size": [
+    512,
+    512
+   ],
+   "used_by": [],
+   "global": false,
+   "rbxassetid": "rbxassetid://89138119372059"
+  },
+  "ui/shop/pack_legend_chest": {
+   "file": "assets/art/ui/shop/pack_legend_chest.png",
+   "sheet": "",
+   "desc": "",
+   "size": [
+    512,
+    512
+   ],
+   "used_by": [],
+   "global": false,
+   "rbxassetid": "rbxassetid://82886621721051"
+  },
+  "ui/shop/pack_lucky": {
+   "file": "assets/art/ui/shop/pack_lucky.png",
+   "sheet": "",
+   "desc": "",
+   "size": [
+    512,
+    512
+   ],
+   "used_by": [],
+   "global": false,
+   "rbxassetid": "rbxassetid://137548004827427"
+  },
+  "ui/shop/pack_mastery": {
+   "file": "assets/art/ui/shop/pack_mastery.png",
+   "sheet": "",
+   "desc": "",
+   "size": [
+    512,
+    512
+   ],
+   "used_by": [],
+   "global": false,
+   "rbxassetid": "rbxassetid://78836762695087"
+  },
+  "ui/shop/pack_naga_tide": {
+   "file": "assets/art/ui/shop/pack_naga_tide.png",
+   "sheet": "",
+   "desc": "",
+   "size": [
+    512,
+    512
+   ],
+   "used_by": [],
+   "global": false,
+   "rbxassetid": "rbxassetid://109484088219976"
+  },
+  "ui/shop/pack_pearl_boost": {
+   "file": "assets/art/ui/shop/pack_pearl_boost.png",
+   "sheet": "",
+   "desc": "",
+   "size": [
+    512,
+    512
+   ],
+   "used_by": [],
+   "global": false,
+   "rbxassetid": "rbxassetid://111953451946067"
+  },
+  "ui/shop/pack_whale": {
+   "file": "assets/art/ui/shop/pack_whale.png",
+   "sheet": "",
+   "desc": "",
+   "size": [
+    512,
+    512
+   ],
+   "used_by": [],
+   "global": false,
+   "rbxassetid": "rbxassetid://83301253051549"
   }
  },
  "components": {

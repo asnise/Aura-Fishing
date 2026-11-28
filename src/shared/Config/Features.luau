@@ -50,7 +50,7 @@ local Features: { [string]: Feature } = {
 	-- In-game settings window (Low FX already lives in the Auras window)
 	Settings = {
 		Enabled = true, -- C10: opens "Settings & Credits" (UI/Credits) until real settings exist
-		Notice = "Settings are coming soon. Low FX is in the Auras window.",
+		Notice = "Settings are coming soon.",
 	},
 	-- Roblox friend invite prompt (works now)
 	Friends = {

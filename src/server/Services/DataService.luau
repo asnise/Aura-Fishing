@@ -64,7 +64,7 @@ local function buildTemplate()
 		Gacha = { Pity = {}, PityHard = {}, Pulls = {}, Claimed = {} }, -- per banner id (Config/AuraBanners)
 		Bag = {}, -- Items (shared/Items/ItemContainer): fish, spare + worn rods/lines, chests
 		Fishdex = {},
-		Settings = { LowFX = false, TargetDepth = 10, AutoDepth = false, MusicVolume = Registry.Sounds.Buses.Music.Default, SFXVolume = Registry.Sounds.Buses.SFX.Default },
+		Settings = { LowFX = false, AuraVFX = "High", AuraVFXOn = true, AuraRange = "Long", TargetDepth = 10, AutoDepth = false, MusicVolume = Registry.Sounds.Buses.Music.Default, SFXVolume = Registry.Sounds.Buses.SFX.Default },
 		Lifetime = { Caught = 0, CoinsEarned = 0, PearlsEarned = 0 },
 		NextUid = 1,
 		Pearls = 0, -- Aquarium currency (float; UI floors it)

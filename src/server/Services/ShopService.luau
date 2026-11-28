@@ -485,6 +485,13 @@ function ShopService.Init()
 		end
 		if key == "LowFX" and type(value) == "boolean" then
 			data.Settings.LowFX = value
+		elseif key == "AuraVFX" and (value == "Low" or value == "Mid" or value == "High") then
+			data.Settings.AuraVFX = value
+			data.Settings.LowFX = value == "Low" -- keeps the legacy flag in step so old saves migrate once
+		elseif key == "AuraVFXOn" and type(value) == "boolean" then
+			data.Settings.AuraVFXOn = value
+		elseif key == "AuraRange" and (value == "Short" or value == "Mid" or value == "Long") then
+			data.Settings.AuraRange = value
 		elseif (key == "MusicVolume" or key == "SFXVolume") and type(value) == "number" and value == value then
 			data.Settings[key] = math.clamp(value, 0, 1)
 		elseif key == "AutoDepth" and type(value) == "boolean" then

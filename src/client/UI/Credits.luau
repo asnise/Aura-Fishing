@@ -10,12 +10,13 @@ local New = require(script.Parent.New)
 local Window = require(script.Parent.Window)
 local UserInputService = game:GetService("UserInputService")
 local SoundController = require(script.Parent.Parent.Controllers.SoundController)
+local AuraFXController = require(script.Parent.Parent.Controllers.AuraFXController)
 
 local T = New.Theme
 
 local Credits = {}
 
-local shell = Window.Shell({ Name = "Credits", Title = "Settings & Credits", Size = Vector2.new(520, 540), Padding = 20 })
+local shell = Window.Shell({ Name = "Credits", Title = "Settings & Credits", Size = Vector2.new(520, 660), Padding = 20 })
 local window = shell.Frame
 -- Volume slider row: label + percent on top, draggable track below. Applies live, SoundController saves it.
 local function volumeRow(y: number, label: string, bus: string)
@@ -66,17 +67,78 @@ local function volumeRow(y: number, label: string, bus: string)
 end
 local refreshMusic = volumeRow(62, "Music", "Music")
 local refreshSfx = volumeRow(136, "Sound effects", "SFX")
+-- Aura VFX section: header with an On/Off switch; the option rows (Quality, Range) collapse when it is off.
+local AURA_Y, HEADER_H, ROW_H, GAP = 210, 56, 70, 8
+local list -- credits list, moved up/down as the section collapses
+local aura = New("Frame", { Name = "Aura VFX", BackgroundTransparency = 1, Position = UDim2.fromOffset(0, AURA_Y), Size = UDim2.new(1, 0, 0, HEADER_H), Parent = window })
+local header = New.Panel({ Name = "Header", Size = UDim2.new(1, 0, 0, HEADER_H), BackgroundColor3 = T.PanelLight, Parent = aura })
+New.Title({ Position = UDim2.fromOffset(14, 0), Size = UDim2.new(1, -110, 1, 0), Text = "Aura VFX", MaxTextSize = 22, TextXAlignment = Enum.TextXAlignment.Left, Parent = header })
+local switch = New("TextButton", { Name = "Switch", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -14, 0.5, 0), Size = UDim2.fromOffset(72, 34), Text = "", AutoButtonColor = false, BorderSizePixel = 0, Parent = header, [New.Children] = { New.Pill() } })
+local switchKnob = New("Frame", { Name = "Knob", AnchorPoint = Vector2.new(0, 0.5), Size = UDim2.fromOffset(28, 28), BackgroundColor3 = T.Panel, Parent = switch, [New.Children] = { New.Pill() } })
+local body = New("Frame", { Name = "Body", BackgroundTransparency = 1, Position = UDim2.fromOffset(0, HEADER_H + GAP), Size = UDim2.new(1, 0, 0, ROW_H * 2 + GAP), Parent = aura })
+
+local optionButtons = {} -- [rowName][level] = button
+local function optionRow(name: string, y: number, levels: { string }, get: () -> string, set: (string) -> ())
+	local row = New.Panel({ Name = name, Position = UDim2.fromOffset(0, y), Size = UDim2.new(1, 0, 0, ROW_H), BackgroundColor3 = T.PanelLight, Parent = body })
+	New.Text({ Position = UDim2.fromOffset(14, 6), Size = UDim2.new(1, -28, 0, 22), Text = name, MaxTextSize = 18, TextColor3 = T.SubText, TextXAlignment = Enum.TextXAlignment.Left, Parent = row })
+	local n = #levels
+	optionButtons[name] = {}
+	for i, level in levels do
+		local button = New.Button({
+			Name = level,
+			Text = level,
+			Position = UDim2.new((i - 1) / n, if i == 1 then 14 else 4, 0, 32),
+			Size = UDim2.new(1 / n, if i == 1 or i == n then -18 else -8, 0, 30),
+			BackgroundColor3 = T.PanelLight,
+			Parent = row,
+		})
+		button.Activated:Connect(function()
+			set(level)
+			for lv, b in optionButtons[name] do
+				New.SetButtonColor(b, if lv == get() then T.Accent else T.PanelLight)
+			end
+		end)
+		optionButtons[name][level] = button
+	end
+	return function()
+		for lv, b in optionButtons[name] do
+			New.SetButtonColor(b, if lv == get() then T.Accent else T.PanelLight)
+		end
+	end
+end
+local refreshQuality = optionRow("Quality", 0, { "Low", "Mid", "High" }, AuraFXController.GetQuality, AuraFXController.SetQuality)
+local refreshRange = optionRow("Distance", ROW_H + GAP, { "Short", "Mid", "Long" }, AuraFXController.GetRange, AuraFXController.SetRange)
+
+local function showAura()
+	local on = AuraFXController.GetEnabled()
+	New.SetButtonColor(switch, if on then T.Accent else T.Track)
+	switchKnob.Position = if on then UDim2.new(1, -31, 0.5, 0) else UDim2.new(0, 3, 0.5, 0)
+	body.Visible = on
+	local height = if on then HEADER_H + GAP + ROW_H * 2 + GAP else HEADER_H
+	aura.Size = UDim2.new(1, 0, 0, height)
+	if list then
+		list.Position = UDim2.fromOffset(0, AURA_Y + height + 12)
+		list.Size = UDim2.new(1, 0, 1, -(AURA_Y + height + 12))
+	end
+	refreshQuality()
+	refreshRange()
+end
+switch.Activated:Connect(function()
+	AuraFXController.SetEnabled(not AuraFXController.GetEnabled())
+	showAura()
+end)
 local baseOpen = shell.Open
 shell.Open = function(...)
 	refreshMusic()
 	refreshSfx()
+	showAura()
 	baseOpen(...)
 end
-local list = New("Frame", {
+list = New("Frame", {
 	Name = "List",
 	BackgroundTransparency = 1,
-	Position = UDim2.fromOffset(0, 214),
-	Size = UDim2.new(1, 0, 1, -214),
+	Position = UDim2.fromOffset(0, 300),
+	Size = UDim2.new(1, 0, 1, -300),
 	Parent = window,
 	[New.Children] = { New("UIListLayout", { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }) },
 })

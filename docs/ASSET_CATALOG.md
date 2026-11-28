@@ -15,6 +15,8 @@
 | `icon_chevron_right` | `assets/ui-global/icon_chevron_right.png` | 128×128 | yes | `3493:22445` | 4 place(s) | Pager next; gacha near-miss marker. |
 | `shape_rarity_corner` | `assets/ui-global/shape_rarity_corner.png` | 64×64 | yes | `3493:22450` | 2 place(s) | Item Slot top-left rarity corner (tint = rarity colour). Clip with the slot's UICorner. |
 | `shape_wave_edge` | `assets/ui-global/shape_wave_edge.png` | 728×52 | yes | `3493:22455` | 1 place(s) | Main Menu header wavy bottom edge (tint = panel colour #FFF8EC). ScaleType Tile or Stretch horizontally. |
+| `shape_wave_catch` | `assets/ui-global/shape_wave_catch.png` | 800×44 | yes | `3823:3820` | 1 place(s) | Catch Card sky header wavy bottom edge (8 crests across 400px, tint = panel colour #FFF8EC). |
+| `icon_sparkle` | `assets/ui-global/icon_sparkle.png` | 128×128 | yes | `3823:3825` | 1 place(s) | 4-point diamond sparkle in Catch Card sky header (tint = white or soft yellow #FFE59A). |
 | `fx_rays` | `assets/ui-global/fx_rays.png` | 512×512 | yes | `3493:22460` | 4 place(s) | Gacha lock/reveal light rays, rotating (tint = rarity colour, ImageTransparency 0.6-0.8). |
 | `icon_moon` | `assets/ui-global/icon_moon.png` | 64×64 | yes | `3493:22480` | 1 place(s) | Main Menu day-phase row (night/dusk). |
 | `icon_dawn` | `assets/ui-global/icon_dawn.png` | 72×64 | yes | `3493:22485` | 1 place(s) | Main Menu day-phase row (dawn). |
@@ -223,6 +225,24 @@
 | `auras/fx_ring` | — (library only) |  |
 | `ui/icons/statscodex` | Main Menu (Stats Codex) |  |
 | `ui/icons/trade_license` | Economy · Store (Trade License) |  |
+| `ui/shop/boost_daily` | — (library only) |  |
+| `ui/shop/boost_weekly` | — (library only) |  |
+| `ui/shop/coins_mega` | — (library only) |  |
+| `ui/shop/coins_ultra` | — (library only) |  |
+| `ui/shop/coins_xl` | — (library only) |  |
+| `ui/shop/gems_mega` | — (library only) |  |
+| `ui/shop/gems_ultra` | — (library only) |  |
+| `ui/shop/gems_xl` | — (library only) |  |
+| `ui/shop/pack_angler` | — (library only) |  |
+| `ui/shop/pack_aquarium` | — (library only) |  |
+| `ui/shop/pack_aura_roller` | — (library only) |  |
+| `ui/shop/pack_deep_sea` | — (library only) |  |
+| `ui/shop/pack_legend_chest` | — (library only) |  |
+| `ui/shop/pack_lucky` | — (library only) |  |
+| `ui/shop/pack_mastery` | — (library only) |  |
+| `ui/shop/pack_naga_tide` | — (library only) |  |
+| `ui/shop/pack_pearl_boost` | — (library only) |  |
+| `ui/shop/pack_whale` | — (library only) |  |
 
 ## 3. Figma components (rebuild these as Roblox templates / `UI/New` helpers)
 
